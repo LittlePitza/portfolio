@@ -109,7 +109,8 @@ export function Selector({ items, label, open }: Props) {
           </ul>
         </nav>
         <div key={current.slug} className={styles.about}>
-          <p>{current.summary}</p>
+          <p className={styles.tagline}>{current.tagline}</p>
+          <p className={styles.summary}>{current.summary}</p>
           <CurtainLink
             href={current.href}
             label={current.name}

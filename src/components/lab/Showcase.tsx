@@ -49,11 +49,15 @@ export function Showcase({ items, label, children }: Props) {
         panel.toggleAttribute("data-off", covered === 1);
       });
       setActive(Math.max(0, Math.min(items.length - 1, Math.round(position))));
-      setIsOver(position > items.length - 0.55);
+      setIsOver(position > items.length - 0.95);
     };
     const wake = () => {
       if (!raf) raf = requestAnimationFrame(read);
     };
+    // Every panel sticks, so the browser cannot find one by its hash on its own.
+    const linked = items.findIndex((item) => `#${item.slug}` === window.location.hash);
+    const place = linked < 0 ? null : measure(stack.current);
+    if (place) window.scrollTo({ top: place.start + linked * place.step, behavior: "instant" });
     wake();
     window.addEventListener("scroll", wake, { passive: true });
     window.addEventListener("resize", wake);
@@ -62,7 +66,7 @@ export function Showcase({ items, label, children }: Props) {
       window.removeEventListener("scroll", wake);
       window.removeEventListener("resize", wake);
     };
-  }, [items.length]);
+  }, [items]);
 
   // The current name stays in sight where the dock is wider than the phone.
   useEffect(() => {

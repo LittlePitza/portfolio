@@ -5,7 +5,7 @@ import { matches, MQ } from "@/lib/motion";
 import places from "./places.json";
 import styles from "./case.module.css";
 
-const FRAMES = 16;
+const FRAMES = 13;
 /** Where the picture's middle is, in screens from the top, when it is whole and when it is apart. */
 const WHOLE_AT = 0.92;
 const APART_AT = 0.5;
