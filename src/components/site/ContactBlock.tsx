@@ -2,7 +2,8 @@ import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { site } from "@/content/site";
 import { Bust } from "@/components/character/Bust";
-import { ContactEmail, EMAIL_ID } from "./ContactEmail";
+import { ContactEmail } from "./ContactEmail";
+import { EMAIL_ID } from "./emailId";
 import styles from "./site.module.css";
 
 interface Props {

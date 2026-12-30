@@ -14,12 +14,12 @@ export interface Poster extends Setting {
 }
 
 const posters: Readonly<Record<string, Poster>> = {
-  "to-work": { width: 100, length: 3.85, tall: 1, small: { width: 75, length: 3.05, tall: 1.36 } },
-  "to-planner": { width: 70, length: 3.76, tall: 1, small: { width: 62, length: 3.41, tall: 1.5 } },
-  marketplace: { width: 62, length: 5.6, tall: 1.3, small: { width: 62, length: 4.2, tall: 1.08, split: true } },
-  meetscribe: { width: 62, length: 3.85, tall: 1, small: { width: 62, length: 3.85, tall: 1.66 } },
-  "ti-hub": { width: 112, length: 3.64, tall: 1, small: { width: 85, length: 2.84, tall: 1.28 } },
-  attendance: { width: 62, length: 3.85, tall: 1, small: { width: 62, length: 3.85, tall: 1.66 } },
+  "to-work": { width: 100, length: 3.89, tall: 1, small: { width: 75, length: 3.09, tall: 1.36 } },
+  "to-planner": { width: 70, length: 3.8, tall: 1, small: { width: 62, length: 3.45, tall: 1.5 } },
+  marketplace: { width: 62, length: 5.64, tall: 1.3, small: { width: 62, length: 4.24, tall: 1.08, split: true } },
+  meetscribe: { width: 62, length: 3.89, tall: 1, small: { width: 62, length: 3.89, tall: 1.66 } },
+  "ti-hub": { width: 112, length: 3.68, tall: 1, small: { width: 85, length: 2.88, tall: 1.28 } },
+  attendance: { width: 62, length: 3.89, tall: 1, small: { width: 62, length: 3.89, tall: 1.66 } },
 };
 
 /** The setting of a name, or a narrow one that fits any. */

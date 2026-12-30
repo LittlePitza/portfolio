@@ -5,9 +5,5 @@ import { getBuild } from "@/lib/build";
 /** "Actualizado el 17 nov 2026": the day of the deployed build, or "Versión local" without one. */
 export function BuildStamp({ locale, footer }: { locale: Locale; footer: Dictionary["footer"] }) {
   const build = getBuild(locale);
-  return (
-    <span>
-      {build ? footer.build.replace("{date}", build.date) : footer.buildLocal}
-    </span>
-  );
+  return <span>{build ? footer.build.replace("{date}", build.date) : footer.buildLocal}</span>;
 }

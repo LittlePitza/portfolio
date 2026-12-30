@@ -1,7 +1,7 @@
 /* The foot of Home: a line for a floor, the name standing on it and Luis behind the name.
    Everything hangs from two sizes that Home sets: `--luis`, how tall his drawing is, and
    `--letter`, the most the letters may measure. */
-.scene { --palms: calc(var(--luis) * 0.803); --cut: var(--mat); position: relative; z-index: 1; height: calc(var(--luis) + var(--below)); pointer-events: none; }
+.scene { --palms: calc(var(--luis) * 0.8237); --cut: var(--mat); position: relative; z-index: 1; height: calc(var(--luis) + var(--below)); pointer-events: none; }
 .scene::after { content: ""; position: absolute; inset: auto 0 var(--below); height: var(--line); translate: 0 100%; background: currentColor; }
 .him { position: absolute; left: var(--at); bottom: calc(var(--below) - var(--luis) * 0.024); height: var(--luis); }
 

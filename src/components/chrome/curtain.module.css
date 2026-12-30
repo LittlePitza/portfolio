@@ -1,7 +1,7 @@
 /* Hidden until a navigation raises it. GSAP sets and moves its transform, so no
    transform is ever declared here. */
 .panel {
-  --luis: clamp(7rem, min(33vw, 34svh), 24rem); --palms: calc(var(--luis) * 0.803); --room: calc(100vw - var(--side) * 2 - var(--palms)); --cut: var(--color-sky);
+  --luis: clamp(7rem, min(33vw, 34svh), 24rem); --palms: calc(var(--luis) * 0.8237); --room: calc(100vw - var(--side) * 2 - var(--palms)); --cut: var(--color-sky);
   position: fixed; inset: 0; z-index: var(--z-curtain); display: grid; align-content: center; overflow: hidden; background: var(--color-sky); visibility: hidden; pointer-events: none;
 }
 /* He and what he pushes stay in the middle, and the floor goes by: `--stride` is what a foot covers in half a turn of the walk. */

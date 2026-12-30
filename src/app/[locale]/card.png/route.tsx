@@ -54,7 +54,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/[locale]
         }}
       >
         <span style={{ fontSize: 30, fontWeight: 500 }}>{`${site.name} · ${t.home.role}`}</span>
-        <span style={{ fontSize: 92, fontWeight: 800, lineHeight: 0.96, letterSpacing: -5 }}>{site.claim[lang]}</span>
+        <span style={{ fontSize: 68, fontWeight: 800, lineHeight: 1, letterSpacing: -3.5 }}>{site.claim[lang]}</span>
         <span style={{ fontSize: 30, fontWeight: 500 }}>{site.domain}</span>
       </div>
     </div>,

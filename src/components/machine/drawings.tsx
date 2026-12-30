@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /*
- * The six projects as machines, drawn with the same shapes as Perilla (docs/06-marca.md): solid
+ * The six projects as machines, drawn with the same few shapes (docs/06-marca.md): solid
  * ink bodies, paper windows, one accent, round ends, and one knob whose pointer is the L of the mark.
  * They sit on the project's colour, which `--mat` holds; `--pop` is the accent that reads on it.
  */

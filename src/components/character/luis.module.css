@@ -7,7 +7,7 @@
 
 /* The first letter of a pushed name. `--base` is how far over the foot of its box the line is and
    `--cut` the colour behind it. */
-.block { position: relative; display: block; isolation: isolate; margin-right: 0.03em; padding: 0 0.045em 0 0.075em; }
+.block { position: relative; display: block; isolation: isolate; margin-right: 0.03em; padding: 0 0.085em 0 0.075em; }
 .block::before { content: ""; position: absolute; z-index: -1; inset: auto 0 calc(var(--base, 0.166) * 1em); height: 0.79em; background: currentColor; }
 .block > b { font-weight: inherit; color: var(--cut); transition: color var(--dur-slow) var(--ease); }
 

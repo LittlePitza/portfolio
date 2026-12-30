@@ -1,27 +1,27 @@
-# 05 · El personaje en 3D
+# El personaje
 
-Luis aparece en dos lugares y es la misma figura: el busto (Inicio y Sobre mí) y el que empuja su bloque (entre páginas, Contacto y la 404). Antes eran dos dibujos planos que no se parecían entre sí.
-
-## Lo que lo hace él
-
-Cabello negro peinado de lado, barba completa con puntos claros, cejas gruesas, cadena con dije, playera negra y sobrecamisa naranja con canales. Pantalón oscuro, tenis claros con una raya naranja y reloj. Es una figura de vinil, con los mismos materiales y luces que los aparatos. No se basó en ninguna foto.
+Luis, dibujado a tinta: cabello negro hacia arriba, barba de puntos, lentes, audífonos, sobrecamisa
+naranja y tenis altos. El logo firma y el personaje habla: no van juntos como dos caras grandes.
 
 ## Cómo está hecho
 
-Se modela con código: `scripts/models/sdf.py` son campos de distancia en numpy (barro que se funde y se corta) y `character.py` lo que se esculpe con ellos. Blender pone materiales, luces y cámara. `character.sh` genera todo; tarda cerca de 20 minutos en cuatro núcleos y necesita `bpy`, `numpy`, `scipy`, `scikit-image` y `pillow`.
+Un esqueleto en 3D lleva el peso, los brazos y las piernas; encima, cada cuadro se calca como tinta
+plana. En pantalla nunca hay 3D. El cabello, la sobrecamisa, las agujetas, los lentes, los audífonos y
+el llavero tienen cada uno su propio resorte. Las manos son formas simples: son parte del dibujo, no
+lo principal.
 
-| Archivo en `public/character` | Qué es |
-| --- | --- |
-| `still-920`, `still-1380`, `open-still` | El busto cerrado y abierto |
-| `gaze/{altura}-{giro}` | 13 giros a tres alturas; solo la cabeza |
-| `blink/{giro}` | Los ojos cerrados |
-| `open/{cuadro}` | La cabeza que se abre, 12 cuadros |
-| `objects/{objeto}` | Lo que lleva dentro |
-| `walk`, `walk-s` | 16 pasos en una tira |
+| Clip | Dónde | Qué hace |
+| --- | --- | --- |
+| `lean` | portada, 404 | espera con las palmas en la letra |
+| `shove` | portada, 404 | se inclina, empuja y vuelve; suelta a los 0.40 s |
+| `walk` | cambio de página | camina empujando el título |
+| `shake`, `shakeBust` | todas | solo se mueven el cabello y la ropa |
+| `bust`, `wave` | Sobre mí, Contacto, portada | sigue la música y saluda |
 
-## Cómo se comporta
+## Reglas
 
-- **Mira** al puntero con los ojos y la cabeza, y parpadea a intervalos desiguales (`Portrait.tsx`). Al cambiar de altura parpadea, como hace una persona.
-- **Se abre** al tocarlo en Sobre mí: la tapa salta sobre un resorte y salen siete objetos, cada uno con su historia (`InsideHead.tsx`).
-- **Empuja** su bloque mientras llega la página siguiente (`Curtain.tsx`, `Walker.tsx`). La caminata nunca hace esperar: el telón se levanta en cuanto la página está lista.
-- Trabaja solo mientras está en pantalla. En el celular no descarga los giros. Con movimiento reducido quedan las imágenes fijas, cerrada y abierta, y no hay telón. Sin JavaScript queda el busto y las historias se leen como lista.
+- Los pies no resbalan y las palmas no se separan de lo que empujan mientras lo empujan.
+- Las palmas necesitan un borde recto: por eso la primera letra va dentro de un bloque.
+- Con movimiento reducido queda el dibujo fijo y los nombres cambian de golpe.
+- Las hojas viven en `src/assets/luis`, en dos tamaños, y `clips.json` guarda cuadros, duración, manos
+  y ojos.

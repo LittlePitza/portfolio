@@ -24,7 +24,7 @@ const RELEASE = 0.4;
 const STEP = 0.028;
 const FALL = 0.3;
 const RISE = 0.42;
-const FOLLOW = 0.13;
+const FOLLOW = 0.24;
 /** A project chosen while he was still busy is brought a little faster. */
 const HURRY = 1.35;
 
@@ -71,7 +71,10 @@ export function PushedName({ items, ref }: Props) {
       actor.current?.play("shove", {
         rate,
         onTick: (seconds) => {
+          // Under his palms until he lets go; then the one that comes up backs off with them.
           if (seconds <= RELEASE) gsap.set(word(from), { x: reach("shove", seconds) * width });
+          else if (shown.current !== from)
+            gsap.set(word(shown.current), { x: Math.max(0, reach("shove", seconds)) * width });
         },
       });
 

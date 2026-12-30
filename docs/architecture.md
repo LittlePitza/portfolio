@@ -31,8 +31,16 @@ Everything drawn is inline SVG, rendered on the server and moved by CSS:
 - `Machine` shows one. It makes its one gesture when nothing above it carries `data-off`.
   `MachineLook`, mounted once per page, lets the layers follow the pointer, and `MachineApart`
   takes them out with the scroll.
-- `Perilla` is the character. `aim.ts` turns him by setting `--turn` and `--flip`, and `Eyes`,
-  mounted once by the frame, makes him watch the pointer. His outlines come from `scripts/brand`.
+
+Luis is the exception: frames traced in ink, packed in sheets (`src/assets/luis`, with `clips.json`).
+
+- `Figure` is his still drawing with an empty canvas over it; it is all there is without scripts or
+  with reduced motion.
+- `Actor` plays the clips on that canvas: a loop at rest, one clip over it, and a shake of his hair
+  and clothes when the pointer or the page goes fast. On the bust it also paints the eyes, so that he
+  can look at things. It loads a sheet when he is on screen, the small one on small screens.
+- `reach` says where his palms are at each moment, and `PushedName` moves the letters by it.
+- `Block` cuts the first letter of a pushed name out of a straight block; `BLOCK` turns it off.
 
 Without scripts or with reduced motion each drawing is simply in its final place.
 
@@ -40,7 +48,7 @@ Without scripts or with reduced motion each drawing is simply in its final place
 
 `CurtainLink` is a `next/link` that prefetches as usual. If the pressed link has a machine, it
 travels into the project page with a view transition. Otherwise a curtain rises with the
-destination's name while Perilla turns like a dial, and leaves as soon as the route has rendered.
+destination's name on a block that Luis walks along, and leaves as soon as the route has rendered.
 Same-page links, language switches, back, forward and reduced motion navigate at once.
 
 After every navigation the focus moves to `main`. A newer deployment turns the next navigation

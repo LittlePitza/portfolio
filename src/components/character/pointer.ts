@@ -19,7 +19,8 @@ function tell() {
 function onMove(event: PointerEvent) {
   if (event.pointerType !== "mouse") return;
   const passed = Math.max(8, event.timeStamp - lastMove);
-  pointer.speed = pointer.moved && passed < 200 ? Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) / passed : 0;
+  pointer.speed =
+    pointer.moved && passed < 200 ? Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) / passed : 0;
   lastMove = event.timeStamp;
   pointer.x = event.clientX;
   pointer.y = event.clientY;

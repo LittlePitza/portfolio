@@ -35,6 +35,17 @@ function image(src: string) {
   return ready;
 }
 
+/** Fetches a clip ahead of the moment it is needed, in the size that `width` pixels ask for. */
+export function warm(clip: Clip, width: number) {
+  if (moves()) void image(pick(clip, width).src).catch(() => undefined);
+}
+
+function pick(clip: Clip, width: number) {
+  const sheet = sheets[clip];
+  const small = width * Math.min(2, devicePixelRatio) <= (sheet.small.width / clips[clip].columns) * 1.15;
+  return small ? sheet.small : sheet.large;
+}
+
 /** Where a hand is at a moment of a clip, in parts of the drawing's width from where it starts. */
 export function reach(clip: Clip, seconds: number) {
   const { hands, seconds: length } = clips[clip];
@@ -78,16 +89,19 @@ export class Actor {
   ) {
     this.canvas = root.querySelector("canvas")!;
     this.pen = this.canvas.getContext("2d")!;
-    this.seen = new IntersectionObserver(([entry]) => {
-      this.inView = entry!.isIntersecting;
-      if (this.inView) {
-        // The resting loop first; what he may do next arrives when nothing else is waiting.
-        void this.load(rest).then(() => {
-          for (const clip of [...others, ...(shake ? [shake] : [])]) void this.load(clip);
-        });
-        this.wake();
-      }
-    }, { rootMargin: "120px" });
+    this.seen = new IntersectionObserver(
+      ([entry]) => {
+        this.inView = entry!.isIntersecting;
+        if (this.inView) {
+          // The resting loop first; what he may do next arrives when nothing else is waiting.
+          void this.load(rest).then(() => {
+            for (const clip of [...others, ...(shake ? [shake] : [])]) void this.load(clip);
+          });
+          this.wake();
+        }
+      },
+      { rootMargin: "120px" },
+    );
     this.seen.observe(root);
     this.sized = new ResizeObserver(() => this.size());
     this.sized.observe(root);
@@ -130,10 +144,8 @@ export class Actor {
 
   private async load(clip: Clip) {
     if (this.loaded.has(clip)) return;
-    const sheet = sheets[clip];
-    const small = this.root.clientWidth * Math.min(2, devicePixelRatio) <= sheet.small.width / clips[clip].columns * 1.15;
     try {
-      const file = await image((small ? sheet.small : sheet.large).src);
+      const file = await image(pick(clip, this.root.clientWidth).src);
       if (this.gone) return;
       this.loaded.set(clip, file);
       this.wake();
@@ -162,7 +174,13 @@ export class Actor {
     this.last = now;
     this.time += passed / 1000;
 
-    if (!this.playing && this.shake && this.loaded.has(this.shake) && now - this.shaken > SHAKE_EVERY_MS && (pointer.speed > SHAKE.pointer || pointer.scroll > SHAKE.scroll)) {
+    if (
+      !this.playing &&
+      this.shake &&
+      this.loaded.has(this.shake) &&
+      now - this.shaken > SHAKE_EVERY_MS &&
+      (pointer.speed > SHAKE.pointer || pointer.scroll > SHAKE.scroll)
+    ) {
       this.shaken = now;
       this.playing = { clip: this.shake, time: 0, play: {} };
     }
@@ -199,7 +217,17 @@ export class Actor {
     const cellH = file.naturalHeight / Math.ceil(count / columns);
     this.pen.clearRect(0, 0, width, height);
     this.pen.imageSmoothingQuality = "high";
-    this.pen.drawImage(file, (frame % columns) * cellW, Math.floor(frame / columns) * cellH, cellW, cellH, 0, 0, width, height);
+    this.pen.drawImage(
+      file,
+      (frame % columns) * cellW,
+      Math.floor(frame / columns) * cellH,
+      cellW,
+      cellH,
+      0,
+      0,
+      width,
+      height,
+    );
     if (eyes) this.eyes(eyes[frame]!, tilt?.[frame] ?? 0, width, height);
     this.root.dataset.live = "";
   }
@@ -237,14 +265,25 @@ export class Actor {
   /** Two pupils inside the lenses, or two shut eyelids. */
   private eyes([lx, ly, rx, ry]: readonly number[], tilt: number, width: number, height: number) {
     const pen = this.pen;
-    for (const [x, y, wide] of [[lx!, ly!, 1], [rx!, ry!, 0.9]] as const) {
+    for (const [x, y, wide] of [
+      [lx!, ly!, 1],
+      [rx!, ry!, 0.9],
+    ] as const) {
       pen.save();
       pen.translate((x + this.gaze.x) * width, y * height + this.gaze.y * width);
       pen.rotate((tilt * Math.PI) / 180);
       if (this.blink.left > 0) {
         pen.fillStyle = PAPER;
         pen.beginPath();
-        pen.ellipse(-this.gaze.x * width, -this.gaze.y * width, width * 0.0185 * wide, width * 0.0225, 0, 0, Math.PI * 2);
+        pen.ellipse(
+          -this.gaze.x * width,
+          -this.gaze.y * width,
+          width * 0.0185 * wide,
+          width * 0.0225,
+          0,
+          0,
+          Math.PI * 2,
+        );
         pen.fill();
         pen.strokeStyle = INK;
         pen.lineWidth = width * 0.0062;

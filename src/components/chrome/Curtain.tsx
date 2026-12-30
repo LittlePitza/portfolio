@@ -7,7 +7,7 @@ import { gsap } from "@/lib/gsap";
 import { DUR, EASE, prefersReducedMotion } from "@/lib/motion";
 import { focusPageContent, shouldHandleNavigation } from "@/lib/navigation";
 import { checkForUpdate, isStale } from "@/lib/version";
-import { Actor } from "@/components/character/actor";
+import { Actor, warm } from "@/components/character/actor";
 import { Crate } from "@/components/character/Crate";
 import { Figure } from "@/components/character/Figure";
 import styles from "./curtain.module.css";
@@ -36,6 +36,8 @@ export function useCurtain() {
 const MIN_WAIT = 0.3;
 /** If the route never arrives, lift the curtain anyway after this long. */
 const SAFETY_MS = 6000;
+/** How long after the first page his walk is fetched. */
+const WARM_MS = 2500;
 /** How long a navigation waits for the version check before going ahead inside the app. */
 const VERSION_WAIT_MS = 180;
 /** The view transition's name for the cover that travels (globals.css). */
@@ -282,8 +284,13 @@ export function Curtain({ children, loadingLabel }: Props) {
 
   useEffect(() => {
     mounted.current = true;
+    // His walk is only needed later: it waits until the page has what it needs.
+    const ahead = window.setTimeout(() => {
+      warm("walk", panel.current?.querySelector<HTMLElement>("[data-luis]")?.clientWidth ?? 0);
+    }, WARM_MS);
     return () => {
       mounted.current = false;
+      window.clearTimeout(ahead);
       window.clearTimeout(safety.current);
       scene.current?.kill();
       walker.current?.destroy();

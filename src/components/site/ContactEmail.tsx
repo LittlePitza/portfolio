@@ -1,10 +1,8 @@
 "use client";
 
 import { useCopyText } from "@/components/ui/useCopyText";
+import { EMAIL_ID } from "./emailId";
 import styles from "./site.module.css";
-
-/** What Luis looks at on the Contact page. */
-export const EMAIL_ID = "email";
 
 interface Props {
   email: string;

@@ -19,9 +19,9 @@
    from it; `--card` is the least the story measures, and he stands behind its top edge. */
 @media (min-width: 64rem) {
   .tastes { display: block; height: 100%; padding: 0; container-type: size; }
-  .tastes > * { --card: 9.5rem; --w: min(84cqw, (100cqh - var(--card) - 4.5rem) / 0.94); --head: calc(var(--card) + 12px + var(--w) * 0.51); }
+  .tastes > * { --card: 8.5rem; --w: min(84cqw, (100cqh - var(--card) - 4.5rem) / 0.94); --head: calc(var(--card) + 12px + var(--w) * 0.51); }
   .stops { position: absolute; inset: 0; display: block; max-width: none; }
-  .stops li { position: absolute; left: calc(50% + var(--w) * 0.02 + var(--x) * var(--w) * 0.43); bottom: calc(var(--head) + var(--y) * var(--w) * 0.43); translate: calc(-50% + var(--side) * 22%) 50%; }
+  .stops li { position: absolute; left: calc(50% + var(--w) * 0.02 + var(--x) * var(--w) * 0.385); bottom: calc(var(--head) + var(--y) * var(--w) * 0.43); translate: calc(-50% + var(--side) * 22%) 50%; }
   .him { position: absolute; left: 50%; bottom: calc(var(--card) + 12px); width: var(--w); margin: 0; translate: -50% 0; }
   .story { position: absolute; left: 50%; bottom: 20px; width: min(94%, 36rem); max-width: none; min-height: var(--card); margin: 0; padding: 20px 26px; translate: -50% 0; }
   .story .name { font-size: clamp(1.625rem, 1.9vw, 2.25rem); }
