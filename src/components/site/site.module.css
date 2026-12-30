@@ -7,8 +7,8 @@
   font-size: 0.875rem; font-weight: 500; line-height: 1; pointer-events: none;
 }
 .bar > * { display: flex; align-items: center; height: 48px; border-radius: 99px; background: var(--color-paper); box-shadow: 0 1px 2px rgb(20 20 20 / 0.08), 0 8px 24px rgb(20 20 20 / 0.08); pointer-events: auto; }
-.brand { flex: none; gap: 10px; padding: 0 10px; font-weight: 600; }
-.brand > svg { border-radius: 8px; }
+.brand { flex: none; gap: 10px; padding: 0 9px; font-weight: 600; }
+.brand > svg { width: 30px; height: 30px; border-radius: 9px; }
 .brand > span { display: none; }
 .links { padding: 4px; }
 .links > a { display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 clamp(5px, 2.4vw, 16px); border-radius: 99px; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
@@ -37,7 +37,7 @@
 .copy { background: rgb(246 246 243 / 0.14); font-size: 1rem; }
 .contactLinks { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 36px; font-size: 1.0625rem; }
 .contactLinks a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; text-decoration-color: rgb(246 246 243 / 0.4); text-underline-offset: 5px; }
-.contactWalker { width: min(100%, 22rem); margin: 28px auto -12px; }
+.pointing { width: min(100%, 21rem); margin: 28px auto -28px; }
 
 @media (hover: hover) {
   .mail:hover { background: #fff; }
@@ -61,22 +61,23 @@
   .contactLinks { margin-top: 72px; }
   .contact[data-page] { min-height: max(calc(100svh - var(--bar) - 64px), 36rem); }
   .contact[data-page] .contactLinks { margin-top: auto; padding-top: 48px; }
-  .contactWalker { position: absolute; right: 4%; bottom: -1%; width: min(42%, 78svh); margin: 0; }
+  .pointing { position: absolute; right: 3%; bottom: 0; width: min(38%, 66svh); margin: 0; }
 }
 
 /* ---------- a page that is not there ---------- */
 
-.missing { display: grid; align-items: end; gap: 24px; min-height: calc(100svh - var(--bar) - 64px); margin: var(--bar) var(--side) 0; padding: 32px 24px 0; overflow: hidden; border-radius: var(--round); background: var(--color-sky); }
-.code { font-size: clamp(6rem, 22vw, 20rem); }
-.missingTitle { font-size: clamp(1.75rem, 3.4vw, 3.25rem); letter-spacing: -0.03em; }
+.missing { display: grid; align-items: center; min-height: calc(100svh - var(--bar) - 64px); margin: var(--bar) var(--side) 0; padding: 32px 24px; overflow: hidden; border-radius: var(--round); background: var(--color-sun); }
+/* The zero is Perilla, turned to a stop that is not on the dial and looking for it. */
+.code { display: flex; align-items: center; font-size: clamp(9rem, 40vw, 30rem); line-height: 0.8; letter-spacing: 0; }
+.zero { flex: none; width: 1.62em; margin: 0 -0.46em -0.06em; animation: looking 5s var(--ease) infinite alternate; }
+@keyframes looking { 0%, 12% { rotate: -46deg; } 34%, 48% { rotate: 28deg; } 70%, 82% { rotate: -12deg; } 100% { rotate: 58deg; } }
+.missingTitle { margin-top: 20px; font-size: clamp(1.75rem, 3.4vw, 3.25rem); letter-spacing: -0.03em; }
 .missingText { margin-top: 12px; font-size: 1.125rem; line-height: 1.45; }
 .ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.missingWalker { width: min(100%, 24rem); margin-inline: auto; }
 
 @media (min-width: 64rem) {
-  .missing { grid-template-columns: 1.2fr 1fr; padding: 40px 48px 0; }
-  .missing > div:first-child { align-self: center; padding-bottom: 40px; }
-  .missingWalker { width: 100%; max-width: 78svh; }
+  .missing { padding: 40px 48px; }
+  .code { font-size: min(26vw, 46svh); }
 }
 
 /* ---------- the last line ---------- */

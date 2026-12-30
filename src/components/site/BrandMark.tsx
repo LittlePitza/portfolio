@@ -1,6 +1,14 @@
-import { Mark } from "@/components/ui/Mark";
+import { paths } from "@/components/character/perilla.paths";
 
-/** The monogram as the frame shows it: a 28 px ink square with LH in the page colour (section 5.1). */
+/** Perilla at the size of a letter: no nose, no grip and bigger eyes (docs/06-marca.md). app/icon.svg is the same. */
 export function BrandMark() {
-  return <Mark className="size-7 shrink-0" field="var(--color-ink)" ink="var(--color-bg)" />;
+  return (
+    <svg viewBox="-23.5 -29.5 48 48" aria-hidden>
+      <rect x={-23.5} y={-29.5} width={48} height={48} fill="var(--color-sun)" />
+      <path d={paths.skin} fill="var(--color-paper)" />
+      <path d={paths.small} fill="var(--color-ink)" />
+      <circle cx={-4.4} cy={-2} r={2.15} fill="var(--color-ink)" />
+      <circle cx={4.4} cy={-2} r={2.15} fill="var(--color-ink)" />
+    </svg>
+  );
 }

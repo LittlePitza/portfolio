@@ -3,6 +3,9 @@
 import { useCopyText } from "@/components/ui/useCopyText";
 import styles from "./site.module.css";
 
+/** What Perilla points at on the Contact page. */
+export const EMAIL_ID = "email";
+
 interface Props {
   email: string;
   labels: { copy: string; copied: string; copyFailed: string };
@@ -14,7 +17,7 @@ export function ContactEmail({ email, labels }: Props) {
   const said = status === "copied" ? labels.copied : status === "failed" ? labels.copyFailed : "";
   return (
     <p className={styles.email}>
-      <a href={`mailto:${email}`} className={styles.mail}>
+      <a id={EMAIL_ID} href={`mailto:${email}`} className={styles.mail}>
         {email}
       </a>
       <button type="button" onClick={() => void copy()} className={styles.copy}>

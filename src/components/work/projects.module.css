@@ -11,19 +11,19 @@
 .tagline { position: relative; z-index: 1; max-width: 22ch; margin-top: 8px; font-size: 1.0625rem; line-height: 1.35; }
 .tagline::first-letter { text-transform: uppercase; }
 .facts { position: relative; z-index: 1; max-width: 10rem; margin-top: auto; font-size: 0.9375rem; line-height: 1.4; }
-.art { position: absolute; right: -6%; bottom: -6%; width: min(84%, 26rem); transition: scale var(--dur-slow) var(--ease), translate var(--dur-slow) var(--ease); }
+.art { position: absolute; right: 20px; bottom: 14px; width: min(68%, 22rem); transition: scale var(--dur-slow) var(--ease), translate var(--dur-slow) var(--ease); }
 
 @media (hover: hover) {
-  .card:hover .art { scale: 1.07; translate: -2% -2%; }
+  .card:hover .art { scale: 1.05; }
 }
 @media (min-width: 48rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .name { font-size: clamp(2rem, 3.6vw, 3.75rem); }
-  .art { width: min(62%, 30rem); }
+  .art { width: min(54%, 26rem); }
 }
 @media (min-width: 90rem) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card { min-height: clamp(19rem, calc((100svh - var(--bar) - 9.5rem) / 2), 30rem); }
   .name { font-size: clamp(2.25rem, 2.7vw, 4rem); }
-  .art { width: min(62%, 54svh); }
+  .art { width: min(54%, 48svh); }
 }

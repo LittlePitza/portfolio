@@ -2,17 +2,12 @@
    transform is ever declared here. */
 .panel {
   position: fixed; inset: 0; z-index: var(--z-curtain); display: grid; place-items: center; padding-inline: var(--side);
-  background: var(--color-sky); visibility: hidden; pointer-events: none;
+  background: var(--color-sun); visibility: hidden; pointer-events: none;
 }
-.title { margin-bottom: 12svh; font-size: clamp(3.5rem, 11vw, 12rem); text-wrap: balance; }
+.title { font-size: clamp(3.5rem, 11vw, 12rem); text-wrap: balance; }
 
-/* The floor: a line from side to side that draws itself behind him. */
-.track { position: absolute; left: var(--side); right: var(--side); bottom: 56px; height: 2px; }
-.fill { position: absolute; inset: 0; background: var(--color-ink); transform-origin: left; transform: scaleX(0); }
-
-/* A zero-width anchor at the end of the line; he walks just behind it, so moving the
-   anchor in pixels is all that is needed. */
-.walker { position: absolute; left: 0; bottom: 0; width: 0; }
-.runner { position: absolute; right: 0; bottom: -10px; width: clamp(150px, 15vw, 240px); }
-.walker .runner > * { background-image: url("/character/walk-s.webp"); animation-duration: 0.62s; animation-play-state: paused; }
-html[data-curtain] .walker .runner > * { background-image: url("/character/walk-s.webp"); animation-play-state: running; }
+/* The dial at the foot: `--dial` goes from 0 to 1 and takes the quiff from the first dot to the last. */
+.dial { --head: clamp(7rem, 19svh, 13rem); position: absolute; left: 50%; bottom: 7svh; width: var(--head); aspect-ratio: 1; translate: -50% 0; }
+.perilla { position: absolute; left: 50%; top: 50%; width: 220%; translate: -50% -50%; --turn: calc(-91.3deg + var(--dial, 0) * 120deg); }
+.perilla > svg { transition: none; }
+.dial i { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--color-ink); opacity: clamp(0.2, var(--dial, 0) * 12.4 - var(--i) + 0.6, 1); rotate: calc(-60deg + var(--i) * 10deg); transform: translateY(calc(var(--head) * -1.26)); }

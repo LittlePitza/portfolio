@@ -4,7 +4,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { site } from "@/content/site";
 import { Hello } from "@/components/home/Hello";
 import { Selector } from "@/components/home/Selector";
-import { ModelTurn } from "@/components/machine/ModelTurn";
+import { MachineLook } from "@/components/machine/MachineLook";
 import { ContactBlock } from "@/components/site/ContactBlock";
 import { projectItems } from "@/components/work/items";
 
@@ -37,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       />
       <Hello locale={locale} />
       <ContactBlock locale={locale} />
-      <ModelTurn />
+      <MachineLook />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

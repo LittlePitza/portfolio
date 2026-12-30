@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { CurtainLink } from "@/components/chrome/Curtain";
-import { Model } from "@/components/machine/Model";
+import { Machine } from "@/components/machine/Machine";
 import { ContactBlock } from "@/components/site/ContactBlock";
 import { matStyle, projectItems } from "@/components/work/items";
 import { Name } from "@/components/work/Name";
@@ -30,7 +30,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/work
         <p>{t.work.lead}</p>
       </header>
       <ul className={styles.grid}>
-        {projectItems(locale).map((item, index) => (
+        {projectItems(locale).map((item) => (
           <li key={item.slug} data-item className={styles.card} style={matStyle(item)}>
             <h2 className={`type-display ${styles.name}`}>
               <CurtainLink href={item.href} label={item.name}>
@@ -44,7 +44,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[locale]/work
               {`${item.launch} · ${item.status}`}
             </p>
             <div className={styles.art}>
-              <Model slug={item.slug} alt="" priority={index < 3} sizes="(min-width: 90rem) 28vw, (min-width: 48rem) 42vw, 80vw" />
+              <Machine slug={item.slug} alt="" />
             </div>
           </li>
         ))}

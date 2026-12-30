@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { site } from "@/content/site";
 import { CurtainLink } from "@/components/chrome/Curtain";
+import { Eyes } from "@/components/character/Eyes";
 import { BrandMark } from "./BrandMark";
 import { BuildStamp } from "./BuildStamp";
 import { LocaleSwitch } from "./LocaleSwitch";
@@ -14,6 +15,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
   const t = getDictionary(locale);
   return (
     <>
+      <Eyes />
       <header className={styles.bar}>
         <CurtainLink href={`/${locale}`} label={site.name} aria-label={site.name} className={styles.brand}>
           <BrandMark />

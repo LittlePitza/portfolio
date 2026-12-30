@@ -2,12 +2,12 @@
 
 import Link, { type LinkProps } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "@/lib/gsap";
 import { DUR, EASE, prefersReducedMotion } from "@/lib/motion";
 import { focusPageContent, shouldHandleNavigation } from "@/lib/navigation";
 import { checkForUpdate, isStale } from "@/lib/version";
-import { Walker } from "@/components/character/Walker";
+import { Perilla } from "@/components/character/Perilla";
 import { enterStep } from "@/components/ui/enterStep";
 import styles from "./curtain.module.css";
 
@@ -33,17 +33,17 @@ export function useCurtain() {
 
 /** Least time the curtain holds after rising, so the destination can be read. */
 const MIN_WAIT = 0.3;
-/** Share of the line drawn while the panel rises and holds. */
-const LINE_HOLD = 0.7;
-/** Where the line creeps to, and how slowly, while a late route is still on its way. */
-const LINE_LATE = 0.92;
-const LINE_LATE_S = 4;
+/** How far round the dial goes while the panel rises and holds. */
+const DIAL_HOLD = 0.7;
+/** Where it creeps to, and how slowly, while a late route is still on its way. */
+const DIAL_LATE = 0.92;
+const DIAL_LATE_S = 4;
+/** The dots of the dial, from one end of the turn to the other. */
+const DOTS = Array.from({ length: 13 }, (_, index) => index);
 /** If the route never arrives, lift the curtain anyway after this long. */
 const SAFETY_MS = 6000;
 /** How long a navigation waits for the version check before going ahead inside the app. */
 const VERSION_WAIT_MS = 180;
-/** How long after the first paint the walk is fetched. */
-const STEPS_WAIT_MS = 1200;
 /** The view transition's name for the cover that travels (globals.css). */
 const TRAVEL_NAME = "cover";
 /** The page holds still while the route arrives; past this it changes without a trip. */
@@ -87,12 +87,11 @@ interface Props {
 
 /**
  * Page to page behind a paper curtain. It rises with the destination's
- * title, holds while Luis pushes his block along the bottom, and leaves
+ * title, holds while Perilla turns like a dial until every dot is lit, and leaves
  * through the top once the new route has rendered. Back and forward, same-page links,
  * language switches and reduced motion navigate at once instead. A newer deployment
  * turns the navigation into a full load, and a route that never arrives lifts it after
- * SAFETY_MS. Only transform and opacity move, and GSAP sets every transform it animates; the
- * walk itself is a strip of rendered steps (character/Walker) that never holds anything up.
+ * SAFETY_MS. GSAP moves the panel and one number, `--dial`, which the stylesheet reads.
  *
  * A pressed cover skips the curtain: it travels into the case page with a view transition
  * (docs/03-modelos.md), and a browser without them gets the curtain as before.
@@ -102,7 +101,6 @@ export function Curtain({ children, loadingLabel }: Props) {
   const pathname = usePathname();
   const panel = useRef<HTMLDivElement>(null);
   const [destination, setDestination] = useState({ title: "", run: 0 });
-  const [isReady, setReady] = useState(false);
 
   const pending = useRef<string | null>(null);
   const raised = useRef(false);
@@ -116,15 +114,11 @@ export function Curtain({ children, loadingLabel }: Props) {
   const safety = useRef<number | undefined>(undefined);
   const scene = useRef<gsap.core.Timeline | null>(null);
   const creep = useRef<gsap.core.Tween | null>(null);
-  const line = useRef({ value: 0, width: 0 });
+  const dial = useRef({ value: 0 });
 
-  /** Draw the line and keep Luis at its end. */
+  /** Turn the dial to where it is. */
   const paint = useCallback(() => {
-    const el = panel.current;
-    if (!el) return;
-    const { value, width } = line.current;
-    el.querySelector<HTMLElement>("[data-fill]")!.style.transform = `scaleX(${value})`;
-    el.querySelector<HTMLElement>("[data-walker]")!.style.transform = `translateX(${value * width}px)`;
+    panel.current?.style.setProperty("--dial", dial.current.value.toFixed(3));
   }, []);
 
   const finish = useCallback(
@@ -133,7 +127,7 @@ export function Curtain({ children, loadingLabel }: Props) {
       pending.current = null;
       lowering.current = false;
       if (el) gsap.set(el, { visibility: "hidden", pointerEvents: "none" });
-      line.current.value = 0;
+      dial.current.value = 0;
       paint();
       setDestination((current) => ({ ...current, title: "" }));
       focusPageContent(hash);
@@ -154,7 +148,7 @@ export function Curtain({ children, loadingLabel }: Props) {
 
     scene.current = gsap
       .timeline({ defaults: { ease: EASE }, onComplete: () => finish(hash) })
-      .to(line.current, { value: 1, duration: DUR.fast, onUpdate: paint })
+      .to(dial.current, { value: 1, duration: DUR.fast, onUpdate: paint })
       // The new page enters while the panel leaves.
       .call(() => document.documentElement.removeAttribute("data-curtain"))
       .to(el, { yPercent: -100, duration: DUR.base });
@@ -254,8 +248,7 @@ export function Curtain({ children, loadingLabel }: Props) {
       setDestination((current) => ({ title, run: current.run + 1 }));
       document.documentElement.setAttribute("data-curtain", "");
 
-      line.current.width = el.querySelector<HTMLElement>("[data-track]")?.getBoundingClientRect().width ?? 0;
-      line.current.value = 0;
+      dial.current.value = 0;
       paint();
 
       scene.current?.kill();
@@ -268,12 +261,12 @@ export function Curtain({ children, loadingLabel }: Props) {
               lower();
               return;
             }
-            creep.current = gsap.to(line.current, { value: LINE_LATE, duration: LINE_LATE_S, onUpdate: paint });
+            creep.current = gsap.to(dial.current, { value: DIAL_LATE, duration: DIAL_LATE_S, onUpdate: paint });
           },
         })
         .set(el, { visibility: "visible", pointerEvents: "auto", yPercent: 100 })
         .to(el, { yPercent: 0, duration: DUR.base }, 0)
-        .to(line.current, { value: LINE_HOLD, duration: DUR.base + MIN_WAIT, onUpdate: paint }, 0)
+        .to(dial.current, { value: DIAL_HOLD, duration: DUR.base + MIN_WAIT, onUpdate: paint }, 0)
         // Only once the panel covers the page, so the old page never swaps in view.
         .call(() => void navigate(href, update), [], DUR.base);
 
@@ -316,12 +309,6 @@ export function Curtain({ children, loadingLabel }: Props) {
     };
   }, []);
 
-  // His steps are fetched once the page has settled, long before a first press.
-  useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), STEPS_WAIT_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   const api = useMemo(() => ({ go, jump }), [go, jump]);
   const announcement = destination.title ? loadingLabel.replace("{page}", destination.title) : "";
 
@@ -338,11 +325,11 @@ export function Curtain({ children, loadingLabel }: Props) {
             {destination.title}
           </p>
         </div>
-        <div data-track className={styles.track}>
-          <div data-fill className={styles.fill} />
-          <div data-walker className={styles.walker}>
-            {isReady && <Walker className={styles.runner} />}
-          </div>
+        <div className={styles.dial}>
+          {DOTS.map((dot) => (
+            <i key={dot} style={{ "--i": dot } as CSSProperties} />
+          ))}
+          <Perilla className={styles.perilla} />
         </div>
       </div>
     </CurtainContext.Provider>

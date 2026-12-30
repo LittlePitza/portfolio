@@ -2,7 +2,7 @@
 
 Static content, typed end to end and rendered ahead of time, with motion on top and never
 in the way of it. The design is described, in Spanish, in
-[04-propuestas.md](04-propuestas.md) and [05-personaje.md](05-personaje.md).
+[04-propuestas.md](04-propuestas.md) and [06-marca.md](06-marca.md).
 
 ## Request path
 
@@ -22,24 +22,25 @@ in the way of it. The design is described, in Spanish, in
 translation is a compile error. `src/i18n/dictionaries` holds interface text; `es.ts` is typed
 as `typeof en`. `src/components/machine/machines.ts` describes each machine and names its parts.
 
-## Pictures that move
+## Drawings that move
 
-Nothing here uses WebGL. Machines and character are rendered in Blender from code in
-`scripts/models` and shipped as WebP:
+Everything drawn is inline SVG, rendered on the server and moved by CSS:
 
-- `Model` is a picture; `ModelTurn`, mounted once per page, draws its turning frames over it.
-- `ModelApart` steps through the exploded view with the scroll.
-- `Portrait` draws Luis: head frames, blinks and the lid, on one canvas.
-- `Walker` is a strip of sixteen steps moved by CSS.
+- `drawings.tsx` holds the six machines. Each layer is a `Part`, which knows how near it is, where
+  it goes when the machine comes apart and its number in the legend.
+- `Machine` shows one. It makes its one gesture when nothing above it carries `data-off`.
+  `MachineLook`, mounted once per page, lets the layers follow the pointer, and `MachineApart`
+  takes them out with the scroll.
+- `Perilla` is the character. `aim.ts` turns him by setting `--turn` and `--flip`, and `Eyes`,
+  mounted once by the frame, makes him watch the pointer. His outlines come from `scripts/brand`.
 
-Each of them leaves a plain picture without scripts and with reduced motion, and loads its
-frames only when it is on screen.
+Without scripts or with reduced motion each drawing is simply in its final place.
 
 ## Navigation
 
 `CurtainLink` is a `next/link` that prefetches as usual. If the pressed link has a machine, it
 travels into the project page with a view transition. Otherwise a curtain rises with the
-destination's name while Luis pushes his block, and leaves as soon as the route has rendered.
+destination's name while Perilla turns like a dial, and leaves as soon as the route has rendered.
 Same-page links, language switches, back, forward and reduced motion navigate at once.
 
 After every navigation the focus moves to `main`. A newer deployment turns the next navigation

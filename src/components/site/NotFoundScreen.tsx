@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { CurtainLink } from "@/components/chrome/Curtain";
-import { Walker } from "@/components/character/Walker";
+import { Perilla } from "@/components/character/Perilla";
 import { SiteShell } from "./SiteShell";
 import styles from "./site.module.css";
 
@@ -12,7 +12,9 @@ export function NotFoundScreen({ locale }: { locale: Locale }) {
     <SiteShell locale={locale}>
       <section className={styles.missing}>
         <div>
-          <p className={`type-display ${styles.code}`}>404</p>
+          <p role="img" aria-label="404" className={`type-display ${styles.code}`}>
+            4<Perilla className={styles.zero} />4
+          </p>
           <h1 className={`type-display ${styles.missingTitle}`}>{t.notFound.title}</h1>
           <p className={styles.missingText}>{t.notFound.text}</p>
           <p className={styles.ways}>
@@ -24,7 +26,6 @@ export function NotFoundScreen({ locale }: { locale: Locale }) {
             </CurtainLink>
           </p>
         </div>
-        <Walker className={styles.missingWalker} />
       </section>
     </SiteShell>
   );

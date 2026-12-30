@@ -22,24 +22,26 @@ Most portfolio sites show screenshots and let you guess. This one treats every
 project like a technical sheet: role, stack, launch date and the figures that
 can be checked, with context about the problem, implementation and outcome.
 
-Each one is also a machine you can turn and take apart: a console of tasks, a
+Each one is also a machine that works and comes apart: a console of tasks, a
 scale that sets a price, a tape recorder that writes the minutes. Whoever built
-them is there too, in the same clay. Underneath it is a static, typed, bilingual
+them is there too: Perilla, half man and half knob. Underneath it is a static, typed, bilingual
 Next.js app with pre-rendered pages and no runtime data layer.
 
 <br>
 
 ## What is inside
 
-- **The selector.** Home is six names and one stage. Pointing at a name, or reaching it
-  with the keyboard, brings its machine and floods the screen with its colour; pressing it
-  opens the project. On a phone the machines are a row to swipe.
+- **The selector.** Home is six names around a knob, and one stage. Pointing at a name, or
+  reaching it with the keyboard, brings its machine, floods the screen with its colour and turns
+  Perilla until his quiff points at it. He can be dragged round too. On a phone the machines are a
+  row to swipe.
 - **Project pages.** The machine at full size, the figures, the technical text, and the
   machine coming apart with the scroll, with a legend for its parts. The other five projects
   are always one press away.
-- **Luis.** One 3D figure for the whole site. His eyes and head follow the pointer, he blinks,
-  and on About the top of his head springs up and what he has in it comes out, each object with
-  a story. Between pages he pushes his block.
+- **Perilla.** Luis as a knob: a round head, a beard with the grip of a dial and a quiff that
+  points. He chooses the project on Home, tells what he likes on About, points at the address on
+  Contact and turns until the next page is ready. He is also the icon, the social card and the mark
+  on the résumé.
 - **Two languages.** `/en` and `/es`, chosen at the edge from a cookie or the browser. Every
   content string is typed as `Localized<T>`; a missing translation fails the build.
 - **It holds up.** Every project is a link in the server's HTML, reachable without JavaScript,
@@ -54,8 +56,8 @@ Next.js app with pre-rendered pages and no runtime data layer.
 | Framework | Next.js 16, App Router, React 19 | Static generation for every route, server components by default |
 | Language | TypeScript, strict | The content model is typed; the compiler proofreads both languages |
 | Styling | Tailwind v4 with `@theme static` tokens | Colours, type scale, spacing, easing and durations are declared once in `globals.css` |
-| Motion | CSS, canvas frames, view transitions; GSAP for the page curtain | Native scroll everywhere; tokens mirrored in `src/lib/motion.ts` |
-| 3D | Blender from Python, shipped as WebP | A render's detail with no WebGL, the same on every device |
+| Motion | CSS, view transitions; GSAP for the page curtain | Native scroll everywhere; tokens mirrored in `src/lib/motion.ts` |
+| Drawing | Inline SVG, a few kilobytes for everything | Sharp at any size, moved by CSS, nothing to download |
 | Type | Archivo with a variable width, Geist | One for names and headings, one for reading |
 | Hosting | Vercel | Preview per branch, zero config for the App Router |
 
@@ -70,16 +72,16 @@ src/
 │   ├── site/            SiteShell, SiteNav, LocaleSwitch, ContactBlock, NotFoundScreen
 │   ├── home/            Selector, Hello
 │   ├── work/            CaseStudy, ProjectDock, items
-│   ├── machine/         Model, ModelTurn, ModelApart, machines
-│   ├── character/       Portrait, InsideHead, Walker
+│   ├── machine/         Machine, MachineApart, MachineLook, drawings, machines
+│   ├── character/       Perilla, Tastes, PointsAt, Eyes, aim
 │   ├── chrome/          Curtain, TabTitle, UpdateWatcher
-│   └── ui/              EnterOnView, MetaList, Mark
-├── content/             projects.ts, profile.ts, head.ts, site.ts
+│   └── ui/              EnterOnView, MetaList
+├── content/             projects.ts, profile.ts, tastes.ts, site.ts
 ├── i18n/                config, dictionaries/en, dictionaries/es
 ├── lib/                 motion, navigation, metadata, colour, build and version
 └── proxy.ts             edge redirect to /en or /es
 scripts/
-├── models/              the machines and Luis, modelled in Python and rendered with Blender
+├── brand/               Perilla's outlines and icons, built on a grid from Python
 └── cv/                  both résumés, from one JSON file
 ```
 
@@ -110,8 +112,8 @@ npm run dev
 
 - **A project** is one object in `src/content/projects.ts`, plus its machine: a
   description and three named parts in `src/components/machine/machines.ts`, and its
-  pictures in `public/models/<slug>`, rendered by `scripts/models`. It then appears on Home,
-  in `/work`, on its own page and in the sitemap.
+  drawing in `src/components/machine/drawings.tsx`. It then appears on Home, in `/work`,
+  on its own page and in the sitemap.
 - **Facts, capabilities, process and experience** live in
   `src/content/profile.ts`.
 - **UI strings** live in `src/i18n/dictionaries/`. The Spanish file is typed
@@ -139,12 +141,12 @@ limit; visually review both PDFs after each content change.
 ## Design notes
 
 Colour does the work: each project has one, and it takes the whole screen when it is its
-turn. Everything around it is paper, ink and one orange, plus a sky blue that belongs to Luis.
+turn. Everything around it is paper, ink and one orange, plus the yellow and the sky blue that belong to Perilla.
 Names change width and weight instead of fading, so the six can always be read.
 
 All the data on the machines is invented. The decisions, in Spanish, are in
 [docs/04-propuestas.md](docs/04-propuestas.md) and
-[docs/05-personaje.md](docs/05-personaje.md).
+[docs/06-marca.md](docs/06-marca.md).
 
 <br>
 

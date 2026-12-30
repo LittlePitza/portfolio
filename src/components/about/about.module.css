@@ -7,15 +7,14 @@
 .title { font-size: clamp(3.25rem, 15vw, 5rem); }
 .statement { max-width: 24ch; margin-top: 20px; font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: pretty; }
 .intro { max-width: 52ch; margin-top: 18px; font-size: 1.0625rem; line-height: 1.5; }
-.heroArt { width: min(100%, 30rem); margin: -4% auto 0; }
+.heroArt { min-width: 0; }
 
 @media (min-width: 64rem) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; height: calc(100svh - var(--bar) - 20px); min-height: 36rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); height: calc(100svh - var(--bar) - 20px); min-height: 38rem; }
   .heroText { align-self: center; padding: 40px 0 40px 48px; }
   .title { font-size: clamp(4rem, 7.4vw, 10rem); }
   .statement { margin-top: 28px; font-size: clamp(1.625rem, 2.1vw, 2.5rem); }
   .intro { max-width: 46ch; margin-top: 24px; font-size: clamp(1.0625rem, 1.1vw, 1.25rem); }
-  .heroArt { width: calc((100svh - var(--bar) - 20px) * 920 / 1220); min-width: calc(36rem * 920 / 1220); max-width: 100%; margin: 0 auto; }
 }
 
 /* ---------- where ---------- */

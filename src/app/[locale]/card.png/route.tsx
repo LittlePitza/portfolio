@@ -14,21 +14,21 @@ export function generateStaticParams() {
 
 const asset = (path: string) => readFile(join(process.cwd(), "src/assets", path));
 
-/** The social card: Luis on his blue, with the name and the line of the home page. */
+/** The social card: Perilla on yellow, with the name and the line of the home page. */
 export async function GET(_request: Request, { params }: RouteContext<"/[locale]/card.png">) {
   const { locale } = await params;
   const t = getDictionary(hasLocale(locale) ? locale : "en");
-  const [bold, medium, portrait] = await Promise.all([
+  const [bold, medium, perilla] = await Promise.all([
     asset("fonts/Archivo-ExtraBold.ttf"),
     asset("fonts/Archivo-Medium.ttf"),
-    asset("og/portrait.png"),
+    asset("og/perilla.png"),
   ]);
 
   return new ImageResponse(
     (
-      <div style={{ width: 1200, height: 630, display: "flex", position: "relative", background: "#a9cbff", color: "#141414", fontFamily: "Archivo" }}>
+      <div style={{ width: 1200, height: 630, display: "flex", position: "relative", background: "#f5b82e", color: "#141414", fontFamily: "Archivo" }}>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- drawn by satori, not by a browser */}
-        <img src={`data:image/png;base64,${portrait.toString("base64")}`} width={600} height={566} style={{ position: "absolute", right: 10, bottom: 0 }} />
+        <img src={`data:image/png;base64,${perilla.toString("base64")}`} width={560} height={560} style={{ position: "absolute", right: 24, top: 44 }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 640, padding: "56px 0 56px 60px" }}>
           <span style={{ fontSize: 30, fontWeight: 500 }}>{`${site.name} · ${t.home.role}`}</span>
           <span style={{ fontSize: 96, fontWeight: 800, lineHeight: 0.96, letterSpacing: -5 }}>{t.home.title}</span>

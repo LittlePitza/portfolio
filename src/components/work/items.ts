@@ -21,6 +21,8 @@ export interface ProjectItem {
   color: string;
   /** The text colour that reads on `color`. */
   ink: string;
+  /** Its machine's accent. */
+  accent: string;
 }
 
 export function projectItems(locale: Locale): ProjectItem[] {
@@ -37,9 +39,10 @@ export function projectItems(locale: Locale): ProjectItem[] {
     alt: machines[project.slug]!.alt[locale],
     color: project.color,
     ink: inkOn(project.color),
+    accent: project.accent,
   }));
 }
 
-/** A project's colour and its ink, as the stylesheets read them. */
-export const matStyle = ({ color, ink }: Pick<ProjectItem, "color" | "ink">) =>
-  ({ "--mat": color, "--mat-ink": ink }) as CSSProperties;
+/** A project's colour, its ink and its accent, as the stylesheets read them. */
+export const matStyle = ({ color, ink, accent }: Pick<ProjectItem, "color" | "ink" | "accent">) =>
+  ({ "--mat": color, "--mat-ink": ink, "--pop": accent }) as CSSProperties;

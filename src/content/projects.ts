@@ -19,6 +19,8 @@ export interface Project {
   links?: { label: string; href: string }[];
   /** The project's plane and swatch. */
   color: string;
+  /** The one accent of its machine, which reads on ink and on the plane. */
+  accent: string;
   /** The project's idea in a few words. */
   tagline: Localized;
 }
@@ -65,6 +67,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#F5B82E",
+    accent: "#f04010",
     tagline: { en: "tasks for people and for Claude", es: "tareas para personas y para Claude" },
   },
   {
@@ -103,6 +106,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#8EC5FF",
+    accent: "#f04010",
     tagline: { en: "one row, two apps", es: "una fila, dos apps" },
   },
   {
@@ -132,6 +136,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#8B3DFF",
+    accent: "#f5b82e",
     tagline: { en: "the server sets the price", es: "el precio lo pone el servidor" },
   },
   {
@@ -163,6 +168,7 @@ export const projects: Project[] = [
     },
     links: [{ label: "github.com/LittlePitza/meetscribe", href: "https://github.com/LittlePitza/meetscribe" }],
     color: "#0FA3B1",
+    accent: "#f5b82e",
     tagline: { en: "two tracks, all local", es: "dos pistas, todo local" },
   },
   {
@@ -202,6 +208,7 @@ export const projects: Project[] = [
     },
     links: [{ label: "github.com/LittlePitza/ti-hub", href: "https://github.com/LittlePitza/ti-hub" }],
     color: "#FF4A1C",
+    accent: "#f5b82e",
     tagline: { en: "portal + SLA engine", es: "portal + motor de SLA" },
   },
   {
@@ -235,6 +242,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#1FA37A",
+    accent: "#f5b82e",
     tagline: { en: "the rules live in PostgreSQL", es: "las reglas viven en PostgreSQL" },
   },
 ];

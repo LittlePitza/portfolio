@@ -6,9 +6,9 @@ import { EnterOnView } from "@/components/ui/EnterOnView";
 import { enterStep } from "@/components/ui/enterStep";
 import { MetaList, type MetaGroup } from "@/components/ui/MetaList";
 import { machines } from "@/components/machine/machines";
-import { Model } from "@/components/machine/Model";
-import { ModelApart } from "@/components/machine/ModelApart";
-import { ModelTurn } from "@/components/machine/ModelTurn";
+import { Machine } from "@/components/machine/Machine";
+import { MachineApart } from "@/components/machine/MachineApart";
+import { MachineLook } from "@/components/machine/MachineLook";
 import { matStyle, projectItems } from "./items";
 import { Name } from "./Name";
 import { ProjectDock } from "./ProjectDock";
@@ -42,7 +42,7 @@ export function CaseStudy({ locale, project }: Props) {
   return (
     <article className={styles.case} style={matStyle(item)}>
       <EnterOnView />
-      <ModelTurn />
+      <MachineLook />
       <header className={styles.hero}>
         <div className={styles.heroText}>
           <p className={styles.kind}>{`${item.category} · ${item.status}`}</p>
@@ -52,7 +52,7 @@ export function CaseStudy({ locale, project }: Props) {
           <p className={styles.summary}>{item.summary}</p>
         </div>
         <div data-case-cover className={styles.heroArt}>
-          <Model slug={item.slug} alt={item.alt} priority />
+          <Machine slug={item.slug} alt={item.alt} />
         </div>
       </header>
 
@@ -78,7 +78,7 @@ export function CaseStudy({ locale, project }: Props) {
       </section>
 
       <section aria-labelledby="apart-title" className={styles.apart}>
-        <ModelApart slug={item.slug} alt={item.alt} parts={parts.map(({ part }) => part)} />
+        <MachineApart slug={item.slug} alt={item.alt} />
         <div className={styles.legend}>
           <h2 id="apart-title" className={`type-display ${styles.legendTitle}`}>
             {t.work.apart}
@@ -105,7 +105,7 @@ export function CaseStudy({ locale, project }: Props) {
           <Name>{next.name}</Name> <span aria-hidden>→</span>
         </CurtainLink>
         <div className={styles.nextArt}>
-          <Model slug={next.slug} alt="" sizes="(min-width: 64rem) 45vw, 100vw" />
+          <Machine slug={next.slug} alt="" />
         </div>
       </div>
       <ProjectDock items={items} label={t.work.title} current={item.slug} />

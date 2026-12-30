@@ -1,7 +1,7 @@
 import type { Localized } from "@/i18n/config";
 
 interface Part {
-  /** The part's name in the 3D model, which is how its place on the picture is known. */
+  /** The part's name in the drawing (drawings.tsx), which numbers them in this same order. */
   part: string;
   title: Localized;
   text: Localized;
@@ -14,12 +14,12 @@ interface Machine {
   parts: readonly Part[];
 }
 
-/** Each project as a machine, by slug (docs/04-propuestas.md). All the data on them is invented. */
+/** Each project as a machine, by slug (docs/06-marca.md). All the data on them is invented. */
 export const machines: Readonly<Record<string, Machine>> = {
   "to-work": {
     alt: {
-      en: "A yellow console with a screen of tasks, eight check keys, a progress dial, a red Done key and a small Claude module plugged in by cable.",
-      es: "Una consola amarilla con una pantalla de tareas, ocho teclas de palomita, una perilla de avance, una tecla roja de hecho y un módulo de Claude conectado por cable.",
+      en: "A console with a screen of tasks, all ticked, a progress dial, an orange Done key and a small Claude module plugged in by cable.",
+      es: "Una consola con una pantalla de tareas palomeadas, una perilla de avance, una tecla naranja de hecho y un módulo pequeño de Claude conectado por cable.",
     },
     parts: [
       { part: "screen", title: { en: "The list", es: "La lista" }, text: { en: "The team's tasks, each with its key, its priority and its owner. It works offline too.", es: "Las tareas del equipo, cada una con su clave, prioridad y responsable. También funciona sin conexión." } },
@@ -29,8 +29,8 @@ export const machines: Readonly<Record<string, Machine>> = {
   },
   "to-planner": {
     alt: {
-      en: "A blue desk with a sheet of paper that has real switches in it, a yellow to-work card in a dock and a small display that reads LUNA-21.",
-      es: "Un escritorio azul con una hoja que tiene interruptores de verdad, una tarjeta amarilla de to-work en su base y una pantalla pequeña que dice LUNA-21.",
+      en: "A sheet of paper with real switches in it and a to-work card, both plugged into one display that reads LUNA-21.",
+      es: "Una hoja con interruptores de verdad y una tarjeta de to-work, las dos conectadas a una misma pantalla que dice LUNA-21.",
     },
     parts: [
       { part: "page", title: { en: "The page", es: "La página" }, text: { en: "A document whose checkboxes are real tasks.", es: "Un documento cuyas casillas son tareas de verdad." } },
@@ -40,8 +40,8 @@ export const machines: Readonly<Record<string, Machine>> = {
   },
   marketplace: {
     alt: {
-      en: "A purple scale with a hopper full of pellets, a price screen, a volume slider, a printed receipt and a green Pay key.",
-      es: "Una báscula morada con una tolva llena de pellets, una pantalla de precio, un control de volumen, un recibo impreso y una tecla verde de pagar.",
+      en: "A scale with a hopper full of pellets, a price screen, a volume slider, a dial, a printed receipt and a yellow Pay key.",
+      es: "Una báscula con una tolva llena de pellets, una pantalla de precio, un control de volumen, una perilla, un recibo impreso y una tecla amarilla de pagar.",
     },
     parts: [
       { part: "hopper", title: { en: "The material", es: "El material" }, text: { en: "Recycled resin with its data sheet, its price and its delivery in sight.", es: "Resina reciclada con ficha técnica, precio y entrega a la vista." } },
@@ -51,8 +51,8 @@ export const machines: Readonly<Record<string, Machine>> = {
   },
   meetscribe: {
     alt: {
-      en: "A teal tape recorder with two reels, a microphone, two level meters, a live transcript and the minutes coming out printed.",
-      es: "Una grabadora de cinta turquesa con dos carretes, un micrófono, dos medidores, la transcripción en vivo y el acta que sale impresa.",
+      en: "A tape recorder with two turning reels, a microphone, the voices drawn on a screen and the minutes coming out on paper.",
+      es: "Una grabadora con dos carretes que giran, un micrófono, las voces dibujadas en una pantalla y el acta que sale en papel.",
     },
     parts: [
       { part: "reels", title: { en: "Two tracks", es: "Dos pistas" }, text: { en: "The microphone and the call, transcribed live.", es: "El micrófono y la llamada, transcritos en vivo." } },
@@ -62,8 +62,8 @@ export const machines: Readonly<Record<string, Machine>> = {
   },
   "ti-hub": {
     alt: {
-      en: "An orange desk phone with a dial that measures the SLA, four keys for computer, terminal, network and access, and a printed support ticket.",
-      es: "Un teléfono naranja de escritorio con un reloj que mide el SLA, cuatro teclas de equipo, terminal, red y accesos, y un ticket de soporte impreso.",
+      en: "A desk phone with a dial that measures the SLA, two keys for computer and terminal, and a support ticket.",
+      es: "Un teléfono de escritorio con una perilla que mide el SLA, dos teclas de equipo y terminal, y un ticket de soporte.",
     },
     parts: [
       { part: "handset", title: { en: "The portal", es: "El portal" }, text: { en: "No friction: any worker can report a problem.", es: "Sin fricción: cualquier trabajador puede reportar una falla." } },
@@ -73,8 +73,8 @@ export const machines: Readonly<Record<string, Machine>> = {
   },
   attendance: {
     alt: {
-      en: "A green time clock with a clock face, a time card, fourteen pins for the fortnight, a large Punch button and a padlock.",
-      es: "Un reloj checador verde con carátula, una tarjeta de asistencia, catorce pines de la quincena, un botón grande de marcar y un candado.",
+      en: "A time clock with a large face, a time card, fourteen pins for the fortnight and a padlock.",
+      es: "Un reloj checador con carátula grande, una tarjeta de asistencia, catorce pines de la quincena y un candado.",
     },
     parts: [
       { part: "clock", title: { en: "The punch", es: "El marcaje" }, text: { en: "The server sets the time, never the browser.", es: "La hora la pone el servidor, nunca el navegador." } },

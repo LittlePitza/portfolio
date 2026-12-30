@@ -1,8 +1,8 @@
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { site } from "@/content/site";
-import { Walker } from "@/components/character/Walker";
-import { ContactEmail } from "./ContactEmail";
+import { PointsAt } from "@/components/character/PointsAt";
+import { ContactEmail, EMAIL_ID } from "./ContactEmail";
 import styles from "./site.module.css";
 
 interface Props {
@@ -41,7 +41,7 @@ export function ContactBlock({ locale, page = false }: Props) {
           </a>
         </li>
       </ul>
-      {page && <Walker className={styles.contactWalker} />}
+      {page && <PointsAt target={EMAIL_ID} className={styles.pointing} />}
     </section>
   );
 }

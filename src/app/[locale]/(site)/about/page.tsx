@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { capabilities, education, experience, facts, figures, languages, process } from "@/content/profile";
-import { headItems } from "@/content/head";
+import { tastes } from "@/content/tastes";
 import { formatRange } from "@/components/about/dates";
 import styles from "@/components/about/about.module.css";
-import { InsideHead } from "@/components/character/InsideHead";
+import { Tastes } from "@/components/character/Tastes";
 import { ContactBlock } from "@/components/site/ContactBlock";
 import { EnterOnView } from "@/components/ui/EnterOnView";
 import { localizedPageMetadata } from "@/lib/metadata";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
   return localizedPageMetadata({ locale, path: "/about", title: t.about.title, description: t.about.intro });
 }
 
-/** About: who he is beside the portrait that opens, then the journey, what he works with and how. */
+/** About: who he is beside the dial of what he likes, then the journey, what he works with and how. */
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
@@ -36,21 +36,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             <p className={styles.intro}>{t.intro}</p>
           </div>
           <div className={styles.heroArt}>
-            <InsideHead
-              items={headItems.map((item) => ({
-                icon: item.icon,
-                title: item.title[locale],
-                story: item.story[locale],
-                signature: item.signature[locale],
+            <Tastes
+              items={tastes.map((taste) => ({
+                id: taste.id,
+                title: taste.title[locale],
+                story: taste.story[locale],
+                signature: taste.signature[locale],
               }))}
-              labels={{
-                question: t.headQuestion,
-                hint: t.headHint,
-                open: t.headOpen,
-                shut: t.headClose,
-                close: t.close,
-                alt: t.headAlt,
-              }}
+              labels={{ title: t.tastes, alt: t.headAlt }}
             />
           </div>
         </header>
