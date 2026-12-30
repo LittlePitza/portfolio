@@ -6,13 +6,13 @@ if mode=="test":
     e,y=(A+[0,-14])[:2] if len(A)==2 else (A[0] if A else 0,-14)
     k.studio(**V,res=(1000,750) if not e else (960,840),samples=10); k.fit((y,),e); k.pose(e,y); t=time.time(); k.shot(out+"_test.png"); print("T",time.time()-t)
 if mode in("still","turn"):
-    big=mode=="still"; k.studio(**V,res=(1600,1200) if big else (800,600),samples=40 if big else 12); k.fit(YAWS)
+    big=mode=="still"; k.studio(**V,res=(1600,1200) if big else (1200,900),samples=40 if big else 8); k.fit(YAWS)
     for i,y in ([(8,-14)] if big else enumerate(YAWS)):
         f=f"{out}/{mode}_{i:02d}.png"
         if os.path.exists(f): continue
         k.pose(0,y); t=time.time(); k.shot(f); print("T",mode,i,time.time()-t,flush=True)
 if mode=="apart":
-    k.studio(**V,res=(840,735),samples=12); k.fit((-22,),1); N=13
+    k.studio(**V,res=(1120,980),samples=8); k.fit((-22,),1); N=13
     for i in range(N):
         f=f"{out}/apart_{i:02d}.png"
         if os.path.exists(f): continue

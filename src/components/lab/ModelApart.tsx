@@ -83,8 +83,8 @@ export function ModelApart({ slug, alt, parts }: Props) {
   return (
     <div ref={root} className={styles.machine}>
       {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
-      <img src={src(slug, FRAMES - 1)} width={840} height={735} alt={alt} loading="lazy" decoding="async" />
-      <canvas width={840} height={735} aria-hidden />
+      <img src={src(slug, FRAMES - 1)} width={1120} height={980} alt={alt} loading="lazy" decoding="async" />
+      <canvas width={1120} height={980} aria-hidden />
       {parts.map((part, index) => {
         const at = place?.[part];
         return (

@@ -31,7 +31,7 @@ export function Model({ slug, alt, priority = false, sizes = "(min-width: 64rem)
         decoding="async"
         draggable={false}
       />
-      <canvas width={800} height={600} aria-hidden />
+      <canvas width={1200} height={900} aria-hidden />
     </span>
   );
 }

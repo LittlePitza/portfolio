@@ -25,9 +25,9 @@ for n,slug in S.items():
     elif os.path.exists(f"{R}{n}_test.png") and not os.path.exists(d+"still-800.webp"): pass
     for i in range(17):
         s=f"{R}{n}/turn_{i:02d}.png"
-        if os.path.exists(s): save(s,f"{d}turn/{i:02d}.webp",(800,600),76); save(s,f"{d}turn-s/{i:02d}.webp",(480,360),72)
+        if os.path.exists(s): save(s,f"{d}turn/{i:02d}.webp",(1200,900),74); save(s,f"{d}turn-s/{i:02d}.webp",(480,360),72)
     for i in range(13):
         s=f"{R}{n}/apart_{i:02d}.png"
-        if os.path.exists(s): save(s,f"{d}apart/{i:02d}.webp",(840,735),76)
+        if os.path.exists(s): save(s,f"{d}apart/{i:02d}.webp",(1120,980),74)
     b=json.load(open(f"{R}{n}_places.json")); places[slug]={k:[round((v[0]+v[1])/2,3),max(round(v[2],3),.045)] for k,v in b.items()}
 json.dump(places,open(P+"src/components/lab/places.json","w"),indent=2); open(P+"src/components/lab/places.json","a").write("\n")
