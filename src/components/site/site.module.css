@@ -10,6 +10,7 @@
 .brand { flex: none; gap: 10px; padding: 0 9px; font-weight: 600; }
 .brand > svg { width: 30px; height: 30px; border-radius: 9px; }
 .brand > span { display: none; }
+:global(html[data-brand="initials"]) .brand > [data-mark-of="perilla"], :global(html:not([data-brand="initials"])) .brand > [data-mark-of="initials"] { display: none; }
 .links { padding: 4px; }
 .links > a { display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 clamp(5px, 2.4vw, 16px); border-radius: 99px; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
 .links > a[aria-current] { background: var(--color-ink); color: var(--color-paper); }

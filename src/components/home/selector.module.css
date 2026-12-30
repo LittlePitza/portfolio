@@ -30,8 +30,6 @@
 .knob { position: absolute; left: var(--edge); bottom: 28px; width: var(--head); aspect-ratio: 1; border-radius: 50%; cursor: grab; touch-action: none; pointer-events: auto; }
 .knob:active { cursor: grabbing; }
 .perilla { position: absolute; left: 50%; top: 50%; width: 220%; translate: -50% -50%; pointer-events: none; }
-.knob i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: currentColor; rotate: var(--at, -90deg); translate: 0 0; transform: translateX(calc(var(--head) * 1.24)); transition: scale var(--dur-base) var(--ease); }
-.knob i[data-on] { opacity: 0; }
 html:not([data-js]) .knob { display: none; }
 
 /* With scripts one description shows at a time, under the list. Without them each one stays
@@ -46,7 +44,7 @@ html[data-js] [data-active] > .about { visibility: visible; animation: about var
 @keyframes about { from { opacity: 0; translate: 0 10px; } }
 
 @media (min-width: 64rem) {
-  .screen { --head: clamp(8.5rem, 21svh, 15rem); --rim: calc(var(--head) * 2.5); --edge: 40px; min-height: max(100svh, 40rem); padding: calc(var(--bar) + 20px) 0 0; }
+  .screen { --head: clamp(8.5rem, 21svh, 15rem); --rim: calc(var(--head) * 2); --edge: 40px; min-height: max(100svh, 40rem); padding: calc(var(--bar) + 20px) 0 0; }
   .side { z-index: 1; width: 46%; padding: 0 0 32px 36px; pointer-events: none; }
   .side a { pointer-events: auto; }
   .title { max-width: none; margin-bottom: 16px; font-size: 1.125rem; }
@@ -57,11 +55,10 @@ html[data-js] [data-active] > .about { visibility: visible; animation: about var
   html[data-js] .side { padding-bottom: 15rem; }
   html[data-js] .about { inset: auto 0 32px calc(var(--edge) + var(--head) * 1.4); }
   .knob { bottom: 40px; }
-  .knob i { width: 10px; height: 10px; margin: -5px; }
 
   /* On a wide screen they share one place, and slide in from the side they are listed on. */
   .stage { position: absolute; inset: var(--bar) 0 auto auto; display: grid; place-items: center; width: 60%; height: calc(max(100svh, 40rem) - var(--bar)); overflow: visible; }
-  .slide { grid-area: 1 / 1; width: min(92%, 112svh); overflow: visible; transition: opacity var(--dur-base) var(--ease), translate var(--dur-slow) var(--ease), scale var(--dur-slow) var(--ease); }
+  .slide { grid-area: 1 / 1; justify-self: end; width: min(88%, 112svh); margin-right: 1%; overflow: visible; transition: opacity var(--dur-base) var(--ease), translate var(--dur-slow) var(--ease), scale var(--dur-slow) var(--ease); }
   .slide > * { width: 100%; margin: 0; }
   .slide[data-off] { opacity: 0; pointer-events: none; scale: 0.94; }
   .slide[data-side="before"] { translate: 0 -14%; }

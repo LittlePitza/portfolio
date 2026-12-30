@@ -6,6 +6,11 @@
 }
 .title { font-size: clamp(3.5rem, 11vw, 12rem); text-wrap: balance; }
 
+/* Initials grows his hair instead, a bar at a time, on his own blue. */
+:global(html[data-brand="initials"]) .panel { background: var(--color-sky); }
+:global(html[data-brand="initials"]) .dial i { display: none; }
+.perilla [data-bar] { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(clamp(0.1, var(--dial, 0) * 3.3 - var(--bar) * 1.05, 1)); }
+
 /* The dial at the foot: `--dial` goes from 0 to 1 and takes the quiff from the first dot to the last. */
 .dial { --head: clamp(7rem, 19svh, 13rem); position: absolute; left: 50%; bottom: 7svh; width: var(--head); aspect-ratio: 1; translate: -50% 0; }
 .perilla { position: absolute; left: 50%; top: 50%; width: 220%; translate: -50% -50%; --turn: calc(-91.3deg + var(--dial, 0) * 120deg); }

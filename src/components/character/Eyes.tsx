@@ -27,6 +27,9 @@ export function Eyes() {
         const turn = (parseFloat(el.style.getPropertyValue("--turn")) || 0) * (Math.PI / 180);
         const angle = Math.atan2(dy, dx) - turn;
         const flip = el.style.getPropertyValue("--flip") === "-1" ? -1 : 1;
+        const straight = Math.atan2(dy, dx);
+        el.style.setProperty("--gaze-x", (Math.cos(straight) * reach * 0.8).toFixed(2));
+        el.style.setProperty("--gaze-y", (Math.sin(straight) * reach * 0.8).toFixed(2));
         el.style.setProperty("--eye-x", (Math.cos(angle) * reach * flip).toFixed(2));
         el.style.setProperty("--eye-y", (Math.sin(angle) * reach * 0.8).toFixed(2));
       }

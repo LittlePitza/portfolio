@@ -48,7 +48,7 @@ const en = {
     /** Ids, not copy: shared links point at them. */
     anchors: { capabilities: "capabilities", journey: "journey", process: "process" },
     tastes: "What I like",
-    headAlt: "Luis drawn in simple shapes: a round head, a quiff that points, a beard ridged like a dial, a black T-shirt and an orange overshirt.",
+    headAlt: "Luis drawn in simple shapes: hair combed up, a full beard, a black T-shirt and an orange overshirt.",
     capabilities: "What I work with",
     journey: "Journey",
     process: "How I build",

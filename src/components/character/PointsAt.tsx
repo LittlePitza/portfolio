@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { angleTo, turnTo } from "./aim";
+import { pointAt } from "./aim";
 import { Perilla } from "./Perilla";
 
 interface Props {
@@ -20,7 +20,7 @@ export function PointsAt({ target, alt, className }: Props) {
       const perilla = root.current?.querySelector<HTMLElement>("[data-perilla]");
       const box = document.getElementById(target)?.getBoundingClientRect();
       if (!perilla || !box) return;
-      turnTo(perilla, angleTo(perilla, box.left + box.width / 2, box.top + box.height / 2), true);
+      pointAt(perilla, box.left + box.width / 2, box.top + box.height / 2, true);
     };
     aim();
     window.addEventListener("resize", aim);

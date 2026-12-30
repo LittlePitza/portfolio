@@ -48,7 +48,7 @@ const es: typeof en = {
     statement: "Escribo herramientas para quienes las usan todos los días y respondo por que sigan funcionando.",
     anchors: { capabilities: "capacidades", journey: "trayectoria", process: "proceso" },
     tastes: "Lo que me gusta",
-    headAlt: "Luis dibujado con formas simples: cabeza redonda, copete que apunta, barba con las estrías de una perilla, playera negra y sobrecamisa naranja.",
+    headAlt: "Luis dibujado con formas simples: cabello peinado hacia arriba, barba completa, playera negra y sobrecamisa naranja.",
     capabilities: "Con qué trabajo",
     journey: "Trayectoria",
     process: "Cómo construyo",

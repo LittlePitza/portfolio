@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { angleTo, turnTo } from "@/components/character/aim";
+import { angleTo, pointAt } from "@/components/character/aim";
 import { Perilla } from "@/components/character/Perilla";
 import { CurtainLink } from "@/components/chrome/Curtain";
 import { Machine } from "@/components/machine/Machine";
@@ -51,21 +51,18 @@ export function Selector({ items, title, label, open, chosen }: Props) {
   const angles = useRef<number[]>([]);
   const turning = useRef<{ x: number; y: number; moved: boolean } | null>(null);
 
-  // The quiff goes to the current name, and the dots of the dial to all of them.
+  // The hair goes to the current name.
   useEffect(() => {
     const aim = () => {
       const perilla = knob.current?.querySelector<HTMLElement>("[data-perilla]");
       const names = list.current?.querySelectorAll<HTMLElement>("[data-name]");
       if (!perilla || !names) return;
-      angles.current = Array.from(names, (name) => {
+      const places = Array.from(names, (name) => {
         const box = name.getBoundingClientRect();
-        const letter = parseFloat(getComputedStyle(name).fontSize);
-        return angleTo(perilla, box.left + letter * INTO_NAME, box.top + box.height / 2);
+        return [box.left + parseFloat(getComputedStyle(name).fontSize) * INTO_NAME, box.top + box.height / 2] as const;
       });
-      knob.current!.querySelectorAll<HTMLElement>("[data-dot]").forEach((dot, index) => {
-        dot.style.setProperty("--at", `${(-angles.current[index]!).toFixed(1)}deg`);
-      });
-      turnTo(perilla, angles.current[active]!);
+      angles.current = places.map(([x, y]) => angleTo(perilla, x, y));
+      pointAt(perilla, ...places[active]!);
     };
     aim();
     void document.fonts.ready.then(aim);
@@ -205,9 +202,6 @@ export function Selector({ items, title, label, open, chosen }: Props) {
             turning.current = null;
           }}
         >
-          {items.map((item, index) => (
-            <i key={item.slug} data-dot data-on={index === active || undefined} />
-          ))}
           <Perilla className={styles.perilla} />
         </div>
         <p role="status" className="sr-only">

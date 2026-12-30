@@ -1,10 +1,23 @@
-# Perilla, la marca
+# La marca, en dos versiones
+
+Hay dos versiones en comparación: Iniciales y Perilla. En las vistas previas un control de la esquina
+cambia una por otra; no aparece en el sitio público y se va, junto con la versión que no quede, cuando
+se elija. Los seis proyectos sirven para las dos: solo cambia la aguja de sus perillas.
+
+## Iniciales
+
+Toda la cara es una H: las patillas son sus dos postes y el bigote su barra. La nariz es una L. Una
+línea de aire separa la H del pelo y de la barba, para que la letra se lea sola. El pelo son tres
+barras que no se deforman: se inclinan desde su base para apuntar, y en el cambio de página crecen una
+por una. `scripts/brand/initials.py` construye los contornos y `export_initials.py` los escribe.
+
+## Perilla
 
 Perilla es la barba y también el botón que se gira. De ahí sale todo: una cabeza redonda, una barba
 con las estrías de una perilla real y un copete que apunta. En español el nombre es un juego de
 palabras; en inglés nunca se usa, y la idea se entiende igual porque se ve girar.
 
-## El símbolo
+### El símbolo
 
 - Una retícula de unidades con el centro de la cabeza en 0, 0. La cabeza es un círculo de 15.
 - El copete sale del círculo por su tangente y vuelve a él con una curva suave. En reposo apunta a
@@ -28,7 +41,7 @@ palabras; en inglés nunca se usa, y la idea se entiende igual porque se ve gira
 Archivo para el nombre y los títulos, Geist para leer. Junto al símbolo, el nombre va en Archivo de
 peso 760 y con el espacio entre letras cerrado.
 
-## Qué hace en el sitio
+### Qué hace en el sitio
 
 Siempre un mismo gesto: gira y apunta.
 

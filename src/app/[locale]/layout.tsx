@@ -8,13 +8,15 @@ import { site } from "@/content/site";
 import { TabTitle } from "@/components/chrome/TabTitle";
 import { Curtain } from "@/components/chrome/Curtain";
 import { UpdateWatcher } from "@/components/chrome/UpdateWatcher";
+import { BrandSwitch } from "@/components/chrome/BrandSwitch";
+import { BRAND_KEY, comparesBrands } from "@/lib/brand";
 import { socialImage } from "@/lib/metadata";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
 /** Runs in <head>, before the first paint: from here on CSS may hide what only a script can show. */
-const MARK_SCRIPTS = `document.documentElement.setAttribute("data-js","")`;
+const MARK_SCRIPTS = `document.documentElement.setAttribute("data-js","");try{if(localStorage.getItem("${BRAND_KEY}")==="perilla")document.documentElement.dataset.brand="perilla"}catch{}`;
 
 export const viewport: Viewport = {
   themeColor: "#ecece9",
@@ -53,7 +55,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
 
   return (
     // The mark lands on <html> before React arrives, which hydration is right to notice and wrong to undo.
-    <html lang={locale} suppressHydrationWarning className={`${geistSans.variable} ${archivo.variable} h-full antialiased`}>
+    <html lang={locale} data-brand="initials" suppressHydrationWarning className={`${geistSans.variable} ${archivo.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MARK_SCRIPTS }} />
       </head>
@@ -68,6 +70,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <Curtain loadingLabel={t.curtain.label}>
           {children}
         </Curtain>
+        {comparesBrands && <BrandSwitch />}
         <TabTitle messages={t.tab} />
         <UpdateWatcher message={t.update.message} action={t.update.action} />
       </body>

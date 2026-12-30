@@ -78,10 +78,12 @@ const Quiff = ({
   <g transform={`translate(${x} ${y}) rotate(${turn})`}>
     <g data-move={move}>
       <path
+        data-needle="perilla"
         transform={`scale(${size})`}
         d="M-20 0C-20-13-11-19-6-29C-2-37-1-45-4-55C11-49 19-38 19.500-25C19.800-16 20-9 20 0A20 20 0 0 1-20 0Z"
         fill={fill}
       />
+      <path data-needle="initials" transform={`scale(${size})`} d="M-18 15V-49H-3V0H18V15Z" fill={fill} />
     </g>
   </g>
 );

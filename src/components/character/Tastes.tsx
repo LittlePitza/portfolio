@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { angleTo, turnTo } from "./aim";
+import { pointAt } from "./aim";
 import { Perilla } from "./Perilla";
 import styles from "./tastes.module.css";
 
@@ -20,7 +20,7 @@ interface Props {
 /** The dial opens on the one straight up. */
 const FIRST = 3;
 /** Degrees between one stop and the next. */
-const STEP = 22;
+const STEP = 24;
 
 /**
  * What he likes, on a dial: the stops sit around his head, and pressing one turns the quiff to it
@@ -37,7 +37,7 @@ export function Tastes({ items, labels }: Props) {
       const perilla = root.current?.querySelector<HTMLElement>("[data-perilla]");
       const stop = root.current?.querySelector("[aria-pressed='true']")?.getBoundingClientRect();
       if (!perilla || !stop) return;
-      turnTo(perilla, angleTo(perilla, stop.left + stop.width / 2, stop.top + stop.height / 2), true);
+      pointAt(perilla, stop.left + stop.width / 2, stop.top + stop.height / 2, true);
     };
     aim();
     window.addEventListener("resize", aim);
