@@ -99,7 +99,7 @@ export function BeardBust({ messages, label, className }: { messages: string[]; 
   });
   return (
     <button type="button" className={className} aria-label={label} onClick={() => next.current()}>
-      <svg ref={svg} viewBox="0 0 600 840" aria-hidden="true" dangerouslySetInnerHTML={{ __html: FIRST_A }} />
+      <svg ref={svg} viewBox="0 0 600 830" aria-hidden="true" dangerouslySetInnerHTML={{ __html: FIRST_A }} />
     </button>
   );
 }

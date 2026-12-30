@@ -236,7 +236,7 @@ export function sceneA(time: number): Scene {
     },
     id: "fa",
   });
-  return { bg: t >= 3.18 ? next : now, svg: out, at: t > 2.8 ? n + 1 : n };
+  return { bg: t >= 3.18 ? next : now, svg: out, at: t > 2.94 ? n + 1 : n };
 }
 
 /* ---------- 2: he turns the crank and the sign rolls on ---------- */

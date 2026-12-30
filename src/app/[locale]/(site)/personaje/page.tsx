@@ -41,8 +41,8 @@ export default async function CharacterPage({ params }: PageProps<"/[locale]">) 
 
       <section className={styles.hero} data-version="2">
         <h2 className={`type-display ${styles.big}`}>
-          <span>Le falta</span> <span>
-            un tornill<span className={styles.hole}>o</span>
+          <span>Le falta un</span> <span>
+            tornill<span className={styles.hole}>o</span>
           </span>
         </h2>
         <p className={styles.idea}>

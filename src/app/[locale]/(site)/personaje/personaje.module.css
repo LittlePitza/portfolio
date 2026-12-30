@@ -22,14 +22,13 @@
 
 @media (min-width: 64rem) {
   .big { font-size: min(17vw, 34svh); }
-  .hero[data-version="2"] .big { font-size: min(14vw, 32svh); }
+  .hero[data-version="2"] .big { font-size: min(13.5vw, 32svh); }
   .big > span { left: 36px; }
   .big > span:first-of-type { top: 24px; }
   .big > span:last-of-type { bottom: 32px; }
-  .hero[data-version="2"] .big > span:last-of-type { left: auto; right: 36px; }
   .idea { top: 50%; left: 44px; max-width: 26ch; font-size: 1.25rem; }
   .bustA { left: auto; right: 9%; width: auto; height: 97%; translate: none; }
-  .bustB { left: 46%; width: auto; height: 94%; }
+  .bustB { left: auto; right: 5%; width: auto; height: 94%; translate: none; }
 }
 
 /* ---------- his gestures ---------- */
@@ -41,9 +40,11 @@
 .chain svg { display: block; width: min(100%, 26rem); height: auto; margin-inline: auto; overflow: visible; }
 .crank { display: grid; gap: 20px; padding: 28px 24px 0; background: var(--color-bg); }
 .crank svg { display: block; width: 100%; height: auto; overflow: visible; }
+.crank text { font: 700 112px var(--font-archivo), sans-serif; letter-spacing: -0.045em; }
 
 @media (min-width: 64rem) {
   .chain, .crank { grid-template-columns: 1fr 1fr; padding: 40px 44px 0; min-height: calc(100svh - 32px); }
+  .crank { grid-template-columns: 1fr 2fr; }
   .chain > div { flex-direction: column; justify-content: space-between; padding-bottom: 72px; }
   .chain > div > p:last-child { font-size: clamp(4rem, 8vw, 9rem); min-height: 0; }
   .chain svg, .crank svg { width: auto; height: calc(100svh - 72px); margin-inline: auto; }
