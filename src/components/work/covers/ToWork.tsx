@@ -36,7 +36,10 @@ export function ToWork() {
             <span className={`${s.check} ${s[task.priority]}`} />
             <span className={s.title}>{task.title}</span>
             <span className={s.key}>{task.key}</span>
-            <span className={s.state}>{task.state}</span>
+            <span className={s.state}>
+              <span>{task.state}</span>
+              {"live" in task && <span>Hecha</span>}
+            </span>
             <span className={s.who}>{task.who}</span>
           </span>
         ))}

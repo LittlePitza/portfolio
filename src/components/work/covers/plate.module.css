@@ -61,7 +61,7 @@
 .plate[data-view="model"] .stage > * {
   transform-style: preserve-3d;
   transform:
-    translateY(calc(var(--k) * 5em))
+    translateY(calc(var(--k) * 3.5em))
     rotateX(calc(var(--k) * (54deg - var(--ty, 0) * 5deg)))
     rotateZ(calc(var(--k) * (-34deg + var(--tx, 0) * 9deg)))
     scale(calc(1 - .2 * var(--k)));
@@ -70,7 +70,7 @@
   content: ""; position: absolute; inset: 0; border: .15em solid #141414; background-color: var(--mat); pointer-events: none;
   background-image: radial-gradient(rgb(20 20 20 / .3) .07em, transparent .09em); background-size: 1.2em 1.2em;
 }
-.plate[data-view="model"] .frag { box-shadow: 0 0 0 #141414; transform: translateZ(calc(var(--k) * var(--z) * 4.4em)) var(--rest, rotate(0deg)); transition: opacity .45s var(--ease), filter .45s var(--ease); }
+.plate[data-view="model"] .frag { box-shadow: 0 0 0 #141414; transform: translateZ(calc(var(--k) * var(--z) * 3.3em)) var(--rest, rotate(0deg)); transition: opacity .45s var(--ease), filter .45s var(--ease); }
 /* Each piece carries the number the legend explains. */
 .plate[data-view="model"] .frag::after {
   position: absolute; z-index: 9; right: .5em; top: .5em; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%;
