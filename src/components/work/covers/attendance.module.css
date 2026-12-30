@@ -72,17 +72,17 @@
 .prompt { color: #9b9ba1; }
 .error { color: #f87171; }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   /* The fortnight grows back in, and the database says no again. */
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .bars b { animation: grow .8s calc(var(--i) * 35ms) cubic-bezier(.22, 1, .36, 1) both; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .sql { animation: refuse .5s cubic-bezier(.36, .07, .19, .97) both; }
+  :is([data-plate]:hover, [data-live]) .bars b { animation: grow .8s calc(var(--i) * 35ms) cubic-bezier(.22, 1, .36, 1) both; }
+  :is([data-plate]:hover, [data-live]) .sql { animation: refuse .5s cubic-bezier(.36, .07, .19, .97) both; }
 }
 @keyframes grow { from { transform: scaleY(0); } }
 @keyframes refuse {
-  20% { transform: rotate(1.5deg) translateX(-.45em); }
-  40% { transform: rotate(1.5deg) translateX(.4em); }
-  60% { transform: rotate(1.5deg) translateX(-.3em); }
-  80% { transform: rotate(1.5deg) translateX(.2em); }
+  20% { translate: -.45em; }
+  40% { translate: .4em; }
+  60% { translate: -.3em; }
+  80% { translate: .2em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

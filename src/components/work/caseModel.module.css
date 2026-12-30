@@ -1,0 +1,42 @@
+@reference "../../app/globals.css";
+
+/* The exploded cover and its legend (docs/03-modelos.md). */
+
+.section {
+  align-items: center;
+}
+
+/* The pieces leave the plate's box as they rise, so the room keeps them off the text. */
+.room {
+  aspect-ratio: 1 / 1;
+  overflow-x: clip;
+}
+
+@variant stage {
+  .room {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Pointing at a line keeps its piece and lets the other two go quiet. */
+@media (hover: hover) {
+  .section:has([data-piece="1"]:hover) [data-model-stage] > * > :not(:nth-child(1)),
+  .section:has([data-piece="2"]:hover) [data-model-stage] > * > :not(:nth-child(2)),
+  .section:has([data-piece="3"]:hover) [data-model-stage] > * > :not(:nth-child(3)) {
+    opacity: 0.18;
+  }
+}

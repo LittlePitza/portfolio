@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: "Luis Hernández — I build the systems I operate",
     description:
-      "Full-stack developer and IT lead in Querétaro, Mexico. Sole author of five production systems on Next.js, TypeScript and PostgreSQL.",
+      "Full-stack developer in Querétaro, Mexico. I design, build and maintain internal systems with Next.js, TypeScript and PostgreSQL.",
   },
   nav: {
     work: "Work",
@@ -15,7 +15,7 @@ const en = {
     home: "home",
   },
   frame: {
-    identity: "Full-stack & IT",
+    identity: "Full-stack",
     workingFrom: "Working from",
     city: "Querétaro, MX",
     inquiries: "Email",
@@ -32,9 +32,9 @@ const en = {
   },
   curtain: { label: "Loading {page}" },
   hero: {
-    eyebrow: "Full-stack developer & IT lead",
+    eyebrow: "Full-stack developer",
     tagline: "I build the systems I operate.",
-    sub: "Most IT managers buy their tools. I write the ones my department runs on, and answer for their uptime on the same report.",
+    sub: "I design, build and maintain the tools a team works with, from the database to the last animation.",
     ctaWork: "See the work ↓",
     portrait: "Behind the code",
   },
@@ -55,6 +55,7 @@ const en = {
     prev: "Previous",
     links: "Links",
     about: "About the project",
+    model: "Exploded view",
   },
   index: {
     title: "Index",
@@ -66,7 +67,7 @@ const en = {
     title: "About",
     intro:
       "I build software and work across the data, infrastructure and operations it needs to run. My experience includes building an IT department and managing technology innovation projects, from planning through launch.",
-    statement: "I write the tools my department runs on, and answer for their uptime in the same report.",
+    statement: "I write the tools my team uses, and answer for keeping them running.",
     /** Ids, not copy: each About layer opens from `#<id>`, so a change breaks shared links. */
     anchors: { capabilities: "capabilities", journey: "journey", process: "process" },
     facts: "Facts",

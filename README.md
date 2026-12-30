@@ -12,7 +12,7 @@
 </p>
 
 <h3 align="center"><a href="https://lhernandez.dev">lhernandez.dev</a></h3>
-<p align="center">Full-stack developer and IT lead in Querétaro, Mexico.<br>Selected projects, technical capabilities and professional experience.</p>
+<p align="center">Full-stack developer in Querétaro, Mexico.<br>Selected projects, technical capabilities and professional experience.</p>
 
 <br>
 
@@ -40,11 +40,11 @@ app with pre-rendered pages and no runtime data layer at all.
     </td>
     <td width="33%" valign="top">
       <strong>Selected work</strong><br>
-      Home opens with the name and then turns into a carousel of nine projects. The wheel, a vertical swipe or the arrow keys move one project per gesture (GSAP Observer); each cover rolls in from below and the neighbours peek in at the edges. <code>/work</code> is the index: every project in one table, with its cover following the cursor.
+      Home opens with the name and then turns into a carousel of projects. The wheel, a vertical swipe or the arrow keys move one project per gesture (GSAP Observer); each cover rolls in from below and the neighbours peek in at the edges. Every cover is a working model: three pieces at different depths that run the project's own mechanism, travel into the case page when pressed and come apart there. <code>/work</code> is the index: every project in one table, with its cover following the cursor.
     </td>
     <td width="33%" valign="top">
       <strong>Small details</strong><br>
-      Between pages a light curtain rises with the destination's name while the character walks in pushing a line. About is a single screen: tap the portrait and the top of his head lifts while the things on his mind float out, each with its own story. The 404 is an incident report. Leave the tab and the title asks you back.
+      Between pages without a cover to follow, a light curtain rises with the destination's name while the character walks in pushing a line. About is a single screen: tap the portrait and the top of his head lifts while the things on his mind float out, each with its own story. The 404 is an incident report. Leave the tab and the title asks you back.
     </td>
   </tr>
   <tr>

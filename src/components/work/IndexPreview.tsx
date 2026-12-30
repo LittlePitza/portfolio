@@ -83,7 +83,7 @@ export function IndexPreview({ covers, children }: Props) {
               data-[visible=true]:opacity-100"
           >
             {covers.map((cover, index) => (
-              <div key={index} className={`absolute inset-0 ${index === active ? "" : "hidden"}`}>
+              <div key={index} data-live={index === active || undefined} className={`absolute inset-0 ${index === active ? "" : "hidden"}`}>
                 {cover}
               </div>
             ))}

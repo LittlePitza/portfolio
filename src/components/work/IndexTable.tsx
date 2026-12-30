@@ -41,7 +41,7 @@ const cell = (phone: string, column: number, extra = "text-ui") =>
   `${phone} ${STAGE_COLUMN[column]} stage:row-start-1 ${extra}`;
 
 /**
- * The nine projects as a table (section 6.5): one row each, the whole row a link to the
+ * The projects as a table (section 6.5): one row each, the whole row a link to the
  * case study. Table parts are laid on the page grid so every column starts on a grid
  * line, which is why they carry their roles explicitly: a display other than table
  * would otherwise drop the semantics in some browsers. On a phone each row is a block

@@ -10,6 +10,8 @@ interface Props {
   color: string;
   /** What the drawing shows, for anyone who cannot see it. */
   alt: string;
+  /** "model" pulls the pieces apart, for a case page (plate.module.css); a flat cover otherwise. */
+  view?: "model";
   children: ReactNode;
 }
 
@@ -20,22 +22,25 @@ interface Props {
  * 320px phone and across a full-width case page, and never goes soft the way
  * a scaled screenshot does. Assistive technology reads it as one image.
  */
-export function Plate({ caption, figure, color, alt, children }: Props) {
+export function Plate({ caption, figure, color, alt, view, children }: Props) {
   return (
     <div
       role="img"
       aria-label={alt}
       data-plate
+      data-view={view}
       data-nosnippet
       className={styles.plate}
       style={{ "--mat": color, "--mat-ink": inkOn(color) } as CSSProperties}
     >
       <div className={styles.inner} aria-hidden>
-        <div className={styles.caption}>
-          <span>{caption}</span>
-          <span>{figure}</span>
-        </div>
-        <div className={styles.stage}>{children}</div>
+        {!view && (
+          <div className={styles.caption}>
+            <span>{caption}</span>
+            <span>{figure}</span>
+          </div>
+        )}
+        <div data-model-stage className={styles.stage}>{children}</div>
       </div>
     </div>
   );

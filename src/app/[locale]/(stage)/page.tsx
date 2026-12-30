@@ -13,9 +13,10 @@ import { ProjectItem } from "@/components/home/ProjectItem";
 import styles from "@/components/home/carousel.module.css";
 import { EnterOnView } from "@/components/ui/EnterOnView";
 import { Cover } from "@/components/work/Cover";
+import { ModelDriver } from "@/components/work/ModelDriver";
 import { projectSlides } from "@/components/work/slides";
 
-/** Home (section 6.1): the cover screen and the nine projects, one DOM for both layouts. */
+/** Home (section 6.1): the cover screen and the projects, one DOM for both layouts. */
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
@@ -72,6 +73,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <NamesList label={t.work.projects} projects={slides} />
       </Canvas>
       <EnterOnView />
+      <ModelDriver />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </PreloaderProvider>
   );

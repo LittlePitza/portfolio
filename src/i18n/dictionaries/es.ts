@@ -4,7 +4,7 @@ const es: typeof en = {
   meta: {
     title: "Luis Hernández — Construyo los sistemas que opero",
     description:
-      "Desarrollador full-stack y responsable de TI en Querétaro, México. Autor único de cinco sistemas en producción sobre Next.js, TypeScript y PostgreSQL.",
+      "Desarrollador full-stack en Querétaro, México. Diseño, programo y mantengo sistemas internos con Next.js, TypeScript y PostgreSQL.",
   },
   nav: {
     work: "Trabajo",
@@ -17,7 +17,7 @@ const es: typeof en = {
     home: "inicio",
   },
   frame: {
-    identity: "Full-stack y TI",
+    identity: "Full-stack",
     workingFrom: "Trabajando desde",
     city: "Querétaro, MX",
     inquiries: "Correo",
@@ -34,9 +34,9 @@ const es: typeof en = {
   },
   curtain: { label: "Cargando {page}" },
   hero: {
-    eyebrow: "Desarrollador full-stack y responsable de TI",
+    eyebrow: "Desarrollador full-stack",
     tagline: "Construyo los sistemas que opero.",
-    sub: "La mayoría de los responsables de TI compran sus herramientas. Yo escribo las que usa mi departamento y respondo por su disponibilidad en el mismo reporte.",
+    sub: "Diseño, programo y mantengo las herramientas con las que trabaja un equipo, de la base de datos a la última animación.",
     ctaWork: "Ver el trabajo ↓",
     portrait: "Detrás del código",
   },
@@ -57,6 +57,7 @@ const es: typeof en = {
     prev: "Anterior",
     links: "Enlaces",
     about: "Sobre el proyecto",
+    model: "Despiece",
   },
   index: {
     title: "Índice",
@@ -69,7 +70,7 @@ const es: typeof en = {
     intro:
       "Desarrollo software y participo en todo lo que necesita para funcionar: datos, infraestructura y operación. Mi experiencia incluye el desarrollo de un departamento de sistemas y la gestión de proyectos de innovación tecnológica, desde la planeación hasta su puesta en marcha.",
     statement:
-      "Escribo las herramientas que usa mi departamento y respondo por su disponibilidad en el mismo reporte.",
+      "Escribo las herramientas que usa mi equipo y respondo por que sigan funcionando.",
     anchors: { capabilities: "capacidades", journey: "trayectoria", process: "proceso" },
     facts: "Datos",
     process: "Cómo construyo",
