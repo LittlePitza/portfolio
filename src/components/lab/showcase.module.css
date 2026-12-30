@@ -1,7 +1,7 @@
 /* Proposal A: one project per screen, each panel covering the last. */
 
 .stack { display: grid; row-gap: 16px; padding-inline: var(--side); }
-.panel { position: relative; min-height: 34rem; }
+.panel { position: relative; min-height: 34rem; scroll-margin-top: var(--bar); }
 .inner {
   position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; height: 100%; min-height: inherit; overflow: hidden; border-radius: var(--round);
   background: var(--mat); color: var(--mat-ink);
@@ -49,7 +49,7 @@
 }
 /* Under the machine, not under the text: on the first screen the dock is over the panel. */
 @media (min-width: 64rem) {
-  .dock { left: 43%; translate: 0 0; }
+  .dock { right: var(--side); left: auto; translate: 0 0; }
   .dock[data-away] { translate: 0 200%; }
 }
 @media (min-width: 64rem) and (min-height: 36rem) {

@@ -9,15 +9,15 @@ places={}
 def fade(im):
     """The floor's shadow dies out before the edge of the picture; the machine is left alone."""
     a=np.asarray(im.convert("RGBA")).astype("float32"); h,w=a.shape[:2]
-    x=np.minimum(np.arange(w),np.arange(w)[::-1])/(w*.14); y=np.minimum(np.arange(h),np.arange(h)[::-1])/(h*.14)
+    x=np.minimum(np.arange(w),np.arange(w)[::-1])/(w*.24); y=np.minimum(np.arange(h),np.arange(h)[::-1])/(h*.24)
     r=np.clip(np.minimum(x[None,:],y[:,None]),0,1); r=r*r*(3-2*r)
     shadow=(a[...,:3].max(-1)<40)&(a[...,3]<235)
-    a[...,3]=np.where(shadow,a[...,3]*r,a[...,3]); return Image.fromarray(a.astype("uint8"),"RGBA")
+    a[...,3]=np.where(shadow,a[...,3]*r,a[...,3]); a[...,3][a[...,3]<3]=0; return Image.fromarray(a.astype("uint8"),"RGBA")
 def save(src,dst,size,q):
     if os.path.exists(dst) and os.path.getmtime(dst)>os.path.getmtime(src): return
     os.makedirs(os.path.dirname(dst),exist_ok=True); im=Image.open(src)
     if im.size!=size: im=im.resize(size,Image.LANCZOS)
-    im=fade(im); im.save(dst,quality=q,alpha_quality=80,method=6)
+    im=fade(im); im.save(dst,quality=q,alpha_quality=95,method=6)
 for n,slug in S.items():
     d=f"{P}public/models/{slug}/"
     s=f"{R}{n}/still_08.png"

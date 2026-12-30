@@ -1,7 +1,7 @@
 /* The page that lists the three proposals. */
 
 .page { display: grid; gap: 32px; padding: 48px var(--side); }
-.title { max-width: 16ch; font-size: clamp(2.5rem, 6vw, 6rem); }
+.title { font-size: clamp(2.5rem, 4vw, 5rem); }
 .cards { display: grid; gap: 16px; }
 .card { position: relative; padding: 16px 16px 24px; border-radius: var(--round); background: var(--color-paper); }
 .card > p { max-width: 40ch; margin: 10px 8px 0; font-size: 1.125rem; line-height: 1.45; }
