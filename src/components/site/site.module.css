@@ -65,7 +65,7 @@
   .contact { padding: 56px 48px 40px; }
   .contactLead { font-size: 1.25rem; }
   .contactLinks { margin-top: 72px; }
-  .contact[data-page] .contactTitle { max-width: 6.2em; font-size: clamp(2.75rem, 7.6cqi, 8rem); }
+  .contact[data-page] .contactTitle { max-width: 7.6em; font-size: clamp(2.75rem, 7.6cqi, 8rem); }
   .contact[data-page] { min-height: max(calc(100svh - var(--bar) - 64px), 36rem); }
   .contact[data-page] .contactLinks { margin-top: auto; padding-top: 48px; }
   .portrait { position: absolute; right: 1%; bottom: 0; width: min(50%, 92svh); margin: 0; }
