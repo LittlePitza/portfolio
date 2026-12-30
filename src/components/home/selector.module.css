@@ -11,9 +11,10 @@
 /* On a phone the machines are a row that snaps. */
 .stage { flex: none; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .slide { flex: 0 0 100%; scroll-snap-align: center; overflow: hidden; }
-.slide > * { width: min(86%, 44svh); margin: 1% auto 4%; }
+.slide > * { width: min(80%, 40svh); margin: 1% auto 2%; }
 
-.side { position: relative; flex: 1; padding: 0 var(--side) 24px; }
+/* He stands right under the machine, so that a touch on the list changes something in sight. */
+.side { position: relative; order: 1; flex: 1; padding: 14px var(--side) 24px; }
 .title { margin-bottom: 8px; font-size: clamp(0.875rem, 4vw, 1rem); font-weight: 500; line-height: 1.35; }
 .names { display: grid; justify-items: start; }
 .names li { max-width: 100%; margin-left: calc(var(--in) * var(--rim)); }
@@ -27,7 +28,7 @@
 .about .summary { display: none; }
 .tagline::first-letter { text-transform: uppercase; }
 
-/* With scripts one description shows at a time, over the name he pushes. Without them each one
+/* With scripts one description shows at a time, at the foot of the list. Without them each one
    stays under its name, and the whole thing is a page that scrolls. */
 html:not([data-js]) .name { font-weight: 700; }
 html:not([data-js]) .about { margin-bottom: 24px; }
