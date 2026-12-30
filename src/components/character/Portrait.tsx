@@ -78,7 +78,7 @@ export function Portrait({ alt, open = false, opens = false, priority = false, c
           el.toggleAttribute("data-live", true);
         };
         if (!isOpen) el.removeAttribute("data-live");
-        else if (isReady(opened)) show();
+        else if (opened.naturalWidth > 0) show();
         else opened.onload = show;
       };
       return;
