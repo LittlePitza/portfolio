@@ -22,15 +22,14 @@ export const facts: Localized<string[]> = {
  */
 export const figures: { value: string; label: Localized }[] = [
   {
-    // Projects whose status is in production or on sale: TI Hub, Attendance, the
-    // maintenance portal, the B2B marketplace and PIMSA Web.
-    value: "5",
-    label: { en: "systems in production, sole author", es: "sistemas en producción, autor único" },
+    // The selected projects people work with: to-work, the B2B marketplace, TI Hub and Attendance.
+    value: "4",
+    label: { en: "systems people work with", es: "sistemas con los que trabaja gente" },
   },
   {
-    // 160 tests (TI Hub) + 329 (MeetScribe) + 216 (Password Vault) and 345 SQL
-    // assertions (Attendance), from each project's numbers.
-    value: "1,050",
+    // Tests: 128 (to-work) + 469 (to-planner) + 329 (MeetScribe) + 160 (TI Hub), and 345 SQL
+    // assertions (Attendance), from each project's numbers: 1,431.
+    value: "1,400+",
     label: { en: "automated tests and assertions", es: "pruebas y aserciones automatizadas" },
   },
 ];
