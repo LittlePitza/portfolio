@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { CurtainLink } from "@/components/chrome/Curtain";
 import { matStyle, type LabItem } from "./items";
 import styles from "./lab.module.css";
@@ -11,8 +14,17 @@ interface Props {
 
 /** All the projects at the foot of a case page: from any one to any other in one press. */
 export function ProjectDock({ items, label, current }: Props) {
+  const row = useRef<HTMLElement>(null);
+
+  // On a phone the row is wider than the screen: it opens on the current project.
+  useEffect(() => {
+    const el = row.current;
+    const link = el?.querySelector<HTMLElement>("[aria-current]");
+    if (el && link) el.scrollLeft = link.offsetLeft - (el.clientWidth - link.offsetWidth) / 2;
+  }, [current]);
+
   return (
-    <nav aria-label={label} className={styles.dock}>
+    <nav ref={row} data-dock aria-label={label} className={styles.dock}>
       {items.map((item) => (
         <CurtainLink
           key={item.slug}
