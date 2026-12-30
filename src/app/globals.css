@@ -1,53 +1,25 @@
 @import "tailwindcss";
 
-/* ---------- tokens (docs/02-diseno-v2.md, section 3) ---------- */
-
-/* The one breakpoint. A composed screen needs both the width and the height to fit;
-   anything smaller stacks and scrolls. Mirrored by MQ.stage in src/lib/motion.ts. */
-@custom-variant stage {
-  @media (min-width: 64rem) and (min-height: 40rem) {
-    @slot;
-  }
-}
+/* ---------- tokens ---------- */
 
 @theme static {
   --color-bg: #ecece9;
   --color-paper: #f6f6f3;
   --color-ink: #141414;
-  --color-muted: #65655f;
-  --color-line: rgb(20 20 20 / 0.14);
+  --color-muted: #5f5f59;
+  --color-line: rgb(20 20 20 / 0.16);
   --color-accent: #f04010;
+  /* Luis's own planes: his portrait and the way to reach him, and how he works. */
+  --color-sky: #a9cbff;
+  --color-sun: #f5b82e;
 
-  /* Phone values; the stage values are set below. Size / line height in px: 12/16, 16/26,
-     24/32, 32/36 (48/52), 56/56 (96/92). */
-  --text-ui: 0.75rem;
-  --text-ui--line-height: 1rem;
-  --text-body: 1rem;
-  --text-body--line-height: 1.625rem;
-  --text-lead: 1.5rem;
-  --text-lead--line-height: 2rem;
-  --text-lead--letter-spacing: -0.01em;
-  --text-heading: 2rem;
-  --text-heading--line-height: 2.25rem;
-  --text-heading--letter-spacing: -0.01em;
-  --text-title: 3.5rem;
-  --text-title--line-height: 3.5rem;
-  --text-title--letter-spacing: -0.02em;
-  --text-display: 19.5vw;
-  --text-display--line-height: 0.82;
-  --text-display--letter-spacing: -0.02em;
-  --text-figure: 34vw;
-  --text-figure--line-height: 0.82;
-  --text-figure--letter-spacing: -0.02em;
+  /* The page's edge, the room the floating bar takes and the corner of every plane. */
+  --side: 16px;
+  --bar: 72px;
+  --round: 28px;
 
-  --margin: 16px;
-  --gap: 16px;
-  --radius: 8px;
-
-  --z-content: 0;
   --z-chrome: 10;
   --z-curtain: 30;
-  --z-preloader: 40;
 
   /* Mirrored in src/lib/motion.ts for GSAP. */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -55,68 +27,38 @@
   --dur-base: 450ms;
   --dur-slow: 900ms;
   --stagger: 60ms;
-  --blur: 8px;
-  --blur-rest: 2px;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-instrument), "Times New Roman", serif;
 }
 
-:root {
-  @variant stage {
-    --text-heading: 3rem;
-    --text-heading--line-height: 3.25rem;
-    --text-title: 6rem;
-    --text-title--line-height: 5.75rem;
-    --text-display: min(18.4vw, 30svh);
-    --text-figure: min(15vw, 26svh);
-    --margin: 20px;
-    --gap: 20px;
-  }
-
-  /* Short names read by the covers, the portrait and the v1 modules, which predate the
-     tokens; they always follow the tokens above. */
-  --bg: var(--color-bg);
-  --paper: var(--color-paper);
-  --ink: var(--color-ink);
-  --muted: var(--color-muted);
-  --line: var(--color-line);
-  --accent: var(--color-accent);
-  /* The covers are drawn with this curve; nothing new uses it. */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+@media (min-width: 64rem) {
+  :root { --side: 20px; --round: 36px; }
 }
 
-/* The single grid: 4 columns on a phone, 8 on the stage, at most 1920 px wide. */
-@utility page-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--gap);
-  width: 100%;
-  max-width: 1920px;
-  margin-inline: auto;
-  padding-inline: var(--margin);
-
-  @variant stage {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
+/* Names and headings: a wide grotesque whose width and weight can move. */
+@utility type-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
-/* A full-screen modal <dialog> on the page colour with its own scroll: the menu and the
-   detail layers (sections 5.3 and 6.2). */
-@utility layer-sheet {
-  @apply fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto border-0 bg-bg p-0 text-ink
-    backdrop:bg-bg;
-}
-
-/* How far apart a model's pieces are, 0 to 1 (covers/plate.module.css). Registered so the
-   scroll can animate it; 1, apart, is what a browser without scroll animations shows. */
-@property --k {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
+/* The one button: a pill in ink. */
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 /* ---------- base ---------- */
@@ -124,65 +66,12 @@
 html {
   background: var(--color-bg);
   color: var(--color-ink);
-  scroll-behavior: auto;
-}
-
-/* Reading pages always scroll, so their grid keeps the scrollbar's room from the start.
-   Screen pages hold one viewport and get the full width. */
-html:has([data-scroll-shell]) {
   scrollbar-gutter: stable;
 }
 
-/* A screen page composed to fit (data-fit) holds the document to exactly one viewport.
-   Only with scripts: without them the same page stacks and scrolls. */
-html[data-js] [data-stage-shell]:has([data-fit]) {
-  @variant stage {
-    height: 100svh;
-    overflow: clip;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-}
-
-/* The page itself then fills exactly the room between the frame's two rows, never more,
-   and lays itself out inside it. */
-html[data-js] [data-fit] {
-  @variant stage {
-    height: 100%;
-  }
-}
-
-/* Without scripts a detail layer cannot open, so it reads as a plain section where it
-   stands, without its close button (section 7.6). */
-html:not([data-js]) dialog[data-layer] {
-  position: static;
-  display: block;
-  width: auto;
-  height: auto;
-  overflow: visible;
-}
-
-html:not([data-js]) [data-layer-close] {
-  display: none;
-}
-
-/* The curtain is painted by the stylesheet, so it is already on screen when the
-   document first shows. Only the head script marks a load as an intro, which is
-   why nothing covers the page when scripts never run. */
-html[data-intro] {
-  overflow: hidden;
-}
-
-/* A modal layer covers the whole page, so the page behind it holds still. */
+/* A modal story covers the page, so the page behind it holds still. */
 html:has(dialog[open]) {
   overflow: hidden;
-}
-
-[data-preloader] {
-  visibility: hidden;
-}
-
-html[data-intro] [data-preloader] {
-  visibility: visible;
 }
 
 body {
@@ -193,26 +82,27 @@ body {
   overflow-x: clip;
 }
 
-button, summary, a { -webkit-tap-highlight-color: transparent; }
+button, summary, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button:not(:disabled), summary { cursor: pointer; }
-button, a { touch-action: manipulation; }
-main:focus, #work:focus { outline: none; }
-section[id], #work { scroll-margin-top: 7rem; }
+section[id] { scroll-margin-top: var(--bar); }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
+/* Two rings, one light and one dark, so the focus shows on any of the projects' colours. */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 7px var(--color-paper);
 }
+main:focus { outline: none; box-shadow: none; }
 
-/* ---------- entrance and neighbours (section 7.1) ---------- */
+/* ---------- entrance ---------- */
 
 @keyframes enter {
-  from { opacity: 0; filter: blur(var(--blur)); translate: 0 8px; }
+  from { opacity: 0; translate: 0 16px; }
 }
 
 @keyframes enter-fade {
@@ -229,51 +119,18 @@ html[data-js] [data-enter-view]:not([data-enter]) {
   opacity: 0;
 }
 
-/* Nothing enters while a curtain is on screen. */
-html:is([data-intro], [data-curtain]) [data-enter] {
+/* Nothing enters while the curtain is on screen, except what the curtain itself shows. */
+html[data-curtain] [data-enter] {
   animation-play-state: paused;
 }
 
-/* Except what the page curtain itself shows: its title and route. */
 html [data-curtain-panel] [data-enter] {
   animation-play-state: running;
 }
 
-/* Hovering one item, or reaching it with the keyboard, softly blurs the rest. Only an
-   item counts: the pointer in the list's empty space blurs nothing. */
-[data-siblings] > * {
-  transition:
-    opacity var(--dur-fast) var(--ease),
-    filter var(--dur-fast) var(--ease);
-}
+/* ---------- a machine travels into its page ---------- */
 
-@media (hover: hover) {
-  [data-siblings]:has(> :hover) > :not(:hover) {
-    opacity: 0.45;
-    filter: blur(var(--blur-rest));
-  }
-}
-
-[data-siblings]:has(:focus-visible) > :not(:focus-within) {
-  opacity: 0.45;
-  filter: blur(var(--blur-rest));
-}
-
-/* While About's portrait is open, only the head stays sharp (section 6.2). */
-[data-head-dim] {
-  transition:
-    opacity var(--dur-base) var(--ease),
-    filter var(--dur-base) var(--ease);
-}
-
-:has([data-head-scene][data-open="true"]) > [data-head-dim] {
-  opacity: 0.25;
-  filter: blur(var(--blur));
-}
-
-/* ---------- a cover travels into its page (section 7.3 and docs/03-modelos.md) ---------- */
-
-/* Curtain names the pressed cover, and then the case page's, "cover": the browser moves one
+/* Curtain names the pressed machine, and then the project page's, "cover": the browser moves one
    into the other. Both draw the same thing centred, so only the arriving one is shown, cut
    to the box as it grows, and the drawing never blurs or doubles on the way. */
 ::view-transition {
@@ -319,10 +176,11 @@ html[data-js] [data-enter-view][data-travelled] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 
-  /* Section 7.6: the entrance shrinks to a 150 ms fade, with no blur and no travel. */
+  /* The entrance shrinks to a short fade that does not travel. */
   [data-enter] {
     animation-name: enter-fade !important;
     animation-duration: 150ms !important;

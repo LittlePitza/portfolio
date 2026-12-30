@@ -1,6 +1,6 @@
 import { locale as rootLocale } from "next/root-params";
 import { defaultLocale, hasLocale } from "@/i18n/config";
-import { NotFoundScreen } from "@/components/chrome/NotFoundScreen";
+import { NotFoundScreen } from "@/components/site/NotFoundScreen";
 
 /**
  * Answers a `notFound()` thrown inside a language, such as an unknown project. Next

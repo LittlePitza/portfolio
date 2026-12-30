@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
-import { NotFoundScreen } from "@/components/chrome/NotFoundScreen";
+import { NotFoundScreen } from "@/components/site/NotFoundScreen";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/[...rest]">): Promise<Metadata> {
   const { locale } = await params;

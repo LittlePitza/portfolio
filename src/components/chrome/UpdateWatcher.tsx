@@ -53,9 +53,9 @@ export function UpdateWatcher({ message, action }: { message: string; action: st
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-0 bottom-16 z-(--z-chrome) flex justify-center px-(--margin)"
+      className="pointer-events-none fixed inset-x-0 bottom-20 z-(--z-curtain) flex justify-center px-4"
     >
-      <div className="pointer-events-auto flex items-center gap-4 bg-ink py-1 pr-2 pl-4 text-ui text-bg">
+      <div className="pointer-events-auto flex items-center gap-3 rounded-full bg-ink py-1 pr-3 pl-5 text-sm font-medium text-paper">
         <span>{message}</span>
         <button
           type="button"

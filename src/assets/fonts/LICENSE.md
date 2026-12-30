@@ -1,3 +1,2 @@
-Instrument Serif is licensed under the SIL Open Font License 1.1 (Astigmatic / Rodrigo Fuenzalida).
-Geist Mono is licensed under the SIL Open Font License 1.1 (Vercel).
-These copies are used only to render generated images (icons and social cards).
+Archivo is licensed under the SIL Open Font License 1.1 (The Archivo Project Authors, https://github.com/Omnibus-Type/Archivo).
+These copies are used only to render the generated social cards.

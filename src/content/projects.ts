@@ -5,12 +5,6 @@ export interface Metric {
   label: Localized;
 }
 
-/** One of the three pieces of a project's cover, and what it does. */
-export interface Piece {
-  title: Localized;
-  text: Localized;
-}
-
 export interface Project {
   slug: string;
   name: string;
@@ -23,20 +17,16 @@ export interface Project {
   summary: Localized;
   body: Localized<string[]>;
   links?: { label: string; href: string }[];
-  /** The cover's mat and the project's swatch. */
+  /** The project's plane and swatch. */
   color: string;
-  /** The project's idea in a few words, after the slug on the cover's caption line. */
-  coverCaption: Localized;
-  /** What the cover shows, for anyone who cannot see it. */
-  coverAlt: Localized;
-  /** The cover's pieces, in the order it draws them: the legend of the exploded view. */
-  pieces: [Piece, Piece, Piece];
+  /** The project's idea in a few words. */
+  tagline: Localized;
 }
 
 /**
  * The selected work, strongest first: six systems that each show something the others do
  * not. A project that leaves this list redirects to the index (next.config.ts), and its
- * copy and drawing stay in git history.
+ * copy stays in git history.
  */
 export const projects: Project[] = [
   {
@@ -75,16 +65,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#F5B82E",
-    coverCaption: { en: "tasks for people and for Claude", es: "tareas para personas y para Claude" },
-    coverAlt: {
-      en: "to-work's task list for an invented project, Claude adding a task to it from a terminal and the project's progress, drawn with demo data",
-      es: "La lista de tareas de to-work en un proyecto inventado, Claude agregando una tarea desde la terminal y el avance del proyecto, dibujados con datos de demostración",
-    },
-    pieces: [
-      { title: { en: "The list", es: "La lista" }, text: { en: "The team's tasks, each with its key, its priority and its owner. It works offline too.", es: "Las tareas del equipo, cada una con su clave, prioridad y responsable. También funciona sin conexión." } },
-      { title: { en: "The terminal", es: "La terminal" }, text: { en: "Claude works on the same tasks through the app's own MCP server.", es: "Claude trabaja sobre las mismas tareas por el servidor MCP de la app." } },
-      { title: { en: "The progress", es: "El avance" }, text: { en: "The project's figure moves by itself when a task is done.", es: "La cifra del proyecto se mueve sola cuando se termina una tarea." } },
-    ],
+    tagline: { en: "tasks for people and for Claude", es: "tareas para personas y para Claude" },
   },
   {
     slug: "to-planner",
@@ -122,16 +103,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#8EC5FF",
-    coverCaption: { en: "one row, two apps", es: "una fila, dos apps" },
-    coverAlt: {
-      en: "A to-planner page with a checklist, one of its tasks as a card in to-work and the single database row both read, drawn with demo data",
-      es: "Una página de to-planner con una lista de pendientes, una de sus tareas como tarjeta en to-work y la única fila de base de datos que leen las dos, dibujadas con datos de demostración",
-    },
-    pieces: [
-      { title: { en: "The page", es: "La página" }, text: { en: "A document whose checkboxes are real tasks.", es: "Un documento cuyas casillas son tareas de verdad." } },
-      { title: { en: "The card", es: "La tarjeta" }, text: { en: "The same task, seen from to-work.", es: "La misma tarea, vista desde to-work." } },
-      { title: { en: "The row", es: "La fila" }, text: { en: "Both read this one. With no copy, there is nothing to sync.", es: "Las dos leen esta. Sin copia, no hay nada que sincronizar." } },
-    ],
+    tagline: { en: "one row, two apps", es: "una fila, dos apps" },
   },
   {
     slug: "marketplace",
@@ -160,16 +132,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#8B3DFF",
-    coverCaption: { en: "the server sets the price", es: "el precio lo pone el servidor" },
-    coverAlt: {
-      en: "PIMSA Marketplace's storefront headline, the volume price tiers of a recycled resin with the estimated total, and the SPEI checkout, recreated with demo data",
-      es: "El titular de la tienda de PIMSA Marketplace, las escalas de precio por volumen de una resina reciclada con el total estimado y el pago por SPEI, recreados con datos de demostración",
-    },
-    pieces: [
-      { title: { en: "The store", es: "La tienda" }, text: { en: "Recycled resin with its data sheet, its price and its delivery in sight.", es: "Resina reciclada con ficha técnica, precio y entrega a la vista." } },
-      { title: { en: "The tiers", es: "Las escalas" }, text: { en: "The volume sets the price, and the database works it out, never the client.", es: "El volumen define el precio y lo calcula la base de datos, nunca el cliente." } },
-      { title: { en: "The payment", es: "El pago" }, text: { en: "Card through Stripe, or a bank transfer through SPEI.", es: "Tarjeta con Stripe o transferencia por SPEI." } },
-    ],
+    tagline: { en: "the server sets the price", es: "el precio lo pone el servidor" },
   },
   {
     slug: "meetscribe",
@@ -200,16 +163,7 @@ export const projects: Project[] = [
     },
     links: [{ label: "github.com/LittlePitza/meetscribe", href: "https://github.com/LittlePitza/meetscribe" }],
     color: "#0FA3B1",
-    coverCaption: { en: "two tracks, all local", es: "dos pistas, todo local" },
-    coverAlt: {
-      en: "MeetScribe recording a meeting with both audio tracks live, the attributed transcript and minutes written by a local model, recreated with demo data",
-      es: "MeetScribe grabando una reunión con las dos pistas de audio activas, la transcripción atribuida y el acta escrita por un modelo local, recreados con datos de demostración",
-    },
-    pieces: [
-      { title: { en: "The recorder", es: "La grabadora" }, text: { en: "Two tracks, the microphone and the call, transcribed live. The last line stays a draft the model may still correct.", es: "Dos pistas, el micrófono y la llamada, transcritas en vivo. La última línea es un borrador que el modelo todavía puede corregir." } },
-      { title: { en: "The speakers", es: "Los participantes" }, text: { en: "Who said what, worked out on the device.", es: "Quién dijo qué, resuelto en el propio equipo." } },
-      { title: { en: "The minutes", es: "El acta" }, text: { en: "A local model writes the summary and the commitments. No audio leaves the machine.", es: "Un modelo local escribe el resumen y los compromisos. El audio no sale de la máquina." } },
-    ],
+    tagline: { en: "two tracks, all local", es: "dos pistas, todo local" },
   },
   {
     slug: "ti-hub",
@@ -248,16 +202,7 @@ export const projects: Project[] = [
     },
     links: [{ label: "github.com/LittlePitza/ti-hub", href: "https://github.com/LittlePitza/ti-hub" }],
     color: "#FF4A1C",
-    coverCaption: { en: "portal + SLA engine", es: "portal + motor de SLA" },
-    coverAlt: {
-      en: "TI Hub's issue reporting portal, the desk's average resolution time against its SLA and a ticket about to breach it, recreated with demo data",
-      es: "El portal de reportes de TI Hub, el tiempo promedio de resolución de la mesa contra su SLA y un ticket a punto de vencer, recreados con datos de demostración",
-    },
-    pieces: [
-      { title: { en: "The portal", es: "El portal" }, text: { en: "No friction: any worker can report a problem.", es: "Sin fricción: cualquier trabajador puede reportar una falla." } },
-      { title: { en: "The SLA engine", es: "El motor de SLA" }, text: { en: "Measures resolution against each priority's target, and pauses while a ticket is on hold.", es: "Mide la resolución contra la meta de cada prioridad y se pausa cuando el ticket está en espera." } },
-      { title: { en: "The ticket", es: "El ticket" }, text: { en: "At 80% of its time it is flagged as due soon, before it is late.", es: "Al 80% de su tiempo se marca como por vencer, antes de que se pase." } },
-    ],
+    tagline: { en: "portal + SLA engine", es: "portal + motor de SLA" },
   },
   {
     slug: "attendance",
@@ -290,16 +235,7 @@ export const projects: Project[] = [
       ],
     },
     color: "#1FA37A",
-    coverCaption: { en: "the rules live in PostgreSQL", es: "las reglas viven en PostgreSQL" },
-    coverAlt: {
-      en: "Attendance's punch screen four hours into a working day, the last fourteen days, and PostgreSQL refusing to delete a punch, recreated with demo data",
-      es: "La pantalla de marcaje de Attendance a cuatro horas de iniciada la jornada, los últimos catorce días y PostgreSQL negándose a borrar un marcaje, recreados con datos de demostración",
-    },
-    pieces: [
-      { title: { en: "The punch", es: "El marcaje" }, text: { en: "The server sets the time, never the browser.", es: "La hora la pone el servidor, nunca el navegador." } },
-      { title: { en: "The fortnight", es: "La quincena" }, text: { en: "Worked against expected, day by day, with late arrivals marked.", es: "Lo trabajado contra lo esperado, día por día, con las entradas tarde marcadas." } },
-      { title: { en: "The database", es: "La base de datos" }, text: { en: "PostgreSQL refuses to delete a punch. The rule lives there, not in the app.", es: "PostgreSQL se niega a borrar un marcaje. La regla vive ahí, no en la app." } },
-    ],
+    tagline: { en: "the rules live in PostgreSQL", es: "las reglas viven en PostgreSQL" },
   },
 ];
 

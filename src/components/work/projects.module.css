@@ -1,0 +1,27 @@
+/* The six projects at once: on a wide screen they all fit in the first look. */
+
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding: calc(var(--bar) + 20px) calc(var(--side) + 8px) 20px; }
+.title { font-size: clamp(2.75rem, 5vw, 5rem); }
+.head p { max-width: 40ch; font-size: 1.125rem; line-height: 1.4; }
+
+.grid { display: grid; gap: 12px; padding-inline: var(--side); }
+.card { position: relative; display: flex; flex-direction: column; min-height: 19rem; overflow: hidden; padding: 24px; border-radius: var(--round); background: var(--mat); color: var(--mat-ink); }
+.name { position: relative; z-index: 1; font-size: clamp(2.25rem, 9vw, 3rem); }
+.name a::after { content: ""; position: absolute; z-index: 2; inset: -24px; width: 200vw; height: 100rem; }
+.tagline { position: relative; z-index: 1; max-width: 22ch; margin-top: 8px; font-size: 1.0625rem; line-height: 1.35; }
+.tagline::first-letter { text-transform: uppercase; }
+.facts { position: relative; z-index: 1; max-width: 45%; margin-top: auto; font-size: 0.9375rem; line-height: 1.4; }
+.art { position: absolute; right: -9%; bottom: -7%; width: min(78%, 30rem); transition: scale var(--dur-slow) var(--ease), translate var(--dur-slow) var(--ease); }
+
+@media (hover: hover) {
+  .card:hover .art { scale: 1.07; translate: -2% -2%; }
+}
+@media (min-width: 48rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .name { font-size: clamp(2.25rem, 3.6vw, 3.75rem); }
+}
+@media (min-width: 90rem) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { min-height: clamp(19rem, calc((100svh - var(--bar) - 9.5rem) / 2), 30rem); }
+  .name { font-size: clamp(2.25rem, 2.9vw, 4rem); }
+}

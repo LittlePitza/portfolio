@@ -1,0 +1,14 @@
+/* Every project at the foot of a case page, one press away. */
+
+.dock {
+  position: fixed; z-index: var(--z-chrome); left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); translate: -50% 0; max-width: calc(100vw - 2 * var(--side));
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 4px; border-radius: 99px;
+  background: var(--color-paper); box-shadow: 0 1px 2px rgb(20 20 20 / 0.1), 0 12px 32px rgb(20 20 20 / 0.16); font-size: 0.875rem; font-weight: 600; line-height: 1;
+}
+.dock a { flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 99px; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.dock i { width: 14px; height: 14px; border-radius: 50%; background: var(--mat); box-shadow: inset 0 0 0 1px rgb(20 20 20 / 0.12); }
+.dock a[aria-current] { background: var(--color-ink); color: var(--color-paper); }
+
+@media (hover: hover) {
+  .dock a:not([aria-current]):hover { background: rgb(20 20 20 / 0.07); }
+}

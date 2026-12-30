@@ -5,14 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { DUR, EASE, prefersReducedMotion } from "@/lib/motion";
-import {
-  focusPageContent,
-  markLinkNavigation,
-  markNavigated,
-  shouldHandleNavigation,
-} from "@/lib/navigation";
+import { focusPageContent, shouldHandleNavigation } from "@/lib/navigation";
 import { checkForUpdate, isStale } from "@/lib/version";
-import { Character } from "@/components/preloader/Character";
+import { Walker } from "@/components/character/Walker";
 import { enterStep } from "@/components/ui/enterStep";
 import styles from "./curtain.module.css";
 
@@ -36,8 +31,8 @@ export function useCurtain() {
   return useContext(CurtainContext);
 }
 
-/** Least time the curtain holds after rising, so the destination can be read (section 7.3). */
-const MIN_WAIT = 0.35;
+/** Least time the curtain holds after rising, so the destination can be read. */
+const MIN_WAIT = 0.3;
 /** Share of the line drawn while the panel rises and holds. */
 const LINE_HOLD = 0.7;
 /** Where the line creeps to, and how slowly, while a late route is still on its way. */
@@ -47,6 +42,8 @@ const LINE_LATE_S = 4;
 const SAFETY_MS = 6000;
 /** How long a navigation waits for the version check before going ahead inside the app. */
 const VERSION_WAIT_MS = 180;
+/** How long after the first paint the walk is fetched. */
+const STEPS_WAIT_MS = 1200;
 /** The view transition's name for the cover that travels (globals.css). */
 const TRAVEL_NAME = "cover";
 /** The page holds still while the route arrives; past this it changes without a trip. */
@@ -75,25 +72,6 @@ function coverOf(link: HTMLElement) {
     ?? null;
 }
 
-/** Each leg's swing, in degrees, around its hip in the Character's viewBox. */
-const LEGS = [
-  { selector: "[data-leg-back]", from: -14, to: 20, svgOrigin: "150 262" },
-  { selector: "[data-leg-front]", from: 16, to: -14, svgOrigin: "182 268" },
-];
-
-/** The character's walk: legs swinging and body bobbing, looped until killed. */
-function walk(scope: HTMLElement) {
-  const select = gsap.utils.selector(scope);
-  const legs = gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 0.2, ease: "sine.inOut" } });
-  for (const { selector, from, to, svgOrigin } of LEGS) {
-    legs.fromTo(select(selector), { rotation: from, svgOrigin }, { rotation: to, svgOrigin }, 0);
-  }
-  const bob = gsap.to(select("[data-body]"), {
-    y: -5, rotation: 1.5, svgOrigin: "170 270", duration: 0.1, repeat: -1, yoyo: true, ease: "sine.inOut",
-  });
-  return gsap.timeline().add(legs, 0).add(bob, 0);
-}
-
 /** The destination's hash target, or the top of the page. */
 function scrollToDestination(hash: string) {
   const target = hash ? document.getElementById(hash) : null;
@@ -103,28 +81,28 @@ function scrollToDestination(hash: string) {
 
 interface Props {
   children: React.ReactNode;
-  /** Shown before the path on the curtain, e.g. lhernandez.dev. */
-  domain: string;
   /** Announced while the curtain is up; `{page}` becomes the destination's title. */
   loadingLabel: string;
 }
 
 /**
- * Page to page behind a paper curtain (section 7.3). It rises with the destination's
- * title and path, holds while the character pushes a line along the bottom, and leaves
+ * Page to page behind a paper curtain. It rises with the destination's
+ * title, holds while Luis pushes his block along the bottom, and leaves
  * through the top once the new route has rendered. Back and forward, same-page links,
  * language switches and reduced motion navigate at once instead. A newer deployment
  * turns the navigation into a full load, and a route that never arrives lifts it after
- * SAFETY_MS. Only transform and opacity move, and GSAP sets every transform it animates.
+ * SAFETY_MS. Only transform and opacity move, and GSAP sets every transform it animates; the
+ * walk itself is a strip of rendered steps (character/Walker) that never holds anything up.
  *
  * A pressed cover skips the curtain: it travels into the case page with a view transition
  * (docs/03-modelos.md), and a browser without them gets the curtain as before.
  */
-export function Curtain({ children, domain, loadingLabel }: Props) {
+export function Curtain({ children, loadingLabel }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const panel = useRef<HTMLDivElement>(null);
-  const [destination, setDestination] = useState({ title: "", route: "", run: 0 });
+  const [destination, setDestination] = useState({ title: "", run: 0 });
+  const [isReady, setReady] = useState(false);
 
   const pending = useRef<string | null>(null);
   const raised = useRef(false);
@@ -138,10 +116,9 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
   const safety = useRef<number | undefined>(undefined);
   const scene = useRef<gsap.core.Timeline | null>(null);
   const creep = useRef<gsap.core.Tween | null>(null);
-  const walking = useRef<gsap.core.Timeline | null>(null);
   const line = useRef({ value: 0, width: 0 });
 
-  /** Draw the line and keep the character at its end. */
+  /** Draw the line and keep Luis at its end. */
   const paint = useCallback(() => {
     const el = panel.current;
     if (!el) return;
@@ -155,8 +132,6 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
       const el = panel.current;
       pending.current = null;
       lowering.current = false;
-      walking.current?.kill();
-      walking.current = null;
       if (el) gsap.set(el, { visibility: "hidden", pointerEvents: "none" });
       line.current.value = 0;
       paint();
@@ -208,7 +183,6 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
   const jump = useCallback(
     (href: string) => {
       const target = new URL(href, window.location.origin);
-      markLinkNavigation(href);
       if (isStale()) {
         window.location.assign(target);
         return;
@@ -228,7 +202,6 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
     async (href: string, cover: HTMLElement) => {
       const html = document.documentElement;
       let shown: HTMLElement | null = cover;
-      markLinkNavigation(href);
       cover.style.setProperty("view-transition-name", TRAVEL_NAME);
       html.setAttribute("data-curtain", "");
       const transition = document.startViewTransition(async () => {
@@ -274,19 +247,16 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
       }
       // Ask the live site for its version while the panel comes up.
       const update = checkForUpdate();
-      markLinkNavigation(href);
       pending.current = href;
       raised.current = false;
       routeReady.current = false;
       lowering.current = false;
-      setDestination((current) => ({ title, route: `${domain}${target.pathname}`, run: current.run + 1 }));
+      setDestination((current) => ({ title, run: current.run + 1 }));
       document.documentElement.setAttribute("data-curtain", "");
 
       line.current.width = el.querySelector<HTMLElement>("[data-track]")?.getBoundingClientRect().width ?? 0;
       line.current.value = 0;
       paint();
-      walking.current?.kill();
-      walking.current = walk(el);
 
       scene.current?.kill();
       scene.current = gsap
@@ -316,14 +286,13 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
         else scene.current?.progress(1);
       }, SAFETY_MS);
     },
-    [domain, jump, lower, navigate, paint, pathname, travel],
+    [jump, lower, navigate, paint, pathname, travel],
   );
 
   // A route change finished rendering.
   useEffect(() => {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
-    markNavigated();
     if (arrive.current) {
       arrive.current();
       return;
@@ -343,9 +312,14 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
       window.clearTimeout(safety.current);
       scene.current?.kill();
       creep.current?.kill();
-      walking.current?.kill();
       document.documentElement.removeAttribute("data-curtain");
     };
+  }, []);
+
+  // His steps are fetched once the page has settled, long before a first press.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), STEPS_WAIT_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const api = useMemo(() => ({ go, jump }), [go, jump]);
@@ -358,20 +332,16 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
         {announcement}
       </p>
       <div ref={panel} data-curtain-panel aria-hidden className={styles.panel}>
-        {/* A new key per navigation replays the entrance on the title and the path. */}
+        {/* A new key per navigation replays the entrance of the title. */}
         <div key={destination.run} className="text-center">
-          {/* 2.5 × the stagger: the 150 ms the title waits for the panel. */}
-          <p data-enter style={enterStep(2.5)} className="font-display text-title">
+          <p data-enter style={enterStep(2)} className={`type-display ${styles.title}`}>
             {destination.title}
-          </p>
-          <p data-enter style={enterStep(3.5)} className="mt-4 text-ui text-muted">
-            {destination.route}
           </p>
         </div>
         <div data-track className={styles.track}>
           <div data-fill className={styles.fill} />
           <div data-walker className={styles.walker}>
-            <Character className={styles.runner} />
+            {isReady && <Walker className={styles.runner} />}
           </div>
         </div>
       </div>

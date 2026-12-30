@@ -22,9 +22,9 @@ export const facts: Localized<string[]> = {
  */
 export const figures: { value: string; label: Localized }[] = [
   {
-    // The selected projects people work with: to-work, the B2B marketplace, TI Hub and Attendance.
+    // The selected projects that went into use: to-work, the B2B marketplace, TI Hub and Attendance.
     value: "4",
-    label: { en: "systems people work with", es: "sistemas con los que trabaja gente" },
+    label: { en: "systems that reached real users", es: "sistemas que llegaron a usuarios reales" },
   },
   {
     // Tests: 128 (to-work) + 469 (to-planner) + 329 (MeetScribe) + 160 (TI Hub), and 345 SQL
@@ -103,7 +103,7 @@ export const capabilities: Capability[] = [
 
 export const process: Localized<{ step: string; title: string; text: string }[]> = {
   en: [
-    { step: "P1", title: "Diagnose in writing", text: "Before touching anything, the gap goes on paper. My own ISO 9001 diagnostic named my department's worst finding." },
+    { step: "P1", title: "Diagnose in writing", text: "Before touching anything, the gap goes on paper. An ISO 9001 diagnostic I ran named the worst finding of my own area." },
     { step: "P2", title: "Rules in the database", text: "Business rules live in PostgreSQL. The client gets no write privilege it does not need." },
     { step: "P3", title: "Tests in CI", text: "SQL assertions against a disposable database, Vitest on the app, five-stage pipeline before anything ships." },
     { step: "P4", title: "Ship to real users", text: "Internal tools go live for the people who asked for them, on the shop floor, the same week." },
@@ -111,7 +111,7 @@ export const process: Localized<{ step: string; title: string; text: string }[]>
     { step: "P6", title: "Iterate", text: "Overrides from the panel, not from a redeploy. The system changes with the operation." },
   ],
   es: [
-    { step: "P1", title: "Diagnosticar por escrito", text: "Antes de tocar nada, la brecha va en papel. Mi propio diagnóstico ISO 9001 señaló el peor hallazgo de mi departamento." },
+    { step: "P1", title: "Diagnosticar por escrito", text: "Antes de tocar nada, la brecha va en papel. Un diagnóstico ISO 9001 que hice señaló el peor hallazgo de mi propia área." },
     { step: "P2", title: "Reglas en la base de datos", text: "Las reglas de negocio viven en PostgreSQL. El cliente no recibe ningún privilegio de escritura que no necesite." },
     { step: "P3", title: "Pruebas en CI", text: "Aserciones SQL contra una base desechable, Vitest en la app, pipeline de cinco etapas antes de publicar." },
     { step: "P4", title: "Entregar a usuarios reales", text: "Las herramientas internas salen a producción para quien las pidió, en piso, la misma semana." },
@@ -122,12 +122,13 @@ export const process: Localized<{ step: string; title: string; text: string }[]>
 
 export interface Role {
   company: string;
-  place: Localized;
+  place?: Localized;
   title: Localized;
   from: string;
+  /** Null while the role lasts. */
   to: string | null;
   /** The scope of the role, in one line. */
-  summary: Localized;
+  summary?: Localized;
   /** What the role answers for, day to day. */
   responsibilities?: Localized<string[]>;
   /** What changed because of it. */
@@ -136,20 +137,26 @@ export interface Role {
 
 export const experience: Role[] = [
   {
+    company: "Ciudad Maderas",
+    title: { en: "Full Stack Developer", es: "Desarrollador Full Stack" },
+    from: "2026-10",
+    to: null,
+  },
+  {
     company: "PIMSA",
     place: { en: "Huimilpan, Querétaro", es: "Huimilpan, Querétaro" },
     title: { en: "IT Manager · Internal systems engineering", es: "Responsable de TI · Desarrollo de sistemas internos" },
     from: "2026-06",
-    to: null,
+    to: "2026-10",
     summary: {
-      en: "Sole owner of the IT function of a recycled-plastics plant: its cost centre, its infrastructure, its service desk and the software the department runs on.",
-      es: "Responsable único de la función de TI de una planta de reciclado de plásticos: su centro de costo, su infraestructura, su mesa de servicio y el software con el que opera el departamento.",
+      en: "Sole owner of the IT function of a recycled-plastics plant: its cost centre, its infrastructure, its service desk and the department's software.",
+      es: "Responsable único de la función de TI de una planta de reciclado de plásticos: su centro de costo, su infraestructura, su mesa de servicio y el software del departamento.",
     },
     responsibilities: {
       en: [
         "Running the IT department: service catalogue, processes, budget, vendors and contracts.",
         "Managing internal technology projects alongside production, maintenance, sales and administration.",
-        "Building the software the company runs on: service desk, time clock, maintenance portal, B2B marketplace and public website.",
+        "Building the company's internal software: service desk, time clock, maintenance portal, B2B marketplace and public website.",
         "Administering infrastructure, network, backups and Microsoft 365 across the plant.",
         "User support against per-priority SLAs, with monthly KPI reporting to management.",
         "Training new hires on SAP Business One, Microsoft 365 and the company's internal software.",
@@ -157,7 +164,7 @@ export const experience: Role[] = [
       es: [
         "Dirección del departamento de sistemas: catálogo de servicios, procesos, presupuesto, proveedores y contratos.",
         "Gestión de proyectos internos de tecnología junto con producción, mantenimiento, comercial y administración.",
-        "Desarrollo del software con el que opera la empresa: mesa de servicio, control de asistencia, portal de mantenimiento, marketplace B2B y sitio web público.",
+        "Desarrollo del software interno de la empresa: mesa de servicio, control de asistencia, portal de mantenimiento, marketplace B2B y sitio web público.",
         "Administración de la infraestructura, la red, los respaldos y Microsoft 365 de toda la planta.",
         "Soporte a usuarios con SLA por prioridad y reporte mensual de KPIs a dirección.",
         "Capacitación de nuevos ingresos en SAP Business One, Microsoft 365 y el software interno de la compañía.",
@@ -168,13 +175,13 @@ export const experience: Role[] = [
         "Led the department restructuring project, from defining services and processes to putting them into operation.",
         "Applied ISO 9001 to the department's quality processes: diagnostic, documented procedures, findings and corrective actions.",
         "Cut the cost of the area at every renewal: internal development when the tool was the problem, a different vendor or solution when the alternative was better.",
-        "Replaced paper processes and external licences with internal systems now in production.",
+        "Replaced paper processes and external licences with internal systems that went into production.",
       ],
       es: [
         "Lideré el proyecto de reestructuración del departamento, de la definición de servicios y procesos hasta su puesta en operación.",
         "Apliqué la normativa ISO 9001 a los procesos de calidad del departamento: diagnóstico, procedimientos documentados, hallazgos y acciones correctivas.",
         "Reduje el costo del área en cada renovación: desarrollo interno cuando la herramienta era el problema, cambio de proveedor o de solución cuando la alternativa era más conveniente.",
-        "Sustituí procesos en papel y licencias externas por sistemas internos hoy en producción.",
+        "Sustituí procesos en papel y licencias externas por sistemas internos que llegaron a producción.",
       ],
     },
   },

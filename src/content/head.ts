@@ -1,20 +1,7 @@
 import type { Localized } from "@/i18n/config";
 
-export type HeadIcon =
-  | "database"
-  | "pipeline"
-  | "lock"
-  | "pellet"
-  | "report"
-  | "cube"
-  | "coffee"
-  | "mic"
-  | "meeple"
-  | "pizza"
-  | "headphones"
-  | "gamepad"
-  | "knight"
-  | "code";
+/** Names the object's picture too: public/character/objects/<icon>.webp. */
+export type HeadIcon = "coffee" | "meeple" | "pizza" | "headphones" | "gamepad" | "knight" | "code";
 
 export interface HeadItem {
   icon: HeadIcon;

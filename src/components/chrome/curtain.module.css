@@ -1,48 +1,18 @@
 /* Hidden until a navigation raises it. GSAP sets and moves its transform, so no
    transform is ever declared here. */
 .panel {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-curtain);
-  display: grid;
-  place-items: center;
-  padding-inline: var(--margin);
-  background: var(--color-paper);
-  border-top: 1px solid var(--color-line);
-  visibility: hidden;
-  pointer-events: none;
+  position: fixed; inset: 0; z-index: var(--z-curtain); display: grid; place-items: center; padding-inline: var(--side);
+  background: var(--color-sky); visibility: hidden; pointer-events: none;
 }
+.title { margin-bottom: 12svh; font-size: clamp(3.5rem, 11vw, 12rem); text-wrap: balance; }
 
-/* Section 7.3: a 1 px line, margin to margin, 56 px above the bottom edge. */
-.track {
-  position: absolute;
-  left: var(--margin);
-  right: var(--margin);
-  bottom: 56px;
-  height: 1px;
-}
+/* The floor: a line from side to side that draws itself behind him. */
+.track { position: absolute; left: var(--side); right: var(--side); bottom: 56px; height: 2px; }
+.fill { position: absolute; inset: 0; background: var(--color-ink); transform-origin: left; transform: scaleX(0); }
 
-.fill {
-  position: absolute;
-  inset: 0;
-  background: var(--color-ink);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-/* A zero-width anchor at the end of the line; the character stands behind it, so
-   moving the anchor in pixels is all the walking needs. */
-.walker {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-}
-
-.runner {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: auto;
-  height: 64px;
-}
+/* A zero-width anchor at the end of the line; he walks just behind it, so moving the
+   anchor in pixels is all that is needed. */
+.walker { position: absolute; left: 0; bottom: 0; width: 0; }
+.runner { position: absolute; right: 0; bottom: -10px; width: clamp(150px, 15vw, 240px); }
+.runner > * { animation-duration: 0.62s; animation-play-state: paused; }
+html[data-curtain] .runner > * { animation-play-state: running; }

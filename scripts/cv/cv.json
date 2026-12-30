@@ -21,24 +21,31 @@
   },
   "es": {
     "file": "Luis-Hernandez-CV-ES.pdf",
-    "headline": "Responsable de TI · Desarrollador full-stack",
+    "headline": "Desarrollador full-stack",
     "profile": {
       "heading": "PERFIL",
-      "text": "Responsable de TI y desarrollador full-stack con experiencia en software, infraestructura y soporte a usuarios. Lidero el desarrollo del departamento de sistemas y proyectos de innovación tecnológica, desde el levantamiento de necesidades hasta su puesta en operación. Combino desarrollo web, automatización con Python y administración de servidores, redes y servicios empresariales."
+      "text": "Desarrollador full-stack con experiencia en software, infraestructura y operación de TI. He llevado sistemas internos desde el levantamiento de necesidades hasta su puesta en operación, y lideré la reestructuración de un departamento de sistemas. Combino desarrollo web, automatización con Python y administración de servidores, redes y servicios empresariales."
     },
     "experience": {
       "heading": "EXPERIENCIA PROFESIONAL",
       "roles": [
         {
+          "company": "Ciudad Maderas",
+          "place": "",
+          "title": "Desarrollador Full Stack",
+          "dates": "Octubre 2026 - Presente",
+          "bullets": []
+        },
+        {
           "company": "Plásticos de Ingeniería Mexicanos (PIMSA)",
           "place": "Huimilpan, Querétaro",
           "title": "Responsable de TI · Desarrollo de sistemas internos",
-          "dates": "Junio 2026 - Presente",
+          "dates": "Junio 2026 - Octubre 2026",
           "bullets": [
-            "Lidero la **reestructuración del departamento de sistemas**: servicios, procesos, presupuesto, proveedores y contratos, con reporte a Dirección General.",
-            "Gestiono proyectos tecnológicos con producción, mantenimiento, comercial y administración, desde el levantamiento hasta la capacitación y el arranque.",
-            "Desarrollo **sistemas internos en producción**: mesa de servicio, control de asistencia, portal de mantenimiento y marketplace B2B, sustituyendo procesos en papel y herramientas externas.",
-            "Administro servidores, redes, respaldos, Microsoft 365 y dispositivos; doy soporte y capacito usuarios en SAP Business One y las aplicaciones internas.",
+            "Lideré la **reestructuración del departamento de sistemas**: servicios, procesos, presupuesto, proveedores y contratos, con reporte a Dirección General.",
+            "Gestioné proyectos tecnológicos con producción, mantenimiento, comercial y administración, desde el levantamiento hasta la capacitación y el arranque.",
+            "Desarrollé **sistemas internos y los puse en producción**: mesa de servicio, control de asistencia, portal de mantenimiento y marketplace B2B, sustituyendo procesos en papel y herramientas externas.",
+            "Administré servidores, redes, respaldos, Microsoft 365 y dispositivos; di soporte y capacité usuarios en SAP Business One y las aplicaciones internas.",
             "Documenté procesos y acciones correctivas alineados con **ISO 9001**; optimicé costos mediante desarrollo interno y revisión de proveedores."
           ]
         },
@@ -141,24 +148,31 @@
   },
   "en": {
     "file": "Luis-Hernandez-CV-EN.pdf",
-    "headline": "IT Manager · Full-stack developer",
+    "headline": "Full-stack developer",
     "profile": {
       "heading": "PROFILE",
-      "text": "IT manager and full-stack developer with experience in software, infrastructure and user support. I lead IT department development and technology innovation projects, from requirements gathering through delivery and operation. My work combines web development, Python automation and administration of servers, networks and business services."
+      "text": "Full-stack developer with experience in software, infrastructure and IT operations. I have taken internal systems from requirements gathering through delivery and operation, and led the restructuring of an IT department. My work combines web development, Python automation and administration of servers, networks and business services."
     },
     "experience": {
       "heading": "PROFESSIONAL EXPERIENCE",
       "roles": [
         {
+          "company": "Ciudad Maderas",
+          "place": "",
+          "title": "Full Stack Developer",
+          "dates": "October 2026 - Present",
+          "bullets": []
+        },
+        {
           "company": "Plásticos de Ingeniería Mexicanos (PIMSA)",
           "place": "Huimilpan, Querétaro",
           "title": "IT Manager · Internal systems engineering",
-          "dates": "June 2026 - Present",
+          "dates": "June 2026 - October 2026",
           "bullets": [
-            "Lead **IT department restructuring**: services, processes, budget, vendors and contracts, reporting to the General Director.",
-            "Manage technology projects with production, maintenance, sales and administration, from requirements through training and launch.",
-            "Build **internal systems in production**: service desk, time clock, maintenance portal and B2B marketplace, replacing paper processes and external tools.",
-            "Administer servers, networks, backups, Microsoft 365 and devices; support and train users on SAP Business One and internal applications.",
+            "Led **IT department restructuring**: services, processes, budget, vendors and contracts, reporting to the General Director.",
+            "Managed technology projects with production, maintenance, sales and administration, from requirements through training and launch.",
+            "Built **internal systems and took them to production**: service desk, time clock, maintenance portal and B2B marketplace, replacing paper processes and external tools.",
+            "Administered servers, networks, backups, Microsoft 365 and devices; supported and trained users on SAP Business One and internal applications.",
             "Documented processes and corrective actions aligned with **ISO 9001**; optimised costs through internal development and vendor reviews."
           ]
         },

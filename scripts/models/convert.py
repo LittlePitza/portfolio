@@ -30,4 +30,4 @@ for n,slug in S.items():
         s=f"{R}{n}/apart_{i:02d}.png"
         if os.path.exists(s): save(s,f"{d}apart/{i:02d}.webp",(960,840),74)
     b=json.load(open(f"{R}{n}_places.json")); places[slug]={k:[round((v[0]+v[1])/2,3),max(round(v[2],3),.045)] for k,v in b.items()}
-json.dump(places,open(P+"src/components/lab/places.json","w"),indent=2); open(P+"src/components/lab/places.json","a").write("\n")
+json.dump(places,open(P+"src/components/machine/places.json","w"),indent=2); open(P+"src/components/machine/places.json","a").write("\n")
