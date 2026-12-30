@@ -342,7 +342,7 @@ export function hatch(bg: string, q: { open?: number; look?: Look; lidTilt?: num
   );
   s += path("M70 730H730", "none", { ...o, "stroke-width": 13 });
   const h = Math.min(1, Math.max(0, (open - 0.15) / 0.2));
-  if (h > 0)
+  if (h > 0.25)
     for (const [X, m] of [
       [196, 1],
       [604, -1],
