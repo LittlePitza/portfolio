@@ -23,7 +23,7 @@ for i in range(12): save(Image.open(f"{O}open_{i:02d}.png"),f"open/{i:02d}.webp"
 if os.path.exists(O+"walk_15.png"):
     t=Image.new("RGBA",(600*16,520))
     for i in range(16): t.paste(fade(Image.open(f"{O}walk_{i:02d}.png")),(600*i,0))
-    save(t,"walk.webp",72)
+    save(t,"walk.webp",68); save(t.resize((360*16,312),Image.LANCZOS),"walk-s.webp",66)
 for n in "meeple knight pizza coffee headphones gamepad code".split(): save(Image.open(f"out/objects/{n}.png").resize((256,256),Image.LANCZOS),f"objects/{n}.webp",84)
 c=Image.open(O+"still.png"); c=c.crop((0,int(c.height*.19),c.width,int(c.height*.19)+int(c.width*566/600))).resize((600,566),Image.LANCZOS)
 os.makedirs(P+"../../src/assets/og",exist_ok=True); c.quantize(220,method=Image.Quantize.FASTOCTREE).save(P+"../../src/assets/og/portrait.png",optimize=True)

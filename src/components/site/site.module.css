@@ -30,7 +30,7 @@
 
 .contact { position: relative; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; margin: 16px var(--side) 0; padding: 36px 24px 28px; border-radius: var(--round); background: var(--color-ink); color: var(--color-paper); container-type: inline-size; }
 .contactTitle { font-size: clamp(2.75rem, 9cqi, 9rem); text-wrap: balance; }
-.contactLead { max-width: 40ch; margin-top: 20px; font-size: 1.125rem; line-height: 1.45; }
+.contactLead { max-width: 40ch; margin-top: 28px; font-size: 1.125rem; line-height: 1.45; }
 .email { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 28px; }
 .mail, .copy { display: inline-flex; align-items: center; min-height: 56px; padding: 0 22px; border-radius: 99px; font-weight: 600; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
 .mail { background: var(--color-accent); color: var(--color-ink); font-size: clamp(1rem, 4.4cqi, 1.5rem); }

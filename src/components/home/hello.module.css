@@ -11,5 +11,5 @@
   .text { align-self: center; padding: 56px 0; }
   .title { font-size: clamp(3.5rem, 6.2vw, 8rem); }
   .text p { margin: 28px 0 32px; font-size: clamp(1.125rem, 1.3vw, 1.4375rem); }
-  .portrait { width: min(100%, 72svh); margin: -6% 0 0 auto; }
+  .portrait { width: min(100%, 80svh); margin: -14% 0 0 auto; }
 }
