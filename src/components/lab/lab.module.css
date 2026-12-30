@@ -61,9 +61,9 @@
 .lead { max-width: 46ch; font-size: 1.0625rem; line-height: 1.5; color: var(--color-muted); }
 
 @media (min-width: 64rem) {
-  .intro { grid-template-columns: 1fr minmax(0, 34rem); align-items: end; gap: 48px; padding-top: calc(var(--bar) + 28px); }
-  .title { max-width: 18ch; font-size: clamp(3rem, 4.6vw, 5.5rem); }
-  .lead { font-size: 1.1875rem; }
+  .intro { grid-template-columns: 1fr minmax(0, 26rem); align-items: end; gap: 48px; padding-top: calc(var(--bar) + 20px); }
+  .title { max-width: none; font-size: clamp(2.75rem, 3.9vw, 5rem); }
+  .lead { font-size: 1.125rem; }
 }
 
 /* ---------- the way out ---------- */

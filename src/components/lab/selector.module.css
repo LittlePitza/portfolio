@@ -29,7 +29,7 @@
   .screen { flex-direction: row; min-height: max(100svh, 40rem); padding: calc(var(--bar) + 20px) 0 32px; }
   .side { position: relative; z-index: 1; flex: 0 0 46%; padding-left: 36px; pointer-events: none; }
   .side a { pointer-events: auto; }
-  .name { padding: 0; font-size: min(10.4svh, 5.2vw); line-height: 1.06; }
+  .name { padding: 0; font-size: clamp(2.25rem, min((100svh - 23rem) / 6.36, 5.2vw), 7rem); line-height: 1.06; }
   .about p { font-size: clamp(1.0625rem, 1.15vw, 1.3125rem); }
 
   /* On a wide screen they share one place, and slide in from the side they are listed on. */

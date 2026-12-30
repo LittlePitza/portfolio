@@ -47,6 +47,11 @@
   .art { position: absolute; top: 50%; right: 0; height: 106%; aspect-ratio: 4 / 3; max-width: 62%; translate: 0 -50%; padding: 0; pointer-events: none; }
   .art > * { width: 100%; max-height: none; margin: 0; }
 }
+/* Under the machine, not under the text: on the first screen the dock is over the panel. */
+@media (min-width: 64rem) {
+  .dock { left: 43%; translate: 0 0; }
+  .dock[data-away] { translate: 0 200%; }
+}
 @media (min-width: 64rem) and (min-height: 36rem) {
   .panel { min-height: 0; }
 }
