@@ -230,7 +230,7 @@ export const projects: Project[] = [
     ],
     summary: {
       en: "IT service desk with an SLA engine, inventory, maintenance, custody letters and monthly KPI reporting, plus a friction-free portal for any worker to file a report.",
-      es: "Mesa de ayuda con motor de SLA, inventario, mantenimiento, cartas responsiva y KPIs mensuales, más un portal sin fricción para que cualquier trabajador reporte.",
+      es: "Mesa de ayuda con motor de SLA, inventario, mantenimiento, cartas responsivas y KPIs mensuales, más un portal sin fricción para que cualquier trabajador reporte.",
     },
     body: {
       en: [
