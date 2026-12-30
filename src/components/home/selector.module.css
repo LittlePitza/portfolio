@@ -3,7 +3,7 @@
 .screen {
   /* `--luis` is how tall he is drawn, `--letter` the name he pushes and `--rim` how far in the
      last name of the list would start. */
-  --luis: clamp(92px, min(33vw, 16.5svh), 190px); --letter: calc(var(--luis) * 1.046); --at: 2px; --edge: 12px; --below: 20px; --line: 5px; --rim: 60px;
+  --luis: clamp(92px, min(33vw, 18svh), 190px); --letter: calc(var(--luis) * 1.046); --at: 2px; --edge: 12px; --below: 20px; --line: 5px; --rim: 60px;
   position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--bar) + 4px) 0 0; overflow: hidden;
   background: var(--mat); color: var(--mat-ink); transition: background-color var(--dur-slow) var(--ease), color var(--dur-base) var(--ease);
 }
