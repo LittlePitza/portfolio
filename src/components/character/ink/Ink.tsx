@@ -170,10 +170,9 @@ export function ChainLoop({
     draw: (time) => {
       const scene = sceneA(time);
       const sign = signs[scene.at % signs.length]!;
-      if (plane.current) plane.current.style.backgroundColor = scene.bg;
+      if (plane.current) Object.assign(plane.current.style, { backgroundColor: scene.bg, color: sign.ink });
       if (name.current && name.current.textContent !== sign.name) {
         name.current.textContent = sign.name;
-        name.current.style.color = sign.ink;
       }
       return scene.svg;
     },
