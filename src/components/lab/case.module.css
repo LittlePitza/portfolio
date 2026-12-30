@@ -14,6 +14,7 @@
 .label { display: block; max-width: 22ch; margin-top: 10px; font-size: 1rem; line-height: 1.35; color: var(--color-muted); }
 
 .about { display: grid; gap: 32px; padding: 0 8px 48px; }
+.meta dl { font-size: 1rem; line-height: 1.5; }
 .body { display: grid; gap: 20px; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; }
 .body > :nth-child(2) { font-size: 1.375rem; line-height: 1.4; letter-spacing: -0.01em; }
 
@@ -73,5 +74,5 @@
 
   .next { min-height: 0; height: 30rem; padding: 40px 44px; }
   .nextName { font-size: clamp(3.5rem, 6.4vw, 8.5rem); }
-  .nextArt { position: absolute; top: 50%; right: 2%; width: min(48%, 48rem); margin: 0; translate: 0 -48%; }
+  .nextArt { position: absolute; top: 50%; right: 2%; width: min(44%, 38rem); margin: 0; translate: 0 -50%; }
 }
