@@ -44,11 +44,11 @@
 .confirm { display: grid; place-items: center; height: 3.4em; margin-top: 1.1em; border-radius: .35em; background: #294466; color: #fff; font-size: .55em; font-weight: 600; }
 
 /* Order four times as much: the tier moves down and the database prices it again. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .now { background: transparent; color: #5a6878; font-weight: 400; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .now b { opacity: 0; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .next { background: #eff4f8; color: #16202c; font-weight: 500; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .next b { opacity: 1; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .amounts span:first-child { opacity: 0; transform: translateY(-.7em); }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .amounts span + span { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-plate]:hover, [data-live]) .now { background: transparent; color: #5a6878; font-weight: 400; }
+  :is([data-plate]:hover, [data-live]) .now b { opacity: 0; }
+  :is([data-plate]:hover, [data-live]) .next { background: #eff4f8; color: #16202c; font-weight: 500; }
+  :is([data-plate]:hover, [data-live]) .next b { opacity: 1; }
+  :is([data-plate]:hover, [data-live]) .amounts span:first-child { opacity: 0; transform: translateY(-.7em); }
+  :is([data-plate]:hover, [data-live]) .amounts span + span { opacity: 1; transform: none; }
 }

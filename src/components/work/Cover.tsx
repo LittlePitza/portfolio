@@ -8,6 +8,8 @@ interface Props {
   project: Project;
   index: number;
   locale: Locale;
+  /** "model" shows it with its pieces apart (Plate). */
+  view?: "model";
 }
 
 /**
@@ -16,13 +18,14 @@ interface Props {
  * the server; the wheel and the gallery receive it already drawn, so none of
  * the drawings ship as JavaScript.
  */
-export function Cover({ project, index, locale }: Props) {
+export function Cover({ project, index, locale, view }: Props) {
   const Drawing = drawings[project.slug];
   return (
     <Plate
       caption={`${project.slug} · ${project.coverCaption[locale]}`}
       figure={`Fig. ${String(index + 1).padStart(2, "0")}`}
       color={project.color}
+      view={view}
       alt={project.coverAlt[locale]}
     >
       {Drawing ? <Drawing locale={locale} /> : <span className={frame.fallback}>{project.name}</span>}

@@ -57,9 +57,9 @@
 .drain { position: absolute; left: 0; right: 0; bottom: 0; height: .22em; background: #b0cd75; transform-origin: left; }
 
 /* The copy happens: the row lights up and the notice's three seconds run out. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .live { background: #f1f4f7; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .live::before { transform: none; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .drain { animation: drain 3s linear forwards; }
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-plate]:hover, [data-live]) .live { background: #f1f4f7; }
+  :is([data-plate]:hover, [data-live]) .live::before { transform: none; }
+  :is([data-plate]:hover, [data-live]) .drain { animation: drain 3s linear forwards; }
 }
 @keyframes drain { to { transform: scaleX(0); } }

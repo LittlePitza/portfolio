@@ -46,8 +46,8 @@
 .die { display: inline-block; transition: transform .9s var(--ease-out-expo); }
 
 /* Re-roll: the die turns over. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .die { transform: rotate(360deg); }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .level { animation: fill .9s var(--ease-out-expo) both; }
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-plate]:hover, [data-live]) .die { transform: rotate(360deg); }
+  :is([data-plate]:hover, [data-live]) .level { animation: fill .9s var(--ease-out-expo) both; }
 }
 @keyframes fill { from { transform: scaleX(.2); } }

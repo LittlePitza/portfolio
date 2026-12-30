@@ -25,5 +25,10 @@ export function projectSlides(locale: Locale): Slide[] {
 
 /** One project with its full copy, for its case study. */
 export function projectDetail(project: Project, locale: Locale): Detail {
-  return { ...toSlide(project, locale), body: project.body[locale], links: project.links ?? [] };
+  return {
+    ...toSlide(project, locale),
+    body: project.body[locale],
+    links: project.links ?? [],
+    pieces: project.pieces.map((piece) => ({ title: piece.title[locale], text: piece.text[locale] })),
+  };
 }

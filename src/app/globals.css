@@ -111,6 +111,14 @@
     backdrop:bg-bg;
 }
 
+/* How far apart a model's pieces are, 0 to 1 (covers/plate.module.css). Registered so the
+   scroll can animate it; 1, apart, is what a browser without scroll animations shows. */
+@property --k {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 /* ---------- base ---------- */
 
 html {
@@ -261,6 +269,47 @@ html [data-curtain-panel] [data-enter] {
 :has([data-head-scene][data-open="true"]) > [data-head-dim] {
   opacity: 0.25;
   filter: blur(var(--blur));
+}
+
+/* ---------- a cover travels into its page (section 7.3 and docs/03-modelos.md) ---------- */
+
+/* Curtain names the pressed cover, and then the case page's, "cover": the browser moves one
+   into the other. Both draw the same thing centred, so only the arriving one is shown, cut
+   to the box as it grows, and the drawing never blurs or doubles on the way. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(cover) {
+  z-index: 1;
+  overflow: clip;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(cover) {
+  display: none;
+}
+
+::view-transition-new(cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: enter-fade var(--dur-fast) var(--ease) reverse both;
+}
+
+::view-transition-new(root) {
+  animation: enter-fade var(--dur-base) var(--ease) var(--dur-fast) both;
+}
+
+/* The cover that just travelled is already in place: it does not enter again. */
+html[data-js] [data-enter-view][data-travelled] {
+  opacity: 1;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/work">):
 }
 
 /**
- * The index (section 6.5): the nine projects in one table, to compare them and open one.
+ * The index (section 6.5): the projects in one table, to compare them and open one.
  * It is also the way to every project without the Home carousel.
  */
 export default async function IndexPage({ params }: PageProps<"/[locale]/work">) {

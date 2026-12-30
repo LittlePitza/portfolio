@@ -8,10 +8,14 @@ import { MeetScribe } from "./MeetScribe";
 import { PasswordVault } from "./PasswordVault";
 import { PimsaWeb } from "./PimsaWeb";
 import { TiHub } from "./TiHub";
+import { ToPlanner } from "./ToPlanner";
+import { ToWork } from "./ToWork";
 import { Woodland } from "./Woodland";
 
 /** Each project's drawing, by slug. A project without one still gets its mat and its name. */
 export const drawings: Record<string, ComponentType<{ locale: Locale }>> = {
+  "to-work": ToWork,
+  "to-planner": ToPlanner,
   "ti-hub": TiHub,
   attendance: Attendance,
   maintenance: Maintenance,

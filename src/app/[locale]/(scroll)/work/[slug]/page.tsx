@@ -7,9 +7,11 @@ import { EnterOnView } from "@/components/ui/EnterOnView";
 import { MetaList, type MetaGroup } from "@/components/ui/MetaList";
 import { enterStep } from "@/components/ui/enterStep";
 import { CaseHeader } from "@/components/work/CaseHeader";
+import { CaseModel } from "@/components/work/CaseModel";
 import { CaseNav } from "@/components/work/CaseNav";
 import { CaseNumbers } from "@/components/work/CaseNumbers";
 import { Cover } from "@/components/work/Cover";
+import { ModelDriver } from "@/components/work/ModelDriver";
 import { projectDetail, projectSlides } from "@/components/work/slides";
 import { localizedPageMetadata } from "@/lib/metadata";
 
@@ -35,8 +37,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/work/[sl
 
 /**
  * A case study (section 6.4): what the project is, its figures, its cover large enough to
- * read, the technical text beside a metadata column that stays put, and on to the next
- * project. Everything under the header enters as it comes into view.
+ * read, the technical text beside a metadata column that stays put, the cover taken apart
+ * with a legend for its pieces (docs/03-modelos.md), and on to the next project. Everything
+ * under the header enters as it comes into view.
  */
 export default async function ProjectPage({ params }: PageProps<"/[locale]/work/[slug]">) {
   const { locale, slug } = await params;
@@ -48,7 +51,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
   const detail = projectDetail(project, locale);
   const slides = projectSlides(locale);
   const previous = slides[(index - 1 + slides.length) % slides.length]!;
-  const next = slides[(index + 1) % slides.length]!;
+  const nextIndex = (index + 1) % slides.length;
+  const next = slides[nextIndex]!;
 
   const meta: MetaGroup[] = [
     { label: t.work.role, values: detail.role },
@@ -61,6 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
   return (
     <article>
       <EnterOnView />
+      <ModelDriver />
       <CaseHeader
         eyebrow={`${detail.category} · ${detail.status}`}
         name={detail.name}
@@ -68,7 +73,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
       />
 
       <div data-enter-view style={enterStep(2)} className="page-grid mt-8 stage:mt-12">
-        <div className="col-span-4 aspect-[4/3] w-full stage:col-span-8 stage:aspect-video stage:max-h-[72svh]">
+        <div data-case-cover className="col-span-4 aspect-[4/3] w-full stage:col-span-8 stage:aspect-video stage:max-h-[72svh]">
           <Cover project={project} index={index} locale={locale} />
         </div>
       </div>
@@ -99,10 +104,17 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
       </section>
 
       <div className="mt-24 stage:mt-40">
+        <CaseModel title={t.work.model} pieces={detail.pieces}>
+          <Cover project={project} index={index} locale={locale} view="model" />
+        </CaseModel>
+      </div>
+
+      <div className="mt-24 stage:mt-40">
         <CaseNav
           label={t.work.projects}
           previous={previous}
           next={next}
+          nextCover={<Cover project={projects[nextIndex]!} index={nextIndex} locale={locale} />}
           labels={{ previous: t.work.prev, next: t.work.next }}
         />
       </div>

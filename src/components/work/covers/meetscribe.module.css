@@ -65,9 +65,9 @@
 }
 
 /* The decoder settles the last line. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .draftText { color: #e8eaf0; font-style: normal; }
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .draftText::after { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-plate]:hover, [data-live]) .draftText { color: #e8eaf0; font-style: normal; }
+  :is([data-plate]:hover, [data-live]) .draftText::after { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

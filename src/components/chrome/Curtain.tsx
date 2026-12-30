@@ -17,8 +17,11 @@ import { enterStep } from "@/components/ui/enterStep";
 import styles from "./curtain.module.css";
 
 interface CurtainApi {
-  /** Navigate to `href` behind the curtain, which names the destination `title`. */
-  go: (href: string, title: string) => void;
+  /**
+   * Navigate to `href` behind the curtain, which names the destination `title`. Given the
+   * cover that was pressed, it grows into the case page instead and no curtain comes up.
+   */
+  go: (href: string, title: string, cover?: HTMLElement | null) => void;
   /** Navigate straight away, with no curtain: language switches and same-page links. */
   jump: (href: string) => void;
 }
@@ -44,6 +47,31 @@ const LINE_LATE_S = 4;
 const SAFETY_MS = 6000;
 /** How long a navigation waits for the version check before going ahead inside the app. */
 const VERSION_WAIT_MS = 180;
+/** The view transition's name for the cover that travels (globals.css). */
+const TRAVEL_NAME = "cover";
+/** The page holds still while the route arrives; past this it changes without a trip. */
+const TRAVEL_WAIT_MS = 1500;
+
+/** Whether this cover can travel: the browser knows how, and there is something to see leave. */
+function canTravel(cover: HTMLElement | null | undefined): cover is HTMLElement {
+  if (!cover || typeof document.startViewTransition !== "function") return false;
+  const box = cover.getBoundingClientRect();
+  return box.width > 0 && box.bottom > 0 && box.top < window.innerHeight;
+}
+
+/** The cover of the case page now on screen, marked so it does not enter a second time. */
+function arrivedCover() {
+  const cover = document.querySelector<HTMLElement>("[data-case-cover] [data-plate]");
+  cover?.closest("[data-enter-view]")?.setAttribute("data-travelled", "");
+  return cover;
+}
+
+/** The cover a link shows, or the one of the project it belongs to. */
+function coverOf(link: HTMLElement) {
+  return link.querySelector<HTMLElement>("[data-plate]")
+    ?? link.closest("[data-item]")?.querySelector<HTMLElement>("[data-plate]")
+    ?? null;
+}
 
 /** Each leg's swing, in degrees, around its hip in the Character's viewBox. */
 const LEGS = [
@@ -86,6 +114,9 @@ interface Props {
  * language switches and reduced motion navigate at once instead. A newer deployment
  * turns the navigation into a full load, and a route that never arrives lifts it after
  * SAFETY_MS. Only transform and opacity move, and GSAP sets every transform it animates.
+ *
+ * A pressed cover skips the curtain: it travels into the case page with a view transition
+ * (docs/03-modelos.md), and a browser without them gets the curtain as before.
  */
 export function Curtain({ children, domain, loadingLabel }: Props) {
   const router = useRouter();
@@ -98,6 +129,9 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
   const routeReady = useRef(false);
   const lowering = useRef(false);
   const lastPath = useRef(pathname);
+  const travelling = useRef(false);
+  /** Set while a cover travels: called once the new route has rendered. */
+  const arrive = useRef<(() => void) | null>(null);
   const mounted = useRef(true);
   const safety = useRef<number | undefined>(undefined);
   const scene = useRef<gsap.core.Timeline | null>(null);
@@ -187,13 +221,53 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
     [router],
   );
 
+  /** The pressed cover becomes the case page's: one object, two places. */
+  const travel = useCallback(
+    async (href: string, cover: HTMLElement) => {
+      const html = document.documentElement;
+      let shown: HTMLElement | null = cover;
+      markLinkNavigation(href);
+      cover.style.setProperty("view-transition-name", TRAVEL_NAME);
+      html.setAttribute("data-curtain", "");
+      const transition = document.startViewTransition(async () => {
+        cover.style.removeProperty("view-transition-name");
+        const rendered = new Promise<void>((resolve) => {
+          arrive.current = resolve;
+          window.setTimeout(resolve, TRAVEL_WAIT_MS);
+        });
+        await navigate(href, checkForUpdate());
+        await rendered;
+        arrive.current = null;
+        scrollToDestination("");
+        shown = arrivedCover();
+        shown?.style.setProperty("view-transition-name", TRAVEL_NAME);
+      });
+      // The page's own entrance plays while the cover is still on its way.
+      const release = () => html.removeAttribute("data-curtain");
+      transition.ready.then(release, release);
+      try {
+        await transition.finished;
+      } finally {
+        shown?.style.removeProperty("view-transition-name");
+        travelling.current = false;
+        focusPageContent();
+      }
+    },
+    [navigate],
+  );
+
   const go = useCallback(
-    (href: string, title: string) => {
+    (href: string, title: string, cover?: HTMLElement | null) => {
       const el = panel.current;
       const target = new URL(href, window.location.origin);
-      if (pending.current) return;
+      if (pending.current || travelling.current) return;
       if (target.pathname === pathname || !el || prefersReducedMotion()) {
         jump(href);
+        return;
+      }
+      if (canTravel(cover)) {
+        travelling.current = true;
+        void travel(href, cover);
         return;
       }
       // Ask the live site for its version while the panel comes up.
@@ -240,7 +314,7 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
         else scene.current?.progress(1);
       }, SAFETY_MS);
     },
-    [domain, jump, lower, navigate, paint, pathname],
+    [domain, jump, lower, navigate, paint, pathname, travel],
   );
 
   // A route change finished rendering.
@@ -248,6 +322,10 @@ export function Curtain({ children, domain, loadingLabel }: Props) {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
     markNavigated();
+    if (arrive.current) {
+      arrive.current();
+      return;
+    }
     if (!pending.current) {
       focusPageContent(window.location.hash.slice(1));
       return;
@@ -314,7 +392,7 @@ export function CurtainLink({ label, onClick, href, children, ...rest }: Curtain
         if (!shouldHandleNavigation(event)) return;
         event.preventDefault();
         const target = new URL(event.currentTarget.href);
-        go(`${target.pathname}${target.search}${target.hash}`, label);
+        go(`${target.pathname}${target.search}${target.hash}`, label, coverOf(event.currentTarget));
       }}
     >
       {children}

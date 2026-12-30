@@ -17,4 +17,6 @@ export interface Slide {
 export interface Detail extends Slide {
   body: string[];
   links: { label: string; href: string }[];
+  /** The cover's three pieces, in the order they are drawn. */
+  pieces: { title: string; text: string }[];
 }

@@ -1,0 +1,44 @@
+/* to-planner's page, with the app's own tokens: system type, near-black on white, one blue for action. */
+
+.root { position: absolute; inset: 0; color: #191919; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+.root > * { border-color: #141414; }
+
+.page { left: 5%; top: 13%; width: 60%; padding: 1.5em 1.9em 1.4em; border-radius: .55em; background: #fff; font-size: 1.1em; --rest: rotate(-2deg); --lift: rotate(-1deg) translate(-.3em, -.2em); }
+.crumbs { display: block; color: #757575; font-size: .46em; }
+.title { display: block; margin-top: .45em; font-size: 1.75em; font-weight: 750; line-height: 1.1; letter-spacing: -.035em; }
+.text { display: block; margin-top: .8em; color: #4a4a4a; font-size: .62em; line-height: 1.55; }
+.heading { display: block; margin: 1.3em 0 .45em; font-size: .88em; font-weight: 700; }
+.item { display: flex; align-items: center; gap: .6em; padding: .42em 0; }
+.box { position: relative; flex: none; width: .85em; height: .85em; border: .11em solid #191919; border-radius: .16em; }
+.box::before { content: "✓"; position: absolute; inset: -.11em; display: grid; place-items: center; border-radius: .16em; background: #2783de; color: #fff; font-size: .8em; font-weight: 700; opacity: 0; transition: opacity .15s linear .5s; }
+.name { font-size: .7em; transition: color .3s linear .5s; }
+.chip { margin-left: auto; padding: .28em .65em; border-radius: .35em; background: #f1f1ef; color: #5f5e5a; font-family: var(--font-mono); font-size: .44em; }
+.checked .box::before { opacity: 1; }
+.checked .name { color: #8a8a8a; text-decoration: line-through; }
+.slash { display: block; margin-top: .8em; color: #a3a3a0; font-size: .58em; }
+
+.card { right: 4.5%; top: 21%; width: 37%; padding: 1em 1.1em 1.05em; border-radius: .6em; background: #f5b82e; --rest: rotate(3deg); --lift: rotate(4.5deg) translate(.35em, -.3em); }
+.app { display: flex; align-items: center; gap: .5em; font-size: .52em; font-weight: 650; }
+.app i { width: .8em; height: .8em; border-radius: 50%; background: #dc4c3e; }
+.cardTitle { display: block; margin: .5em 0 .8em; font-size: 1.05em; font-weight: 700; letter-spacing: -.02em; }
+.cardFoot { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: .54em; }
+
+/* Two words in one place: the state before and after the tick. */
+.status { display: grid; padding: .35em .75em; border-radius: 99px; background: #fff; text-align: center; }
+.status > * { grid-area: 1 / 1; transition: opacity .15s linear .6s; }
+.status > :last-child { opacity: 0; color: #046a03; }
+
+.row { right: 6.5%; top: 66%; width: 44%; border-radius: .4em; overflow: hidden; background: #2783de; color: #fff; font-family: "Cascadia Mono", Consolas, var(--font-mono); --rest: rotate(-2.5deg); --lift: rotate(-3.5deg) translate(.2em, .3em); }
+.rowHead { display: flex; justify-content: space-between; padding: .75em 1.4em; background: #141414; color: #fff; font-size: .5em; letter-spacing: .06em; text-transform: uppercase; }
+.cells { display: flex; align-items: center; justify-content: space-between; padding: .85em 1em; font-size: .82em; font-weight: 600; background: #1b62ad; }
+.cells .status { color: #191919; font-size: .7em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-plate]:hover, [data-live]) .live .box::before { opacity: 1; }
+  :is([data-plate]:hover, [data-live]) .live .name { color: #8a8a8a; }
+  :is([data-plate]:hover, [data-live]) .status > :first-child { opacity: 0; }
+  :is([data-plate]:hover, [data-live]) .status > :last-child { opacity: 1; }
+  :is([data-plate]:hover, [data-live]) .card { animation: confirm .5s var(--ease-out-expo) .55s; }
+  :is([data-plate]:hover, [data-live]) .row { animation: confirm .5s var(--ease-out-expo) .55s; }
+}
+@keyframes confirm { 35% { scale: 1.035; } }

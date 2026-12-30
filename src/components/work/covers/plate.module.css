@@ -4,9 +4,11 @@
  * inside, so a wider frame only shows more mat. Every length inside a plate is in
  * em, which is what keeps the drawing sharp and identical at any size.
  *
- * A plate answers the pointer when it is hovered itself (the home wheel, a case
- * page) or when whatever frames it is (`[data-art]`, a Playground card). The
- * plates repeat that selector for their own small moments.
+ * A plate is a working model, not a picture (docs/03-modelos.md). Its three pieces sit at
+ * different depths (--z). It wakes (`[data-live]`, written by ModelDriver) when most of it
+ * is on screen, or under the pointer: the pieces lift off the mat and each drawing runs its
+ * own small mechanism, which repeats the same selector. A fine pointer also tilts it
+ * (--tx, --ty, from -1 to 1).
  */
 
 .plate { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; background: var(--mat); color: var(--mat-ink); user-select: none; }
@@ -29,13 +31,61 @@
 /* A piece of the app, printed and laid on the mat: hard ink border, hard ink shadow. */
 .frag {
   position: absolute; border: .15em solid #141414; box-shadow: .45em .45em 0 #141414;
-  transform: var(--rest, none);
+  transform: translateZ(0) var(--rest, rotate(0deg));
   transition: transform .9s var(--ease-out-expo), box-shadow .9s var(--ease-out-expo);
 }
+.frag:nth-child(1) { --z: 1; }
+.frag:nth-child(2) { --z: 2.6; }
+.frag:nth-child(3) { --z: 4.2; }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is([data-art]:hover, [data-art]:focus-visible, [data-plate]:hover) .frag { transform: var(--lift, var(--rest, none)); box-shadow: .7em .7em 0 #141414; }
+@media (prefers-reduced-motion: no-preference) {
+  .plate:not([data-view="model"]) .inner { perspective: 80em; }
+  .plate:not([data-view="model"]) .stage,
+  .plate:not([data-view="model"]) .stage > * { transform-style: preserve-3d; }
+  .plate:not([data-view="model"]) .stage > * { transform: rotateY(calc(var(--tx, 0) * 7deg)) rotateX(calc(var(--ty, 0) * -7deg)); }
+
+  :is([data-plate]:hover, [data-live]) .frag { transform: translateZ(calc(var(--z) * 1em)) var(--lift, var(--rest, rotate(0deg))); box-shadow: .7em .7em 0 #141414; }
 }
+
+/*
+ * The exploded view of a case page: the same drawing, seen from above, with its pieces
+ * pulled apart along the depth they already had. --k goes from 0 (flat on the mat) to 1
+ * (apart) with the scroll where the browser can do it, and simply stays apart elsewhere
+ * and with reduced motion. The mat becomes a sheet under the pieces. --k is registered in
+ * globals.css, so it can be animated.
+ */
+.plate[data-view="model"] { overflow: visible; background: none; color: #141414; }
+.plate[data-view="model"] .inner { perspective: 120em; font-size: min(calc(100cqw / 50), calc(100cqh / 40)); }
+.plate[data-view="model"] .inner::before { content: none; }
+.plate[data-view="model"] .stage { transform-style: preserve-3d; }
+.plate[data-view="model"] .stage > * {
+  transform-style: preserve-3d;
+  transform:
+    translateY(calc(var(--k) * 5em))
+    rotateX(calc(var(--k) * (54deg - var(--ty, 0) * 5deg)))
+    rotateZ(calc(var(--k) * (-34deg + var(--tx, 0) * 9deg)))
+    scale(calc(1 - .2 * var(--k)));
+}
+.plate[data-view="model"] .stage > *::before {
+  content: ""; position: absolute; inset: 0; border: .15em solid #141414; background-color: var(--mat); pointer-events: none;
+  background-image: radial-gradient(rgb(20 20 20 / .3) .07em, transparent .09em); background-size: 1.2em 1.2em;
+}
+.plate[data-view="model"] .frag { box-shadow: 0 0 0 #141414; transform: translateZ(calc(var(--k) * var(--z) * 4.4em)) var(--rest, rotate(0deg)); transition: opacity .45s var(--ease), filter .45s var(--ease); }
+/* Each piece carries the number the legend explains. */
+.plate[data-view="model"] .frag::after {
+  position: absolute; z-index: 9; right: .5em; top: .5em; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%;
+  background: #f04010; color: #141414; font-family: var(--font-mono); font-size: 1em; font-weight: 600; line-height: 1;
+}
+.plate[data-view="model"] .frag:nth-child(1)::after { content: "1"; }
+.plate[data-view="model"] .frag:nth-child(2)::after { content: "2"; }
+.plate[data-view="model"] .frag:nth-child(3)::after { content: "3"; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .plate[data-view="model"] { animation: explode linear both; animation-timeline: view(); animation-range: entry 55% cover 48%; }
+  }
+}
+@keyframes explode { from { --k: 0; } to { --k: 1; } }
 
 /* A project without its own drawing still gets its mat and its name. */
 .fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 .6em; font-family: var(--font-display); font-size: 5.5em; line-height: .85; text-align: center; text-transform: uppercase; letter-spacing: -.02em; }
