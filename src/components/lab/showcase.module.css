@@ -1,0 +1,52 @@
+/* Proposal A: one project per screen, each panel covering the last. */
+
+.stack { display: grid; row-gap: 16px; padding-inline: var(--side); }
+.panel { position: relative; min-height: 34rem; }
+.inner {
+  position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; height: 100%; min-height: inherit; overflow: hidden; border-radius: var(--round);
+  background: var(--mat); color: var(--mat-ink);
+}
+/* The panel being covered steps back: a little smaller, a little darker. */
+.inner::after { content: ""; position: absolute; inset: 0; background: #141414; opacity: calc(var(--p, 0) * 0.4); pointer-events: none; }
+
+@media (min-height: 36rem) {
+  .panel { position: sticky; top: var(--bar); height: calc(100svh - var(--bar) - 76px); min-height: 0; }
+  .inner { transform: scale(calc(1 - var(--p, 0) * 0.06)); transform-origin: 50% 0; }
+}
+
+.text { padding: 0 24px 24px; }
+.kind { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.name { margin-top: 8px; font-size: clamp(2.5rem, 12.5vw, 4.5rem); }
+/* The whole panel is the link, not only its name. */
+.link::after { content: ""; position: absolute; inset: 0; }
+.summary { display: none; }
+.tagline { margin-top: 10px; font-size: 1.125rem; line-height: 1.35; }
+.tagline::first-letter { text-transform: uppercase; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 20px; }
+.figure { font-size: 1rem; }
+.figure b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.art { flex: 1; min-height: 0; display: grid; place-items: center; padding-top: 8px; }
+.art > * { width: min(112%, 70svh); max-height: 100%; margin-inline: -6%; object-fit: contain; }
+
+.dock { transition: translate var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease); }
+.dock[data-away] { translate: -50% 200%; opacity: 0; }
+
+@media (hover: hover) {
+  .panel:hover .foot > :first-child { gap: 18px; }
+}
+
+@media (min-width: 64rem) {
+  .panel { min-height: 40rem; }
+  .inner { display: block; }
+  .text { display: flex; flex-direction: column; width: 41%; height: 100%; padding: 40px 0 40px 44px; }
+  .name { margin-top: auto; font-size: clamp(3.5rem, 6vw, 8rem); }
+  .kind { font-size: 1.0625rem; }
+  .summary { display: block; max-width: 42ch; margin-top: 24px; font-size: clamp(1.0625rem, 1.15vw, 1.3125rem); line-height: 1.45; }
+  .tagline { display: none; }
+  .foot { margin-top: 32px; }
+  .art { position: absolute; top: 50%; right: 0; height: 106%; aspect-ratio: 4 / 3; max-width: 62%; translate: 0 -50%; padding: 0; pointer-events: none; }
+  .art > * { width: 100%; max-height: none; margin: 0; }
+}
+@media (min-width: 64rem) and (min-height: 36rem) {
+  .panel { min-height: 0; }
+}

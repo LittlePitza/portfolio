@@ -1,0 +1,40 @@
+/* The page that lists the three proposals. */
+
+.page { display: grid; gap: 32px; padding: 48px var(--side); }
+.title { max-width: 16ch; font-size: clamp(2.5rem, 6vw, 6rem); }
+.cards { display: grid; gap: 16px; }
+.card { position: relative; padding: 16px 16px 24px; border-radius: var(--round); background: var(--color-paper); }
+.card > p { max-width: 40ch; margin: 10px 8px 0; font-size: 1.125rem; line-height: 1.45; }
+.name { margin: 24px 8px 0; font-size: 2.25rem; }
+.name a::after { content: ""; position: absolute; inset: 0; }
+
+.sketch { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--round) - 14px); background: var(--color-bg); }
+.sketch i { border-radius: 10px; transition: transform var(--dur-slow) var(--ease); }
+
+.sketch[data-sketch="a"] i { position: absolute; inset: 8% 6%; }
+.sketch[data-sketch="a"] i:nth-child(1) { transform: translateY(-3%) scale(0.92); }
+.sketch[data-sketch="a"] i:nth-child(2) { transform: translateY(6%); }
+.sketch[data-sketch="a"] i:nth-child(3) { transform: translateY(84%); }
+.sketch[data-sketch="a"] i:nth-child(n + 4) { display: none; }
+
+.sketch[data-sketch="b"] { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+
+.sketch[data-sketch="c"] { background: #8ec5ff; }
+.sketch[data-sketch="c"] i { position: absolute; left: 7%; width: 26%; height: 6%; background: var(--color-ink) !important; }
+.sketch[data-sketch="c"] i:nth-child(1) { top: 18%; }
+.sketch[data-sketch="c"] i:nth-child(2) { top: 29%; width: 40%; height: 9%; }
+.sketch[data-sketch="c"] i:nth-child(3) { top: 43%; }
+.sketch[data-sketch="c"] i:nth-child(4) { top: 54%; width: 23%; }
+.sketch[data-sketch="c"] i:nth-child(5) { top: 65%; width: 15%; }
+.sketch[data-sketch="c"] i:nth-child(6) { top: 76%; }
+.sketch[data-sketch="c"]::after { content: ""; position: absolute; right: 7%; top: 24%; width: 40%; aspect-ratio: 4 / 3; border-radius: 14px; background: #4d95dd; rotate: -8deg; }
+
+@media (hover: hover) {
+  .card:hover [data-sketch="a"] i:nth-child(3) { transform: translateY(12%); }
+  .card:hover [data-sketch="a"] i:nth-child(2) { transform: translateY(-1%) scale(0.96); }
+}
+
+@media (min-width: 64rem) {
+  .page { min-height: 100svh; align-content: space-between; padding: 72px 44px 44px; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -1,0 +1,5 @@
+.model { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; pointer-events: none; user-select: none; }
+.model > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.model > canvas { visibility: hidden; }
+.model[data-turning] > canvas { visibility: visible; }
+.model[data-turning] > img { visibility: hidden; }

@@ -66,9 +66,11 @@ function arrivedCover() {
   return cover;
 }
 
-/** The cover a link shows, or the one of the project it belongs to. */
+/** The cover a link names (`data-plate-of`, an id), the one it shows, or its project's. */
 function coverOf(link: HTMLElement) {
-  return link.querySelector<HTMLElement>("[data-plate]")
+  const named = link.dataset.plateOf ? document.getElementById(link.dataset.plateOf) : null;
+  return named?.querySelector<HTMLElement>("[data-plate]")
+    ?? link.querySelector<HTMLElement>("[data-plate]")
     ?? link.closest("[data-item]")?.querySelector<HTMLElement>("[data-plate]")
     ?? null;
 }

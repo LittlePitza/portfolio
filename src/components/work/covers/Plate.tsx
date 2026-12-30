@@ -47,7 +47,7 @@ export function Plate({ caption, figure, color, alt, view, children }: Props) {
 }
 
 /** The site's ink or its paper, whichever has more contrast on the mat (WCAG relative luminance). */
-function inkOn(hex: string) {
+export function inkOn(hex: string) {
   const [r, g, b] = [1, 3, 5].map((at) => {
     const channel = parseInt(hex.slice(at, at + 2), 16) / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;

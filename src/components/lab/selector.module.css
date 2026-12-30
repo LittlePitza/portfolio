@@ -1,0 +1,42 @@
+/* Proposal C: the names and one stage, in the current project's colour. */
+
+.screen {
+  position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--bar) + 4px) 0 24px; overflow: hidden;
+  background: var(--mat); color: var(--mat-ink); transition: background-color var(--dur-slow) var(--ease), color var(--dur-base) var(--ease);
+}
+
+/* On a phone the machines are a row that snaps. */
+.stage { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; overflow: hidden; }
+.slide > * { width: 108%; margin-left: -4%; }
+
+.side { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 20px; padding-inline: var(--side); }
+.names { display: grid; justify-items: start; }
+.names li { max-width: 100%; }
+
+/* Every name stays readable: the current one is told by its width and weight, not by fading the rest. */
+.name {
+  display: block; padding: 3px 0; font-size: clamp(1.75rem, 9vw, 2.75rem); font-weight: 500; font-stretch: 78%; letter-spacing: -0.03em; line-height: 1; white-space: nowrap;
+  transition: font-stretch var(--dur-base) var(--ease), font-weight var(--dur-base) var(--ease), letter-spacing var(--dur-base) var(--ease);
+}
+.name[data-active] { font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; }
+
+.about { animation: about var(--dur-base) var(--ease) both; }
+.about p { max-width: 44ch; margin-bottom: 20px; font-size: 1.0625rem; line-height: 1.45; }
+@keyframes about { from { opacity: 0; translate: 0 10px; } }
+
+@media (min-width: 64rem) {
+  .screen { flex-direction: row; min-height: max(100svh, 40rem); padding: calc(var(--bar) + 20px) 0 32px; }
+  .side { position: relative; z-index: 1; flex: 0 0 46%; padding-left: 36px; pointer-events: none; }
+  .side a { pointer-events: auto; }
+  .name { padding: 0; font-size: min(10.4svh, 5.2vw); line-height: 1.06; }
+  .about p { font-size: clamp(1.0625rem, 1.15vw, 1.3125rem); }
+
+  /* On a wide screen they share one place, and slide in from the side they are listed on. */
+  .stage { position: absolute; inset: var(--bar) 0 0 auto; display: grid; place-items: center; width: 64%; overflow: visible; }
+  .slide { grid-area: 1 / 1; width: min(100%, 122svh); overflow: visible; transition: opacity var(--dur-base) var(--ease), translate var(--dur-slow) var(--ease), scale var(--dur-slow) var(--ease); }
+  .slide > * { width: 100%; margin: 0; }
+  .slide[data-off] { opacity: 0; pointer-events: none; scale: 0.94; }
+  .slide[data-side="before"] { translate: 0 -14%; }
+  .slide[data-side="after"] { translate: 0 14%; }
+}
