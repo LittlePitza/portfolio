@@ -1,5 +1,7 @@
 # Modelos en marcha
 
+> Histórico. El sitio actual está en `04-propuestas.md` (portada y aparatos) y `05-personaje.md`.
+
 Continuación de `02-diseno-v2.md`. El v2 dejó cada proyecto con una portada dibujada en tres piezas. Aquí esas portadas dejan de ser imágenes y pasan a ser modelos que funcionan. Lo demás del v2 (tipografía, retícula, color, personaje, telón, dos idiomas) se queda igual.
 
 ## Reglas

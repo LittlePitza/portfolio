@@ -22,46 +22,28 @@ Most portfolio sites show screenshots and let you guess. This one treats every
 project like a technical sheet: role, stack, launch date and the figures that
 can be checked, with context about the problem, implementation and outcome.
 
-The presentation borrows from the best creative portfolios: a character that
-pushes a black curtain off the screen, a name set in a giant serif, a
-full-screen carousel you move with the wheel, a swipe or the arrow keys, and a
-frame with a local clock. Underneath it is a static, typed, bilingual Next.js
-app with pre-rendered pages and no runtime data layer at all.
+Each one is also a machine you can turn and take apart: a console of tasks, a
+scale that sets a price, a tape recorder that writes the minutes. Whoever built
+them is there too, in the same clay. Underneath it is a static, typed, bilingual
+Next.js app with pre-rendered pages and no runtime data layer.
 
 <br>
 
 ## What is inside
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <strong>Opening</strong><br>
-      An illustrated character walks in, strains, and shoves the curtain to the right. Plays once per tab, on Home only, and is skipped under <code>prefers-reduced-motion</code>.
-    </td>
-    <td width="33%" valign="top">
-      <strong>Selected work</strong><br>
-      Home opens with the name and then turns into a carousel of projects. The wheel, a vertical swipe or the arrow keys move one project per gesture (GSAP Observer); each cover rolls in from below and the neighbours peek in at the edges. Every cover is a working model: three pieces at different depths that run the project's own mechanism, travel into the case page when pressed and come apart there. <code>/work</code> is the index: every project in one table, with its cover following the cursor.
-    </td>
-    <td width="33%" valign="top">
-      <strong>Small details</strong><br>
-      Between pages without a cover to follow, a light curtain rises with the destination's name while the character walks in pushing a line. About is a single screen: tap the portrait and the top of his head lifts while the things on his mind float out, each with its own story. The 404 is an incident report. Leave the tab and the title asks you back.
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <strong>Two languages</strong><br>
-      <code>/en</code> and <code>/es</code>, chosen at the edge from a cookie or the browser. Every content string is typed as <code>Localized&lt;T&gt;</code>; a missing translation fails the build. UI strings live in the dictionaries.
-    </td>
-    <td width="33%" valign="top">
-      <strong>Two page modes</strong><br>
-      Route groups <code>(stage)</code> (Home, About, Contact) and <code>(scroll)</code> (index and case studies). On a large screen a stage page fits exactly one viewport; on a phone or a short window it stacks and scrolls under a compact bar.
-    </td>
-    <td width="33%" valign="top">
-      <strong>Generated images</strong><br>
-      Favicon, Apple icon and per-language OpenGraph cards are built from the same mark with <code>next/og</code>, using the bundled Instrument Serif and Geist Mono.
-    </td>
-  </tr>
-</table>
+- **The selector.** Home is six names and one stage. Pointing at a name, or reaching it
+  with the keyboard, brings its machine and floods the screen with its colour; pressing it
+  opens the project. On a phone the machines are a row to swipe.
+- **Project pages.** The machine at full size, the figures, the technical text, and the
+  machine coming apart with the scroll, with a legend for its parts. The other five projects
+  are always one press away.
+- **Luis.** One 3D figure for the whole site. His eyes and head follow the pointer, he blinks,
+  and on About the top of his head springs up and what he has in it comes out, each object with
+  a story. Between pages he pushes his block.
+- **Two languages.** `/en` and `/es`, chosen at the edge from a cookie or the browser. Every
+  content string is typed as `Localized<T>`; a missing translation fails the build.
+- **It holds up.** Every project is a link in the server's HTML, reachable without JavaScript,
+  by keyboard and by touch. With reduced motion the pictures stay still and pages change at once.
 
 <br>
 
@@ -72,68 +54,37 @@ app with pre-rendered pages and no runtime data layer at all.
 | Framework | Next.js 16, App Router, React 19 | Static generation for every route, server components by default |
 | Language | TypeScript, strict | The content model is typed; the compiler proofreads both languages |
 | Styling | Tailwind v4 with `@theme static` tokens | Colours, type scale, spacing, easing and durations are declared once in `globals.css` |
-| Motion | CSS for entrances and hovers, GSAP 3.15 (`useGSAP`, Observer) for the choreographies | Native scroll everywhere; tokens mirrored in `src/lib/motion.ts` |
-| Type | Instrument Serif, Geist, Geist Mono | Serif for scale, sans for reading, mono for labels and numbers |
+| Motion | CSS, canvas frames, view transitions; GSAP for the page curtain | Native scroll everywhere; tokens mirrored in `src/lib/motion.ts` |
+| 3D | Blender from Python, shipped as WebP | A render's detail with no WebGL, the same on every device |
+| Type | Archivo with a variable width, Geist | One for names and headings, one for reading |
 | Hosting | Vercel | Preview per branch, zero config for the App Router |
 
 <br>
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  classDef content fill:#F04010,stroke:#141414,color:#fff
-  classDef server fill:#141414,stroke:#141414,color:#ECECE9
-  classDef client fill:#2757FF,stroke:#141414,color:#fff
-  classDef edge fill:#1FA37A,stroke:#141414,color:#fff
-
-  X[proxy.ts · locale redirect]:::edge
-  subgraph Content["src/content + src/i18n · typed, bilingual"]
-    P[projects.ts]:::content
-    F[profile.ts]:::content
-    D[dictionaries]:::content
-  end
-  subgraph App["src/app/[locale] · server components"]
-    L[layout · fonts, curtain, metadata]:::server
-    ST["(stage) · home, about, contact"]:::server
-    SC["(scroll) · work, work/slug"]:::server
-    NF["[...rest] · 404"]:::server
-  end
-  subgraph Motion["client components"]
-    PL[Preloader]:::client
-    CU[Curtain]:::client
-    CA[Carousel]:::client
-    IH[InsideHead]:::client
-  end
-  X --> L
-  P & F & D --> ST & SC & NF & L
-  L --> CU
-  ST --> PL & CA & IH
-```
-
-Server components resolve content for one locale and pass plain strings down.
-Client components own motion and nothing else. The full walkthrough, including
-the request path and the reasons behind each omission, is in
-[docs/architecture.md](docs/architecture.md).
-
 ```
 src/
-├── app/[locale]/        (stage): home, about, contact · (scroll): work, work/[slug] · [...rest] and not-found: the 404
+├── app/[locale]/        (site): home, about, contact, work, work/[slug] · [...rest] and not-found: the 404 · card.png
 ├── components/
-│   ├── chrome/          StageShell, ScrollShell, ChromeTop, ChromeBottom, CompactBar, MenuLayer, Curtain, StageHint, NotFoundScreen, TabTitle, Clock, LocaleSwitch, UpdateWatcher
-│   ├── preloader/       Preloader, Character, PreloaderContext
-│   ├── home/            Portada, PortraitPlate, Canvas, Carousel, useCarousel, placeCovers, ProjectItem, NamesList
-│   ├── work/            IndexTable, IndexPreview, CaseHeader, CaseNumbers, CaseNav, Cover, covers/ (one drawing per project)
-│   ├── about/           InsideHead, AboutColumns, CapabilitiesLayer, JourneyLayer, ProcessLayer
-│   ├── contact/         ContactEmail, ContactCards, ParallaxStack
-│   └── ui/              PageTitle, MetaList, Figure, Layer, EnterOnView, enterStep, useAnchorLayer, Mark, Icons
-├── content/             site.ts, projects.ts, profile.ts, head.ts
-├── assets/fonts/        TTFs used only for generated images
+│   ├── site/            SiteShell, SiteNav, LocaleSwitch, ContactBlock, NotFoundScreen
+│   ├── home/            Selector, Hello
+│   ├── work/            CaseStudy, ProjectDock, items
+│   ├── machine/         Model, ModelTurn, ModelApart, machines
+│   ├── character/       Portrait, InsideHead, Walker
+│   ├── chrome/          Curtain, TabTitle, UpdateWatcher
+│   └── ui/              EnterOnView, MetaList, Mark
+├── content/             projects.ts, profile.ts, head.ts, site.ts
 ├── i18n/                config, dictionaries/en, dictionaries/es
-├── lib/gsap.ts          registers useGSAP
-├── lib/motion.ts        easing, durations and media queries, mirroring the tokens in globals.css
+├── lib/                 motion, navigation, metadata, colour, build and version
 └── proxy.ts             edge redirect to /en or /es
+scripts/
+├── models/              the machines and Luis, modelled in Python and rendered with Blender
+└── cv/                  both résumés, from one JSON file
 ```
+
+Server components resolve one language and pass plain strings down. Client components own
+motion and nothing else. The full walkthrough is in [docs/architecture.md](docs/architecture.md).
 
 <br>
 
@@ -149,7 +100,7 @@ npm run dev
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Development server with Turbopack |
-| `npm run check` | ESLint, a typecheck that regenerates route types first, and the cover-placement check |
+| `npm run check` | ESLint and a typecheck that regenerates route types first |
 | `npm run build` | Production build with pre-rendered localized pages |
 | `npm start` | Serve the production build |
 
@@ -157,15 +108,10 @@ npm run dev
 
 ## Editing content
 
-- **A project** is one object in `src/content/projects.ts`. Add it to the
-  array and it appears in the home carousel and in the `/work` index,
-  gets its own route under `/work/`,
-  and lands in the sitemap. Its cover is drawn, not photographed: a component
-  in `src/components/work/covers/`, registered by slug in `covers/index.ts`,
-  recreates two or three pieces of the app in HTML and CSS with demo data.
-  Give it a caption line (`coverCaption`) and a description (`coverAlt`) in
-  both languages. Without a drawing, the cover shows the project's name on
-  its colour.
+- **A project** is one object in `src/content/projects.ts`, plus its machine: a
+  description and three named parts in `src/components/machine/machines.ts`, and its
+  pictures in `public/models/<slug>`, rendered by `scripts/models`. It then appears on Home,
+  in `/work`, on its own page and in the sitemap.
 - **Facts, capabilities, process and experience** live in
   `src/content/profile.ts`.
 - **UI strings** live in `src/i18n/dictionaries/`. The Spanish file is typed
@@ -184,39 +130,21 @@ python scripts/cv/build_cv.py
 ```
 
 The generator uses Georgia fonts from Windows. On other systems, supply
-`--fonts /path/to/fonts` with the four Georgia TTF files. It checks the two-page
+`--fonts /path/to/fonts` with four TTF files under Georgia's names; Gelasio has
+the same metrics. It checks the two-page
 limit; visually review both PDFs after each content change.
 
 <br>
 
 ## Design notes
 
-The palette is deliberately small: a warm grey page, near-black ink and one
-accent, orange, kept for the name and the details. Type and spacing come from
-tokens in `src/app/globals.css`; entrances are one CSS primitive (`data-enter`
-with a stagger index), and GSAP only runs the opening, the page curtain, the
-carousel and the head. Project colours only ever appear inside covers.
+Colour does the work: each project has one, and it takes the whole screen when it is its
+turn. Everything around it is paper, ink and one orange, plus a sky blue that belongs to Luis.
+Names change width and weight instead of fading, so the six can always be read.
 
-Covers are drawings rather than screenshots. Each one lays two or three pieces
-of the app on a mat of the project's colour, recreated from the app's own tokens, typefaces and copy, with
-demo data instead of anything that would need hiding. The pieces are chosen to
-say what the project is about, not to show a whole screen: the append-only
-trigger refusing a delete, a ticket running out of SLA, a volume tier being
-repriced. Everything inside is sized from the cover's own box through a
-container query, so a cover is equally sharp on a phone and across a case
-page, and costs no image requests.
-
-The reference for the experience is [huyml.co](https://huyml.co). The
-analysis of what makes it work, and what this site does differently, is kept in
-[docs/00-analisis-referencia-huyml.md](docs/00-analisis-referencia-huyml.md).
-
-<br>
-
-## Roadmap
-
-- Final illustration for the character
-- Real, anonymised screenshots of the internal systems
-- Experiments and open-source toys in the index
+All the data on the machines is invented. The decisions, in Spanish, are in
+[docs/04-propuestas.md](docs/04-propuestas.md) and
+[docs/05-personaje.md](docs/05-personaje.md).
 
 <br>
 

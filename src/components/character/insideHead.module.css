@@ -10,7 +10,7 @@
   transition: translate var(--dur-base) var(--ease), scale var(--dur-base) var(--ease), opacity var(--dur-fast) var(--ease), visibility var(--dur-base);
 }
 .scene[data-open="true"] .objects li {
-  opacity: 1; visibility: visible; scale: 1; translate: calc(-50% + var(--x) * 100cqw) calc(-50% + var(--y) * 100cqh);
+  opacity: 1; visibility: visible; scale: 1; translate: calc(-50% + var(--x) * var(--reach, 100cqw)) calc(-50% + var(--y) * 100cqh);
   transition: translate var(--dur-slow) cubic-bezier(0.2, 1.35, 0.4, 1), scale var(--dur-slow) var(--ease), opacity var(--dur-fast) var(--ease), visibility 0s;
   transition-delay: calc(220ms + var(--i) * 45ms);
 }
@@ -42,5 +42,8 @@
 
 /* On a phone the objects keep closer to him, inside the screen. */
 @media (max-width: 63.99rem) {
+  .objects { --reach: 79cqw; }
   .objects span { font-size: 0.75rem; padding: 5px 9px; }
+  /* Shut, the question sits over his hair, where the first screen shows it. */
+  .scene[data-open="false"] .question { top: 9%; bottom: auto; }
 }

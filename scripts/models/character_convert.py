@@ -6,7 +6,7 @@ O="out/character/"; P=sys.argv[1] if len(sys.argv)>1 else "../../public/characte
 HEAD=(.16,.84,.215,.80); TOP=(.10,.90,.215,1.0); EYES=(.20,.80,.40,.62)
 def save(im,name,q=80):
     f=P+name; os.makedirs(os.path.dirname(f),exist_ok=True); im.save(f,quality=q,alpha_quality=92,method=6)
-def fade(im,m=.10):
+def fade(im,m=.17):
     """The floor's shadow dies out before the edge of the picture."""
     a=np.asarray(im.convert("RGBA")).astype("float32"); h,w=a.shape[:2]
     x=np.minimum(np.arange(w),np.arange(w)[::-1])/(w*m); y=np.minimum(np.arange(h),np.arange(h)[::-1])/(h*m)

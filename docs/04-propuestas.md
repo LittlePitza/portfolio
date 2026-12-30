@@ -1,4 +1,4 @@
-# 04 · Propuestas de portada y aparatos en 3D
+# 04 · Portada y aparatos en 3D
 
 Punto de partida: en la portada los proyectos no se veían. La cubierta ocupaba cerca de una cuarta parte de una pantalla ancha, los nombres vecinos salían difuminados y había once proyectos de peso muy distinto.
 
@@ -15,17 +15,15 @@ Punto de partida: en la portada los proyectos no se veían. La cubierta ocupaba 
 
 Salen Maintenance (repite lo que muestra TI Hub), PIMSA Web (sitio corporativo), Password Vault (estudio individual), Woodland Setup y D&D Companion (pasatiempo). Sus rutas llevan al índice y su texto y dibujos siguen en el historial de git. Si uno regresa, conviene que sea Woodland: es el único con demo pública.
 
-## Tres propuestas en `/[locale]/propuestas`
+## Portada: el Selector
 
-Fuera del índice de buscadores y con un selector A / B / C arriba. Comparten datos, aparatos y páginas de proyecto; cambia la estructura.
+Se compararon tres propuestas navegables: un proyecto por pantalla, un mosaico de seis y un selector. Se eligió el **Selector** el 30 de diciembre de 2026; las otras dos están en el historial de git (`b73703d`).
 
-- **A. Escaparate.** Un proyecto por pantalla. Cada panel se queda fijo y el siguiente lo cubre. Una barra con los seis nombres dice dónde vas y salta a cualquiera.
-- **B. Mosaico.** Seis mosaicos en tres filas de dos. El que señalas crece a costa del vecino.
-- **C. Selector.** Los seis nombres siempre a la vista y un solo escenario. Señalar uno trae su aparato y tiñe la pantalla. En el celular se desliza; el primer toque en un nombre lo elige y el segundo lo abre.
+- Los seis nombres siempre a la vista y un solo escenario. Señalar uno, o llegar a él con el teclado (Tab, flechas, Inicio y Fin), trae su aparato y tiñe la pantalla. Presionarlo abre el proyecto.
+- En el celular los aparatos se deslizan. El primer toque en un nombre lo elige y el segundo lo abre; el botón «Ver proyecto» abre el elegido.
+- Sin JavaScript es una lista de enlaces, cada uno con su descripción, que ya viene en el HTML del servidor.
 
-Reglas comunes: el desplazamiento es el del navegador, ningún nombre se atenúa ni se difumina, y cualquier proyecto queda a uno o dos toques.
-
-Al elegir una, sustituye a la portada y se borran las otras dos, el selector y `variants.ts`.
+Todo el sitio comparte ese estilo: Archivo con ancho variable para nombres y títulos, planos grandes y redondeados con el color de cada proyecto, y una barra flotante con el menú completo a la vista en cualquier ancho. El azul cielo es de Luis: su retrato, Contacto y el paso entre páginas. No hay animación de entrada que tape el sitio al abrirlo.
 
 ## Aparatos
 

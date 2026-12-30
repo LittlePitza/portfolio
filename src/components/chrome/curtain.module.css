@@ -14,5 +14,5 @@
    anchor in pixels is all that is needed. */
 .walker { position: absolute; left: 0; bottom: 0; width: 0; }
 .runner { position: absolute; right: 0; bottom: -10px; width: clamp(150px, 15vw, 240px); }
-.runner > * { background-image: url("/character/walk-s.webp"); animation-duration: 0.62s; animation-play-state: paused; }
-html[data-curtain] .runner > * { background-image: url("/character/walk-s.webp"); animation-play-state: running; }
+.walker .runner > * { background-image: url("/character/walk-s.webp"); animation-duration: 0.62s; animation-play-state: paused; }
+html[data-curtain] .walker .runner > * { background-image: url("/character/walk-s.webp"); animation-play-state: running; }

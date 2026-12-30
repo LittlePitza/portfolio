@@ -236,7 +236,7 @@ def figure(k,t,crate=True):
         lo=(x-.45,-a[0]-.95,a[1]-.75); hi=(x+.45,-a[0]+.75,a[1]+.45)
         k.add(mesh(shoe,lo,hi,STEP*.8),"shoe",mat=k.mat(CREAM,.42,0,.25,.02)); k.add(mesh(bottom,lo,hi,STEP*.8),"sole",mat=sole)
         k.add(mesh(lambda p:smax(np.abs(shoe(p))-.012,np.abs(loc(p)[1]-.10-.35*(loc(p)[2]+.1))-.035,.01),lo,hi,STEP*.7),"stripe",mat=o)
-        k.add(mesh(lambda p:cap(loc(p),(0,-.03,.06),(0,-.03,.24),.135,.14)+.006*np.sin(loc(p)[2]*90),lo,hi,STEP*.8),"sock",mat=sole)
+        k.add(mesh(lambda p:cap(loc(p),(0,-.03,.02),(0,-.01,.13),.130,.125)+.006*np.sin(loc(p)[2]*90),lo,hi,STEP*.8),"sock",mat=sole)
     mid=((hip[0]+sh[0])/2-.06,(hip[1]+sh[1])/2)
     axis=math.atan2(sh[1]-hip[1],sh[0]-hip[0])
     def trunk(p): return smin(chain(p,[(0,-hip[0]-.02,hip[1]+.10,.42),(0,-mid[0],mid[1],.50),(0,-sh[0]+.10,sh[1]-.18,.52)],.2),cap(p,(-.44,-sh[0],sh[1]-.05),(.44,-sh[0],sh[1]-.05),.29),.25)
