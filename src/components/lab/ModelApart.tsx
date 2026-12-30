@@ -5,7 +5,7 @@ import { matches, MQ } from "@/lib/motion";
 import places from "./places.json";
 import styles from "./case.module.css";
 
-const FRAMES = 13;
+const FRAMES = 11;
 /** Where the picture's middle is, in screens from the top, when it is whole and when it is apart. */
 const WHOLE_AT = 0.92;
 const APART_AT = 0.5;
@@ -83,8 +83,8 @@ export function ModelApart({ slug, alt, parts }: Props) {
   return (
     <div ref={root} className={styles.machine}>
       {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
-      <img src={src(slug, FRAMES - 1)} width={1120} height={980} alt={alt} loading="lazy" decoding="async" />
-      <canvas width={1120} height={980} aria-hidden />
+      <img src={src(slug, FRAMES - 1)} width={960} height={840} alt={alt} loading="lazy" decoding="async" />
+      <canvas width={960} height={840} aria-hidden />
       {parts.map((part, index) => {
         const at = place?.[part];
         return (

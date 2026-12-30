@@ -3,9 +3,9 @@
 import { useEffect } from "react";
 import { matches, MQ } from "@/lib/motion";
 
-const FRAMES = 17;
+const FRAMES = 13;
 /** The frame the still picture was taken at. */
-const REST = 8;
+const REST = 6;
 /** How much of the way to its target the turn covers on each frame. */
 const FOLLOW = 0.14;
 

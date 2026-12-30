@@ -25,14 +25,14 @@
 
 @media (min-width: 64rem) {
   .rows { gap: 16px; }
-  .row { display: flex; gap: 16px; height: clamp(30rem, 74svh, 52rem); }
+  .row { display: flex; gap: 16px; --tall: clamp(32rem, 82svh, 56rem); height: var(--tall); }
   .tile { flex: 1 1 0; transition: flex-grow var(--dur-slow) var(--ease); }
   .head { padding: 32px 36px 0; }
   .name { font-size: clamp(3rem, 4.4vw, 6rem); }
   .arrow { font-size: 2.5rem; }
   .tagline { font-size: 1.25rem; }
   /* The machine keeps its size while the tile grows, so the row flows and nothing rescales. */
-  .art { position: absolute; left: 50%; bottom: -5%; width: calc((100vw - 2 * var(--side)) / 2 * 1.02); max-width: 104svh; margin: 0; translate: -50% 0; }
+  .art { position: absolute; left: 50%; bottom: -3%; width: min(calc((var(--tall) - 116px) * 4 / 3), calc((100vw - 2 * var(--side)) / 2 * 1.02)); margin: 0; translate: -50% 0; }
 }
 @media (min-width: 64rem) and (hover: hover) {
   .tile:hover, .tile:focus-within { flex-grow: 1.22; }

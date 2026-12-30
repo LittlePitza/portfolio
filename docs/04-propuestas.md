@@ -34,8 +34,8 @@ Cada proyecto es un aparato cuyas piezas dicen lo que hace: la consola de tareas
 Se modelan con código en Blender (`scripts/models`, un archivo por aparato sobre `kit.py`) y se guardan como WebP con transparencia en `public/models/<slug>`:
 
 - `still-1600` y `still-800`: la imagen fija. Es lo único que carga sin JavaScript, con movimiento reducido o con ahorro de datos.
-- `turn` y `turn-s`: 17 cuadros del giro, de -26° a -2°. Siguen al puntero, o al desplazamiento en el celular, y solo se piden cuando el aparato está en pantalla.
-- `apart`: 13 cuadros en los que se separan las piezas, en la página de cada proyecto. `places.json` guarda dónde queda cada pieza para poner su número.
+- `turn` y `turn-s`: 13 cuadros del giro, de -23° a -5°. Siguen al puntero, o al desplazamiento en el celular, y solo se piden cuando el aparato está en pantalla.
+- `apart`: 11 cuadros en los que se separan las piezas, en la página de cada proyecto. `places.json` guarda dónde queda cada pieza para poner su número.
 
 Sin WebGL: el detalle es el de un render, no pesa en la batería y se ve igual en todos los equipos.
 

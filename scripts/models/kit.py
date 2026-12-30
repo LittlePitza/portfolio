@@ -123,7 +123,7 @@ class Kit:
         s.box(r*1.35,.035,.012,(x,y,z+.024),.005,.002,s.mat("#3a3a3a",.5,1,0,0),(0,0,a))
     # ---- studio
     def studio(s,cam=(0,-15,15.5),look=(0,0,.4),lens=70,shadow=True,res=(1600,1200),samples=96,size=30):
-        sc=s.sc; sc.render.engine="CYCLES"; c=sc.cycles; c.samples=samples; c.use_denoising=True; c.max_bounces=6; c.diffuse_bounces=3; c.glossy_bounces=3; c.transmission_bounces=6; c.use_adaptive_sampling=True; c.adaptive_threshold=.03
+        sc=s.sc; sc.render.engine="CYCLES"; c=sc.cycles; c.samples=samples; c.use_denoising=True; c.denoising_quality="BALANCED"; c.max_bounces=6; c.diffuse_bounces=3; c.glossy_bounces=3; c.transmission_bounces=6; c.use_adaptive_sampling=True; c.adaptive_threshold=.03
         sc.render.resolution_x,sc.render.resolution_y=res; sc.render.film_transparent=True; sc.render.image_settings.file_format="PNG"; sc.render.image_settings.color_mode="RGBA"
         sc.view_settings.view_transform="Khronos PBR Neutral"; sc.render.use_persistent_data=True
         w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.92,.95,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=.55
