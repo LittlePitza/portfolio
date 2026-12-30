@@ -10,9 +10,8 @@
 .brand { flex: none; gap: 10px; padding: 0 9px; font-weight: 600; }
 .brand > svg { width: 30px; height: 30px; border-radius: 9px; }
 .brand > span { display: none; }
-:global(html[data-brand="initials"]) .brand > [data-mark-of="perilla"], :global(html:not([data-brand="initials"])) .brand > [data-mark-of="initials"] { display: none; }
-.links { padding: 4px; }
-.links > a { display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 clamp(5px, 2.4vw, 16px); border-radius: 99px; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.links { padding: 2px; }
+.links > a { display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 clamp(5px, 2.4vw, 16px); border-radius: 99px; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
 .links > a[aria-current] { background: var(--color-ink); color: var(--color-paper); }
 .links > a[hreflang] { color: var(--color-muted); }
 
@@ -26,6 +25,12 @@
 @media (max-width: 24rem) {
   .bar { font-size: 0.8125rem; gap: 6px; }
 }
+/* The narrowest screens, and a page zoomed to 400%. */
+@media (max-width: 21.5rem) {
+  .bar { font-size: 0.75rem; letter-spacing: -0.01em; gap: 4px; }
+  .links > a { min-width: 0; padding: 0 5px; }
+  .links > a[hreflang] { min-width: 32px; }
+}
 
 /* ---------- getting in touch ---------- */
 
@@ -38,7 +43,7 @@
 .copy { background: rgb(246 246 243 / 0.14); font-size: 1rem; }
 .contactLinks { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 36px; font-size: 1.0625rem; }
 .contactLinks a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; text-decoration-color: rgb(246 246 243 / 0.4); text-underline-offset: 5px; }
-.pointing { width: min(100%, 21rem); margin: 28px auto -28px; }
+.portrait { width: min(100%, 24rem); margin: 28px auto -28px; }
 
 @media (hover: hover) {
   .mail:hover { background: #fff; }
@@ -60,25 +65,27 @@
   .contact { padding: 56px 48px 40px; }
   .contactLead { font-size: 1.25rem; }
   .contactLinks { margin-top: 72px; }
+  .contact[data-page] .contactTitle { max-width: 6.2em; font-size: clamp(2.75rem, 7.6cqi, 8rem); }
   .contact[data-page] { min-height: max(calc(100svh - var(--bar) - 64px), 36rem); }
   .contact[data-page] .contactLinks { margin-top: auto; padding-top: 48px; }
-  .pointing { position: absolute; right: 3%; bottom: 0; width: min(38%, 66svh); margin: 0; }
+  .portrait { position: absolute; right: 1%; bottom: 0; width: min(50%, 92svh); margin: 0; }
 }
 
 /* ---------- a page that is not there ---------- */
 
 .missing { display: grid; align-items: center; min-height: calc(100svh - var(--bar) - 64px); margin: var(--bar) var(--side) 0; padding: 32px 24px; overflow: hidden; border-radius: var(--round); background: var(--color-sun); }
-/* The zero is Perilla, turned to a stop that is not on the dial and looking for it. */
-.code { display: flex; align-items: center; font-size: clamp(9rem, 40vw, 30rem); line-height: 0.8; letter-spacing: 0; }
-.zero { flex: none; width: 1.62em; margin: 0 -0.46em -0.06em; animation: looking 5s var(--ease) infinite alternate; }
-@keyframes looking { 0%, 12% { rotate: -46deg; } 34%, 48% { rotate: 28deg; } 70%, 82% { rotate: -12deg; } 100% { rotate: 58deg; } }
+/* He leans on the number: `--luis` is how tall he is, and his palms fall where the block begins. */
+.code { --luis: min(11rem, 42vw); --room: 60vw; --cut: var(--color-sun); display: flex; align-items: flex-end; width: max-content; border-bottom: 5px solid; }
+.code > span:first-child { margin-bottom: calc(var(--luis) * -0.024); }
+.code > span:last-child { margin-left: calc(var(--luis) * -0.155); }
+.pushing { height: var(--luis); }
 .missingTitle { margin-top: 20px; font-size: clamp(1.75rem, 3.4vw, 3.25rem); letter-spacing: -0.03em; }
 .missingText { margin-top: 12px; font-size: 1.125rem; line-height: 1.45; }
 .ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 @media (min-width: 64rem) {
   .missing { padding: 40px 48px; }
-  .code { font-size: min(26vw, 46svh); }
+  .code { --luis: min(26vw, 44svh); }
 }
 
 /* ---------- the last line ---------- */

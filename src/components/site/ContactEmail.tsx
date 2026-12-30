@@ -3,7 +3,7 @@
 import { useCopyText } from "@/components/ui/useCopyText";
 import styles from "./site.module.css";
 
-/** What Perilla points at on the Contact page. */
+/** What Luis looks at on the Contact page. */
 export const EMAIL_ID = "email";
 
 interface Props {

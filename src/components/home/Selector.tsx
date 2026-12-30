@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { angleTo, pointAt } from "@/components/character/aim";
-import { Perilla } from "@/components/character/Perilla";
 import { CurtainLink } from "@/components/chrome/Curtain";
 import { Machine } from "@/components/machine/Machine";
 import { matStyle, type ProjectItem } from "@/components/work/items";
 import { Name } from "@/components/work/Name";
 import { prefersReducedMotion } from "@/lib/motion";
+import { PushedName, type Pusher } from "./PushedName";
 import styles from "./selector.module.css";
 
 interface Props {
@@ -22,21 +21,17 @@ interface Props {
 
 /** How long a swipe that a name started is left alone before the scroll decides again. */
 const SETTLE_MS = 700;
-/** How far into a name the quiff points, in letters of its size. */
-const INTO_NAME = 1.5;
-/** How far a press on the knob may move, in pixels, before it is a turn. */
-const SLACK = 6;
 
-/** The names follow the rim of the dial: each one starts further in than the one above. */
-const onRim = (index: number, count: number) =>
+/** The names step aside for his head: each one starts further in than the one above. */
+const stepIn = (index: number, count: number) =>
   ({ "--in": (1 - Math.sqrt(1 - (index / count) ** 2)).toFixed(3) }) as CSSProperties;
 
 /**
- * Home: a list of names around a knob, and one stage. Pointing at a name, or reaching it with the
- * keyboard, brings its machine, floods the screen with its colour and turns Perilla until his
- * quiff points at it; pressing it opens the project. He can be turned too, by dragging him, and a
- * press moves him to the next. On a phone the machines are a row to swipe, and the first touch on
- * a name selects it. Without scripts it is a list of links, each with its description.
+ * Home: a list of names, one stage and, at the foot, Luis pushing the name of the current one.
+ * Pointing at a name, or reaching it with the keyboard, brings its machine, floods the screen with
+ * its colour and makes him push the old name out; pressing it opens the project. On a phone the
+ * machines are a row to swipe, and the first touch on a name selects it. Without scripts it is a
+ * list of links, each with its description.
  */
 export function Selector({ items, title, label, open, chosen }: Props) {
   const [active, setActive] = useState(0);
@@ -45,30 +40,9 @@ export function Selector({ items, title, label, open, chosen }: Props) {
   const settling = useRef(0);
   /** Whether the press that is under way began on a name that was not the current one. */
   const selectsOnly = useRef(false);
-  const list = useRef<HTMLUListElement>(null);
-  const knob = useRef<HTMLDivElement>(null);
-  /** Where each name is from the middle of the knob, in degrees. */
-  const angles = useRef<number[]>([]);
-  const turning = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const pusher = useRef<Pusher>(null);
 
-  // The hair goes to the current name.
-  useEffect(() => {
-    const aim = () => {
-      const perilla = knob.current?.querySelector<HTMLElement>("[data-perilla]");
-      const names = list.current?.querySelectorAll<HTMLElement>("[data-name]");
-      if (!perilla || !names) return;
-      const places = Array.from(names, (name) => {
-        const box = name.getBoundingClientRect();
-        return [box.left + parseFloat(getComputedStyle(name).fontSize) * INTO_NAME, box.top + box.height / 2] as const;
-      });
-      angles.current = places.map(([x, y]) => angleTo(perilla, x, y));
-      pointAt(perilla, ...places[active]!);
-    };
-    aim();
-    void document.fonts.ready.then(aim);
-    window.addEventListener("resize", aim);
-    return () => window.removeEventListener("resize", aim);
-  }, [active]);
+  useEffect(() => pusher.current?.bring(active), [active]);
 
   useEffect(() => () => window.clearTimeout(settling.current), []);
 
@@ -107,23 +81,6 @@ export function Selector({ items, title, label, open, chosen }: Props) {
     selectsOnly.current = event.pointerType !== "mouse" && index !== active;
   };
 
-  const onKnobMove = (event: PointerEvent<HTMLDivElement>) => {
-    const press = turning.current;
-    const perilla = knob.current?.querySelector<HTMLElement>("[data-perilla]");
-    if (!press || !perilla) return;
-    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > SLACK) press.moved = true;
-    if (!press.moved) return;
-    const angle = angleTo(perilla, event.clientX, event.clientY);
-    const away = angles.current.map((name) => Math.abs(((name - angle + 540) % 360) - 180));
-    const nearest = away.indexOf(Math.min(...away));
-    if (nearest >= 0 && nearest !== active) select(nearest);
-  };
-
-  const onKnobUp = () => {
-    if (turning.current && !turning.current.moved) select((active + 1) % items.length);
-    turning.current = null;
-  };
-
   return (
     <section className={styles.screen} style={matStyle(items[active]!)}>
       <div ref={stage} className={styles.stage} onScroll={onSwipe}>
@@ -143,9 +100,9 @@ export function Selector({ items, title, label, open, chosen }: Props) {
       <div className={styles.side}>
         <h1 className={styles.title}>{title}</h1>
         <nav aria-label={label}>
-          <ul ref={list} className={styles.names} onKeyDown={onKeyDown}>
+          <ul className={styles.names} onKeyDown={onKeyDown}>
             {items.map((item, index) => (
-              <li key={item.slug} data-active={index === active || undefined} style={onRim(index, items.length)}>
+              <li key={item.slug} data-active={index === active || undefined} style={stepIn(index, items.length)}>
                 <CurtainLink
                   href={item.href}
                   label={item.name}
@@ -160,6 +117,8 @@ export function Selector({ items, title, label, open, chosen }: Props) {
                   onClick={(event) => {
                     if (selectsOnly.current) {
                       event.preventDefault();
+                      // A touch does not always bring the focus with it: Safari gives none to a link.
+                      select(index);
                       setAnnouncement(chosen.replace("{name}", item.name).replace("{tagline}", item.tagline));
                     }
                     selectsOnly.current = false;
@@ -186,28 +145,11 @@ export function Selector({ items, title, label, open, chosen }: Props) {
             ))}
           </ul>
         </nav>
-        {/* The names beside it do the same with the keyboard, so to a screen reader it is a drawing. */}
-        <div
-          ref={knob}
-          aria-hidden
-          className={styles.knob}
-          onPointerDown={(event) => {
-            if (event.button !== 0) return;
-            event.currentTarget.setPointerCapture(event.pointerId);
-            turning.current = { x: event.clientX, y: event.clientY, moved: false };
-          }}
-          onPointerMove={onKnobMove}
-          onPointerUp={onKnobUp}
-          onPointerCancel={() => {
-            turning.current = null;
-          }}
-        >
-          <Perilla className={styles.perilla} />
-        </div>
         <p role="status" className="sr-only">
           {announcement}
         </p>
       </div>
+      <PushedName ref={pusher} items={items} />
     </section>
   );
 }

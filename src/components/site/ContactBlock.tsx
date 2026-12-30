@@ -1,7 +1,7 @@
 import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { site } from "@/content/site";
-import { PointsAt } from "@/components/character/PointsAt";
+import { Bust } from "@/components/character/Bust";
 import { ContactEmail, EMAIL_ID } from "./ContactEmail";
 import styles from "./site.module.css";
 
@@ -41,7 +41,7 @@ export function ContactBlock({ locale, page = false }: Props) {
           </a>
         </li>
       </ul>
-      {page && <PointsAt target={EMAIL_ID} className={styles.pointing} />}
+      {page && <Bust alt="" lookAt={`#${EMAIL_ID}`} className={styles.portrait} />}
     </section>
   );
 }

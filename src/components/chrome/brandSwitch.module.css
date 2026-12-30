@@ -1,3 +1,0 @@
-.switch { position: fixed; z-index: var(--z-curtain); top: 66px; right: var(--side); display: flex; padding: 3px; border-radius: 99px; background: var(--color-ink); box-shadow: 0 0 0 2px var(--color-paper), 0 8px 24px rgb(20 20 20 / 0.2); font-size: 0.8125rem; font-weight: 600; line-height: 1; }
-.switch button { min-height: 34px; padding: 0 14px; border-radius: 99px; color: var(--color-paper); }
-.switch button[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); }

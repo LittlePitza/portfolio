@@ -1,9 +1,11 @@
+import { site } from "@/content/site";
+
 const en = {
   meta: {
-    title: "Luis Hernández — I build the systems I operate",
+    title: "Luis Hernández, full-stack developer in Querétaro, Mexico",
     description:
-      "Full-stack developer in Querétaro, Mexico. I design, build and maintain web systems with Next.js, TypeScript and PostgreSQL.",
-    imageAlt: "Luis Hernández. I build the systems I operate.",
+      "I build web applications with Next.js, TypeScript and PostgreSQL, with hands-on IT infrastructure and support experience. Projects, background and contact.",
+    imageAlt: `Luis Hernández, full-stack developer. ${site.claim.en}`,
   },
   nav: {
     label: "Main",
@@ -14,63 +16,64 @@ const en = {
     skip: "Skip to content",
   },
   curtain: { label: "Loading {page}" },
-  tab: ["Come back →", "The systems are still running."] as [string, string],
+  tab: ["Luis Hernández", "Full-stack developer"] as [string, string],
   update: { message: "A new version of this site is live", action: "Refresh" },
   home: {
     role: "Full-stack developer",
     who: "Luis Hernández, full-stack developer in Querétaro, Mexico",
     /** Read out when a name is chosen by touch; the second touch opens it. */
-    chosen: "{name}: {tagline}. Activate it again to open the project.",
-    title: "I build the systems I operate.",
-    text: "I design, build and maintain the tools people work with, from the database to the last animation.",
-    about: "Get to know me",
+    chosen: "{name}: {tagline}. Tap it again to open the project.",
+    title: site.claim.en as string,
+    text: "I design and build web applications, from the database to the screen. I used to run servers, networks and support, so I also plan for what happens after launch.",
+    about: "More about me",
   },
   work: {
     title: "Projects",
-    description: "Six systems in depth: the role, the stack, the numbers and the decisions behind each one.",
-    lead: "Six systems, from the database to the screen.",
+    description: "Six web and desktop systems: what they solve, my role and the decisions behind each one.",
+    lead: "Six systems I built: what each one solves and what I decided along the way.",
     open: "See project",
     role: "Role",
-    stack: "Stack",
-    launch: "Launch",
+    stack: "Built with",
+    launch: "Date",
     numbers: "Numbers",
     status: "Status",
     links: "Links",
     about: "About the project",
-    apart: "What is inside",
+    apart: "How it works",
     next: "Next project",
   },
   about: {
     title: "About me",
     intro:
-      "I build software and work across the data, infrastructure and operations it needs to run. My experience includes building an IT department and managing technology innovation projects, from planning through launch.",
-    statement: "I write tools for the people who use them every day, and answer for keeping them running.",
+      "I'm a full-stack developer at Ciudad Maderas, based in Querétaro, Mexico. Before that I ran IT at a plastics recycling plant, where I restructured the department and built its help desk, time clock and online store. I have also managed servers and networks, and supported more than 200 users at a construction company.",
+    description:
+      "Full-stack developer in Querétaro, Mexico, with experience in servers, networks and support. Background, technologies and how I work.",
+    statement: "I started in IT supporting the systems other people used. Now I build systems.",
     /** Ids, not copy: shared links point at them. */
     anchors: { capabilities: "capabilities", journey: "journey", process: "process" },
     tastes: "What I like",
-    headAlt: "Luis drawn in simple shapes: hair combed up, a full beard, a black T-shirt and an orange overshirt.",
+    headAlt:
+      "Luis drawn in ink: black hair combed up, a beard, glasses, headphones, a black T-shirt and an orange overshirt.",
     capabilities: "What I work with",
-    journey: "Journey",
-    process: "How I build",
+    journey: "Experience",
+    process: "How I work",
     present: "now",
     responsibilities: "Responsibilities",
     achievements: "Achievements",
     education: "Education and certifications",
     languages: "Languages",
-    facts: "Off the clock",
   },
   contact: {
     title: "Contact",
-    description:
-      "Get in touch with {name}, a software developer in Querétaro, Mexico. Projects, collaborations, code, and résumé.",
-    question: "Shall we build something?",
-    lead: "Write to me about a project, a collaboration or anything you saw here.",
+    description: "Contact {name}, a full-stack developer in Querétaro, Mexico. Email, LinkedIn, GitHub and résumé.",
+    question: "Tell me what you need.",
+    lead: "Write to me about a project, a collaboration or something you saw here. If it's a project, tell me what problem you want to solve, who would use it and by when.",
     copy: "Copy email",
     copied: "Copied",
     copyFailed: "Select it and copy",
     links: "Elsewhere",
-    cv: "Résumé (EN)",
-    cvOther: "Résumé (ES)",
+    cv: "Résumé in English (PDF)",
+    cvOther: "Résumé in Spanish (PDF)",
   },
   notFound: {
     title: "This page isn't here",
@@ -80,8 +83,8 @@ const en = {
   },
   footer: {
     made: "Made in Querétaro, Mexico",
-    build: "build {sha} · {date}",
-    buildLocal: "local build",
+    build: "Updated {date}",
+    buildLocal: "Local version",
     source: "Source on GitHub",
   },
 };

@@ -1,8 +1,9 @@
-/* Home: the names around the knob and one stage, in the current project's colour. */
+/* Home: the names, one stage and Luis at the foot, in the current project's colour. */
 
 .screen {
-  /* `--head` is the width of Perilla's head, and `--rim` how far in the last name would start. */
-  --head: 84px; --rim: 150px; --edge: var(--side);
+  /* `--luis` is how tall he is drawn, `--letter` the name he pushes and `--rim` how far in the
+     last name of the list would start. */
+  --luis: clamp(92px, min(33vw, 16.5svh), 190px); --letter: calc(var(--luis) * 1.046); --at: 2px; --edge: 12px; --below: 20px; --line: 5px; --rim: 60px;
   position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--bar) + 4px) 0 0; overflow: hidden;
   background: var(--mat); color: var(--mat-ink); transition: background-color var(--dur-slow) var(--ease), color var(--dur-base) var(--ease);
 }
@@ -10,55 +11,61 @@
 /* On a phone the machines are a row that snaps. */
 .stage { flex: none; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .slide { flex: 0 0 100%; scroll-snap-align: center; overflow: hidden; }
-.slide > * { width: 92%; margin: 2% 4% 5%; }
+.slide > * { width: min(86%, 44svh); margin: 1% auto 4%; }
 
 .side { position: relative; flex: 1; padding: 0 var(--side) 24px; }
-.title { max-width: 34ch; margin-bottom: 10px; font-size: 1rem; font-weight: 500; line-height: 1.35; }
+.title { max-width: 34ch; margin-bottom: 8px; font-size: 1rem; font-weight: 500; line-height: 1.35; }
 .names { display: grid; justify-items: start; }
 .names li { max-width: 100%; margin-left: calc(var(--in) * var(--rim)); }
 
 /* Every name stays readable: the current one is told by its width and weight, not by fading the rest. */
 .name {
-  display: block; padding: 3px 0; font-size: clamp(1.5rem, min(9.4vw, 5svh), 2.75rem); line-height: 1; white-space: nowrap;
+  display: flex; align-items: center; min-height: 44px; font-size: clamp(1.5rem, min(8.6vw, 4.4svh), 2.75rem); line-height: 1; white-space: nowrap;
   transition: font-stretch var(--dur-base) var(--ease), font-weight var(--dur-base) var(--ease), letter-spacing var(--dur-base) var(--ease);
 }
 .about p { max-width: 44ch; margin-bottom: 14px; font-size: 1.125rem; line-height: 1.4; }
 .about .summary { display: none; }
 .tagline::first-letter { text-transform: uppercase; }
 
-/* The knob: his box reaches as far as the quiff does, and only his head takes the press. */
-.knob { position: absolute; left: var(--edge); bottom: 28px; width: var(--head); aspect-ratio: 1; border-radius: 50%; cursor: grab; touch-action: none; pointer-events: auto; }
-.knob:active { cursor: grabbing; }
-.perilla { position: absolute; left: 50%; top: 50%; width: 220%; translate: -50% -50%; pointer-events: none; }
-html:not([data-js]) .knob { display: none; }
-
-/* With scripts one description shows at a time, under the list. Without them each one stays
-   under its name, and the whole thing is a page that scrolls. */
+/* With scripts one description shows at a time, over the name he pushes. Without them each one
+   stays under its name, and the whole thing is a page that scrolls. */
 html:not([data-js]) .name { font-weight: 700; }
 html:not([data-js]) .about { margin-bottom: 24px; }
-html[data-js] .side { padding-bottom: 156px; }
+html[data-js] .side { padding-bottom: 76px; }
 html[data-js] .name { font-weight: 500; font-stretch: 78%; letter-spacing: -0.03em; }
 html[data-js] [data-active] > .name { font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; }
-html[data-js] .about { position: absolute; inset: auto var(--side) 24px calc(var(--edge) + var(--head) * 1.42); visibility: hidden; }
+html[data-js] .about { position: absolute; inset: auto var(--side) 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; visibility: hidden; }
+html[data-js] .about p { margin: 0; font-size: 1.0625rem; line-height: 1.25; }
+html[data-js] .about .button { flex: none; }
 html[data-js] [data-active] > .about { visibility: visible; animation: about var(--dur-base) var(--ease) both; }
 @keyframes about { from { opacity: 0; translate: 0 10px; } }
 
 @media (min-width: 64rem) {
-  .screen { --head: clamp(8.5rem, 21svh, 15rem); --rim: calc(var(--head) * 2); --edge: 40px; min-height: max(100svh, 40rem); padding: calc(var(--bar) + 20px) 0 0; }
-  .side { z-index: 1; width: 46%; padding: 0 0 32px 36px; pointer-events: none; }
+  .screen {
+    --screen: max(100svh, 40rem); --luis: clamp(10.5rem, min(29.5svh, 18.6vw), 26rem); --at: 28px; --edge: 40px; --line: 7px; --rim: 230px;
+    --below: calc(var(--letter) * 0.18); --ground: calc(var(--below) + var(--letter) * 0.74);
+    min-height: var(--screen); padding: calc(var(--bar) + 20px) 0 0;
+  }
+  .side { position: static; flex: none; width: 46%; padding: 0 0 0 36px; pointer-events: none; }
+  html[data-js] .side { padding-bottom: 0; }
   .side a { pointer-events: auto; }
-  .title { max-width: none; margin-bottom: 16px; font-size: 1.125rem; }
-  .name { padding: 0; font-size: clamp(2.125rem, min((100svh - 25.5rem) / 6.36, 5.2vw), 7rem); line-height: 1.06; }
+  .title { max-width: none; margin-bottom: 14px; font-size: 1.125rem; }
+  .names { position: relative; z-index: 2; }
+  .name { display: block; min-height: 0; font-size: clamp(2rem, min((var(--screen) - var(--bar) - var(--below) - var(--luis) - 7.5rem) / 6.36, 5vw), 7rem); line-height: 1.06; }
   .about p { margin-bottom: 20px; font-size: clamp(1.0625rem, 1.15vw, 1.3125rem); line-height: 1.45; }
   .about .tagline { display: none; }
   .about .summary { display: block; }
-  html[data-js] .side { padding-bottom: 15rem; }
-  html[data-js] .about { inset: auto 0 32px calc(var(--edge) + var(--head) * 1.4); }
-  .knob { bottom: 40px; }
+  html[data-js] .names { position: static; }
+  html[data-js] .about { z-index: 2; inset: auto 40px calc(var(--ground) + 26px) 50%; align-items: flex-end; gap: 32px; }
+  html[data-js] .about .tagline { display: none; }
+  html[data-js] .about p { max-width: 46ch; font-size: clamp(1rem, 1.15vw, 1.3125rem); line-height: 1.45; }
+
+  /* He and the name stay at the foot, whatever the rest measures. */
+  .screen > [aria-hidden] { position: absolute; inset: auto 0 0; }
 
   /* On a wide screen they share one place, and slide in from the side they are listed on. */
-  .stage { position: absolute; inset: var(--bar) 0 auto auto; display: grid; place-items: center; width: 60%; height: calc(max(100svh, 40rem) - var(--bar)); overflow: visible; }
-  .slide { grid-area: 1 / 1; justify-self: end; width: min(88%, 112svh); margin-right: 1%; overflow: visible; transition: opacity var(--dur-base) var(--ease), translate var(--dur-slow) var(--ease), scale var(--dur-slow) var(--ease); }
+  .stage { position: absolute; inset: calc(var(--bar) + 4px) 0 auto auto; display: grid; place-items: center; width: 54%; height: calc(var(--screen) - var(--bar) - var(--ground) - 9.5rem); overflow: visible; }
+  .slide { grid-area: 1 / 1; width: min(100%, (var(--screen) - var(--bar) - var(--ground) - 9.5rem) * 1.33); overflow: visible; transition: opacity var(--dur-base) var(--ease), translate var(--dur-slow) var(--ease), scale var(--dur-slow) var(--ease); }
   .slide > * { width: 100%; margin: 0; }
   .slide[data-off] { opacity: 0; pointer-events: none; scale: 0.94; }
   .slide[data-side="before"] { translate: 0 -14%; }

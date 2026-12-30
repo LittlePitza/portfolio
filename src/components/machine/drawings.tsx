@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 /*
  * The six projects as machines, drawn with the same shapes as Perilla (docs/06-marca.md): solid
- * ink bodies, paper windows, one accent, round ends, and one knob whose pointer is the quiff.
+ * ink bodies, paper windows, one accent, round ends, and one knob whose pointer is the L of the mark.
  * They sit on the project's colour, which `--mat` holds; `--pop` is the accent that reads on it.
  */
 const K = "var(--color-ink)";
@@ -59,8 +59,8 @@ const Tick = ({ x, y, size = 1, stroke = W }: { x: number; y: number; size?: num
   />
 );
 
-/** The pointer of every knob: Perilla's quiff. */
-const Quiff = ({
+/** The pointer of every knob: the L of the mark. */
+const Needle = ({
   x,
   y,
   size = 1,
@@ -77,13 +77,7 @@ const Quiff = ({
 }) => (
   <g transform={`translate(${x} ${y}) rotate(${turn})`}>
     <g data-move={move}>
-      <path
-        data-needle="perilla"
-        transform={`scale(${size})`}
-        d="M-20 0C-20-13-11-19-6-29C-2-37-1-45-4-55C11-49 19-38 19.500-25C19.800-16 20-9 20 0A20 20 0 0 1-20 0Z"
-        fill={fill}
-      />
-      <path data-needle="initials" transform={`scale(${size})`} d="M-18 15V-49H-3V0H18V15Z" fill={fill} />
+      <path transform={`scale(${size})`} d="M-18 15V-49H-3V0H18V15Z" fill={fill} />
     </g>
   </g>
 );
@@ -147,7 +141,7 @@ const ToWork = () => (
     </Part>
     <Part name="dial" mark={[2, 548, 180]} to={[96, -150]} near={4}>
       <circle cx={484} cy={232} r={72} fill={W} />
-      <Quiff x={484} y={234} size={1} turn={62} move="swing" />
+      <Needle x={484} y={234} size={1} turn={62} move="swing" />
     </Part>
     <Part near={2}>
       <g data-move="press">
@@ -259,7 +253,7 @@ const Marketplace = () => (
         <circle key={index} cx={x} cy={y} r={index < 6 ? 7 : 5} fill={index < 6 ? P : W} />
       ))}
       <circle cx={512} cy={326} r={70} fill={W} />
-      <Quiff x={512} y={328} turn={36} move="swing" />
+      <Needle x={512} y={328} turn={36} move="swing" />
     </Part>
     <Part name="pay" mark={[3, 602, 463]} to={[80, 140]} near={4}>
       <g data-move="press">
@@ -353,7 +347,7 @@ const TiHub = () => (
       {dots(11, -130, 130, 98, 384, 358).map(([x, y], index) => (
         <circle key={index} cx={x} cy={y} r={index < 9 ? 8 : 11} fill={index < 9 ? K : P} />
       ))}
-      <Quiff x={384} y={360} size={1.4} turn={48} move="swing" />
+      <Needle x={384} y={360} size={1.4} turn={48} move="swing" />
     </Part>
     <Part near={3}>
       {[
@@ -428,7 +422,7 @@ const Attendance = () => (
           <rect x={-8} y={-112} width={16} height={128} rx={8} fill={K} />
         </g>
       </g>
-      <Quiff x={400} y={254} size={1.7} turn={-104} />
+      <Needle x={400} y={254} size={1.7} turn={-104} />
       <circle cx={400} cy={254} r={13} fill={P} />
     </Part>
     <Part name="days" mark={[2, 196, 487]} to={[0, 150]} near={4}>

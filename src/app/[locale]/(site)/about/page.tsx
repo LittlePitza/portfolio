@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { capabilities, education, experience, facts, figures, languages, process } from "@/content/profile";
+import { capabilities, education, experience, figures, languages, process } from "@/content/profile";
 import { tastes } from "@/content/tastes";
 import { formatRange } from "@/components/about/dates";
 import styles from "@/components/about/about.module.css";
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
   const t = getDictionary(locale);
-  return localizedPageMetadata({ locale, path: "/about", title: t.about.title, description: t.about.intro });
+  return localizedPageMetadata({ locale, path: "/about", title: t.about.title, description: t.about.description });
 }
 
 /** About: who he is beside the dial of what he likes, then the journey, what he works with and how. */
@@ -41,14 +41,13 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 id: taste.id,
                 title: taste.title[locale],
                 story: taste.story[locale],
-                signature: taste.signature[locale],
               }))}
               labels={{ title: t.tastes, alt: t.headAlt }}
             />
           </div>
         </header>
 
-        <section id={anchors.journey} aria-labelledby="journey-title" className={styles.section}>
+        <section id={anchors.journey} aria-labelledby="journey-title" className={`${styles.section} ${styles.first}`}>
           <h2 id="journey-title" className={`type-display ${styles.heading}`}>
             {t.journey}
           </h2>
@@ -69,11 +68,11 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               ];
               return (
                 <li key={role.company}>
-                  {role.summary ? (
+                  {role.responsibilities ? (
                     <details className={styles.details}>
                       <summary>{head}</summary>
                       <div className={styles.more}>
-                        <p>{role.summary[locale]}</p>
+                        <p>{role.summary?.[locale]}</p>
                         {lists.map(
                           ({ title, items }) =>
                             items && (
@@ -90,7 +89,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                       </div>
                     </details>
                   ) : (
-                    <div className={styles.current}>{head}</div>
+                    <div className={styles.current}>
+                      {head}
+                      <p>{role.summary?.[locale]}</p>
+                    </div>
                   )}
                 </li>
               );
@@ -107,14 +109,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               <li key={capability.id} data-enter-view className={styles.card}>
                 <h3 className="type-display">{capability.title[locale]}</h3>
                 <p>{capability.description[locale]}</p>
-                <dl>
-                  {capability.groups.map((group) => (
-                    <div key={group.label[locale]}>
-                      <dt>{group.label[locale]}</dt>
-                      <dd>{group.items[locale].join(", ")}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p className={styles.with}>{capability.items[locale].join(", ")}</p>
               </li>
             ))}
           </ul>
@@ -126,7 +121,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </h2>
           <ol>
             {process[locale].map((step, index) => (
-              <li key={step.step}>
+              <li key={step.title}>
                 <span aria-hidden className="type-display">
                   {index + 1}
                 </span>
@@ -159,14 +154,6 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 {t.languages}
                 <span>{languages[locale]}</span>
               </li>
-            </ul>
-          </div>
-          <div>
-            <h2 className={`type-display ${styles.small}`}>{t.facts}</h2>
-            <ul>
-              {facts[locale].map((fact) => (
-                <li key={fact}>{fact}</li>
-              ))}
             </ul>
           </div>
         </section>

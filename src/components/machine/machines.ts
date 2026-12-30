@@ -24,7 +24,7 @@ export const machines: Readonly<Record<string, Machine>> = {
     parts: [
       { part: "screen", title: { en: "The list", es: "La lista" }, text: { en: "The team's tasks, each with its key, its priority and its owner. It works offline too.", es: "Las tareas del equipo, cada una con su clave, prioridad y responsable. También funciona sin conexión." } },
       { part: "dial", title: { en: "The progress", es: "El avance" }, text: { en: "It moves by itself when a task is done.", es: "Se mueve solo cuando se termina una tarea." } },
-      { part: "module", title: { en: "Claude, plugged in", es: "Claude, conectado" }, text: { en: "It works on the same tasks through the app's own MCP server.", es: "Trabaja sobre las mismas tareas por el servidor MCP de la app." } },
+      { part: "module", title: { en: "Claude, plugged in", es: "Claude, conectado" }, text: { en: "It creates and updates the same tasks, with the permissions of whoever connected it.", es: "Crea y actualiza las mismas tareas, con los permisos de quien lo conectó." } },
     ],
   },
   "to-planner": {
@@ -56,8 +56,8 @@ export const machines: Readonly<Record<string, Machine>> = {
     },
     parts: [
       { part: "reels", title: { en: "Two tracks", es: "Dos pistas" }, text: { en: "The microphone and the call, transcribed live.", es: "El micrófono y la llamada, transcritos en vivo." } },
-      { part: "screen", title: { en: "Who said what", es: "Quién dijo qué" }, text: { en: "Each voice with its name, worked out on the device.", es: "Cada voz con su nombre, resuelto en el propio equipo." } },
-      { part: "paper", title: { en: "The minutes", es: "El acta" }, text: { en: "A local model writes the summary and the commitments. No audio leaves the machine.", es: "Un modelo local escribe el resumen y los compromisos. El audio no sale de la máquina." } },
+      { part: "screen", title: { en: "Who said what", es: "Quién dijo qué" }, text: { en: "Your voice is known by its track. The others are told apart on the computer, and you name them.", es: "Tu voz se reconoce por su pista. Las demás se separan en el equipo y tú les pones nombre." } },
+      { part: "paper", title: { en: "The minutes", es: "El acta" }, text: { en: "A local model, or Claude if you choose it, writes the summary and the commitments. The audio never leaves the computer.", es: "Un modelo local, o Claude si tú lo eliges, escribe el resumen y los compromisos. El audio nunca sale del equipo." } },
     ],
   },
   "ti-hub": {

@@ -1,21 +1,5 @@
 import type { Localized } from "@/i18n/config";
 
-/** Personal context; professional background is detailed below. */
-export const facts: Localized<string[]> = {
-  en: [
-    "Based in Querétaro, Mexico",
-    "Software development with hands-on IT operations experience",
-    "Board games, chess and video games, in that order of table space",
-    "Pizza, coffee and music, in no particular order",
-  ],
-  es: [
-    "En Querétaro, México",
-    "Desarrollo de software con experiencia en operación de TI",
-    "Juegos de mesa, ajedrez y videojuegos, en ese orden de espacio en la mesa",
-    "Pizza, café y música, sin orden particular",
-  ],
-};
-
 /**
  * The two figures on About (section 6.2), counted by hand from src/content/projects.ts:
  * change them when a project's status or its test count changes.
@@ -24,99 +8,97 @@ export const figures: { value: string; label: Localized }[] = [
   {
     // The selected projects that went into use: to-work, the B2B marketplace, TI Hub and Attendance.
     value: "4",
-    label: { en: "systems that reached real users", es: "sistemas que llegaron a usuarios reales" },
+    label: { en: "systems put into use", es: "sistemas puestos en uso" },
   },
   {
     // Tests: 128 (to-work) + 469 (to-planner) + 329 (MeetScribe) + 160 (TI Hub), and 345 SQL
     // assertions (Attendance), from each project's numbers: 1,431.
     value: "1,400+",
-    label: { en: "automated tests and assertions", es: "pruebas y aserciones automatizadas" },
+    label: { en: "automated tests across five projects", es: "pruebas automatizadas en cinco proyectos" },
   },
 ];
+
+const same = (items: string[]): Localized<string[]> => ({ en: items, es: items });
 
 interface Capability {
   id: string;
   title: Localized;
   description: Localized;
-  groups: { label: Localized; items: Localized<string[]> }[];
+  /** Said the same in both languages, but for a few. */
+  items: Localized<string[]>;
 }
 
-/** Technologies supported by the project catalogue and Luis's professional background. */
+/** What he works with, in four cards. The long list is in the résumé. */
 export const capabilities: Capability[] = [
   {
     id: "development",
-    title: { en: "Software development", es: "Desarrollo de software" },
-    description: { en: "Web applications, internal tools and interfaces built around the people who use them.", es: "Aplicaciones web, herramientas internas e interfaces pensadas para quienes las usan." },
-    groups: [
-      { label: { en: "Languages", es: "Lenguajes" }, items: { en: ["TypeScript", "JavaScript", "Python", "Java", "SQL", "Bash", "PowerShell", "HTML", "CSS"], es: ["TypeScript", "JavaScript", "Python", "Java", "SQL", "Bash", "PowerShell", "HTML", "CSS"] } },
-      { label: { en: "Frameworks", es: "Frameworks" }, items: { en: ["React", "Next.js", "Django"], es: ["React", "Next.js", "Django"] } },
-      { label: { en: "Interfaces", es: "Interfaces" }, items: { en: ["Tailwind CSS", "CSS Modules", "Zustand", "Framer Motion", "GSAP", "Lenis"], es: ["Tailwind CSS", "CSS Modules", "Zustand", "Framer Motion", "GSAP", "Lenis"] } },
-      { label: { en: "Tools & quality", es: "Herramientas y calidad" }, items: { en: ["Git", "GitHub", "Vite", "Docker", "Vitest", "ESLint", "GitHub Actions", "Zod"], es: ["Git", "GitHub", "Vite", "Docker", "Vitest", "ESLint", "GitHub Actions", "Zod"] } },
-    ],
+    title: { en: "Web development", es: "Desarrollo web" },
+    description: { en: "Web applications and internal tools.", es: "Aplicaciones web y herramientas internas." },
+    items: same(["TypeScript", "React", "Next.js", "Tailwind CSS", "Vitest", "GitHub Actions"]),
   },
   {
     id: "data",
     title: { en: "Databases", es: "Bases de datos" },
-    description: { en: "Data modelling, business rules, access control and scheduled jobs.", es: "Modelado de datos, reglas de negocio, control de acceso y tareas programadas." },
-    groups: [
-      { label: { en: "Technologies", es: "Tecnologías" }, items: { en: ["SQL", "PostgreSQL", "MySQL", "PL/pgSQL", "Supabase", "Drizzle", "pg_cron"], es: ["SQL", "PostgreSQL", "MySQL", "PL/pgSQL", "Supabase", "Drizzle", "pg_cron"] } },
-      { label: { en: "Practice", es: "Práctica" }, items: { en: ["Schema migrations", "Row-level security (RLS)", "SECURITY DEFINER functions", "SQL assertions"], es: ["Migraciones de esquema", "Seguridad por fila (RLS)", "Funciones SECURITY DEFINER", "Aserciones SQL"] } },
-    ],
+    description: {
+      en: "Data design, business rules and permissions.",
+      es: "Diseño de datos, reglas de negocio y permisos.",
+    },
+    items: same(["PostgreSQL", "PL/pgSQL", "Supabase", "MySQL"]),
   },
   {
     id: "integrations",
-    title: { en: "Integrations & platforms", es: "Integraciones y plataformas" },
-    description: { en: "Payments, business services, installable applications and local audio processing.", es: "Pagos, servicios empresariales, aplicaciones instalables y procesamiento local de audio." },
-    groups: [
-      { label: { en: "Services", es: "Servicios" }, items: { en: ["Microsoft Graph", "Google APIs", "Stripe", "SPEI", "Vercel"], es: ["Microsoft Graph", "Google APIs", "Stripe", "SPEI", "Vercel"] } },
-      { label: { en: "Applications", es: "Aplicaciones" }, items: { en: ["PWA", "Serwist", "Browser extensions (Manifest V3)", "Whisper", "WASAPI"], es: ["PWA", "Serwist", "Extensiones de navegador (Manifest V3)", "Whisper", "WASAPI"] } },
-    ],
+    title: { en: "Integrations and automation", es: "Integraciones y automatización" },
+    description: {
+      en: "Payments, email, AI assistants and repetitive tasks.",
+      es: "Pagos, correo, asistentes de IA y tareas repetitivas.",
+    },
+    items: {
+      en: ["Stripe", "SPEI", "Microsoft Graph", "Google APIs", "MCP", "Python", "Bash"],
+      es: ["Stripe", "SPEI", "Microsoft Graph", "API de Google", "MCP", "Python", "Bash"],
+    },
   },
   {
     id: "infrastructure",
-    title: { en: "Infrastructure & IT operations", es: "Infraestructura y operación de TI" },
-    description: { en: "Server, network and device administration, supporting day-to-day operations.", es: "Administración de servidores, redes y dispositivos para sostener la operación diaria." },
-    groups: [
-      { label: { en: "Systems & networks", es: "Sistemas y redes" }, items: { en: ["Windows Server", "Linux", "Windows", "macOS", "Android", "VMware", "Hyper-V", "Ubiquiti / UniFi", "Fortinet (firewall, VPN)", "Video surveillance"], es: ["Windows Server", "Linux", "Windows", "macOS", "Android", "VMware", "Hyper-V", "Ubiquiti / UniFi", "Fortinet (firewall, VPN)", "Videovigilancia"] } },
-      { label: { en: "Administration", es: "Administración" }, items: { en: ["Active Directory", "Microsoft 365", "Entra ID", "Intune", "Device management", "User provisioning", "Backups & recovery"], es: ["Active Directory", "Microsoft 365", "Entra ID", "Intune", "Administración de dispositivos", "Aprovisionamiento de usuarios", "Respaldos y recuperación"] } },
-    ],
-  },
-  {
-    id: "security",
-    title: { en: "Security", es: "Seguridad" },
-    description: { en: "Access controls and data protection, from application design to incident response.", es: "Control de acceso y protección de datos, desde el diseño de aplicaciones hasta la respuesta a incidentes." },
-    groups: [
-      { label: { en: "Technologies", es: "Tecnologías" }, items: { en: ["OAuth 2.0", "AES-256-GCM", "scrypt", "Content Security Policy"], es: ["OAuth 2.0", "AES-256-GCM", "scrypt", "Content Security Policy"] } },
-      { label: { en: "Practice", es: "Práctica" }, items: { en: ["Threat modelling", "Least privilege", "Incident response"], es: ["Modelado de amenazas", "Mínimo privilegio", "Respuesta a incidentes"] } },
-    ],
-  },
-  {
-    id: "management",
-    title: { en: "Projects & technology leadership", es: "Proyectos y gestión tecnológica" },
-    description: { en: "Leading the restructuring of an IT department and the technology projects that run through it, from planning and cost analysis to delivery, training and operation.", es: "Liderazgo de la reestructuración de un departamento de sistemas y de los proyectos tecnológicos que pasan por él, desde la planeación y el análisis de costos hasta la entrega, la capacitación y la operación." },
-    groups: [
-      { label: { en: "Tools", es: "Herramientas" }, items: { en: ["SAP Business One", "Infor Visual (ERP)", "Microsoft 365", "Jira", "Excel (dashboards & macros)", "Service desk (own build)"], es: ["SAP Business One", "Infor Visual (ERP)", "Microsoft 365", "Jira", "Excel (dashboards y macros)", "Mesa de servicio (desarrollo propio)"] } },
-      { label: { en: "Responsibilities", es: "Responsabilidades" }, items: { en: ["Project leadership", "Department restructuring", "Technology innovation", "Cost reduction", "Budgets & vendors", "SLA & KPIs", "ISO 9001 processes", "Training & onboarding"], es: ["Liderazgo de proyectos", "Reestructuración del departamento", "Innovación tecnológica", "Reducción de costos", "Presupuesto y proveedores", "SLA y KPIs", "Procesos ISO 9001", "Capacitación de nuevos ingresos"] } },
-    ],
+    title: { en: "Infrastructure and support", es: "Infraestructura y soporte" },
+    description: { en: "Servers, networks, users and backups.", es: "Servidores, redes, usuarios y respaldos." },
+    items: same(["Windows Server", "Linux", "Active Directory", "Microsoft 365", "Fortinet", "UniFi", "Docker"]),
   },
 ];
 
-export const process: Localized<{ step: string; title: string; text: string }[]> = {
+export const process: Localized<{ title: string; text: string }[]> = {
   en: [
-    { step: "P1", title: "Diagnose in writing", text: "Before touching anything, the gap goes on paper. An ISO 9001 diagnostic I ran named the worst finding of my own area." },
-    { step: "P2", title: "Rules in the database", text: "Business rules live in PostgreSQL. The client gets no write privilege it does not need." },
-    { step: "P3", title: "Tests in CI", text: "SQL assertions against a disposable database, Vitest on the app, five-stage pipeline before anything ships." },
-    { step: "P4", title: "Ship to real users", text: "Internal tools go live for the people who asked for them, on the shop floor, the same week." },
-    { step: "P5", title: "Report the KPIs", text: "The numbers I report come out of the systems I wrote, including the unflattering ones." },
-    { step: "P6", title: "Iterate", text: "Overrides from the panel, not from a redeploy. The system changes with the operation." },
+    {
+      title: "Write the problem down",
+      text: "Before coding, I put in writing what is wrong. In an ISO 9001 diagnostic, the worst finding was in my own area, and I wrote that down too.",
+    },
+    {
+      title: "Protect the rules",
+      text: "Prices, permissions and times are checked in the database, not just on the screen.",
+    },
+    { title: "Test before release", text: "Tests run on their own with every change, before it reaches users." },
+    { title: "Deliver to the people who asked", text: "The tool goes live for the people who need it." },
+    { title: "Measure", text: "Reports come straight from the system, even when the numbers don't flatter me." },
+    { title: "Adjust", text: "Whatever changes often is set from a panel, without a new release." },
   ],
   es: [
-    { step: "P1", title: "Diagnosticar por escrito", text: "Antes de tocar nada, la brecha va en papel. Un diagnóstico ISO 9001 que hice señaló el peor hallazgo de mi propia área." },
-    { step: "P2", title: "Reglas en la base de datos", text: "Las reglas de negocio viven en PostgreSQL. El cliente no recibe ningún privilegio de escritura que no necesite." },
-    { step: "P3", title: "Pruebas en CI", text: "Aserciones SQL contra una base desechable, Vitest en la app, pipeline de cinco etapas antes de publicar." },
-    { step: "P4", title: "Entregar a usuarios reales", text: "Las herramientas internas salen a producción para quien las pidió, en piso, la misma semana." },
-    { step: "P5", title: "Reportar los KPIs", text: "Las cifras que reporto salen de los sistemas que escribí, incluidas las que no favorecen." },
-    { step: "P6", title: "Iterar", text: "Anulaciones desde el panel, no desde un redespliegue. El sistema cambia con la operación." },
+    {
+      title: "Escribir el problema",
+      text: "Antes de programar, dejo por escrito qué falla. En un diagnóstico ISO 9001, el peor hallazgo fue de mi propia área, y también lo escribí.",
+    },
+    {
+      title: "Proteger las reglas",
+      text: "Precios, permisos y horarios se validan en la base de datos, no solo en la pantalla.",
+    },
+    {
+      title: "Probar antes de publicar",
+      text: "Las pruebas corren solas con cada cambio, antes de que llegue a los usuarios.",
+    },
+    {
+      title: "Entregar a quien lo pidió",
+      text: "La herramienta sale a producción para las personas que la necesitan.",
+    },
+    { title: "Medir", text: "Los reportes salen del propio sistema, también cuando los números no me favorecen." },
+    { title: "Ajustar", text: "Lo que cambia seguido se configura desde un panel, sin publicar otra versión." },
   ],
 };
 
@@ -141,47 +123,46 @@ export const experience: Role[] = [
     title: { en: "Full Stack Developer", es: "Desarrollador Full Stack" },
     from: "2026-10",
     to: null,
+    summary: {
+      en: "I develop all kinds of systems, from the database to the screen.",
+      es: "Desarrollo sistemas de todo tipo, de la base de datos a la pantalla.",
+    },
   },
   {
     company: "PIMSA",
     place: { en: "Huimilpan, Querétaro", es: "Huimilpan, Querétaro" },
-    title: { en: "IT Manager · Internal systems engineering", es: "Responsable de TI · Desarrollo de sistemas internos" },
+    title: {
+      en: "IT Manager · Internal systems engineering",
+      es: "Responsable de TI · Desarrollo de sistemas internos",
+    },
     from: "2026-06",
     to: "2026-10",
     summary: {
-      en: "Sole owner of the IT function of a recycled-plastics plant: its cost centre, its infrastructure, its service desk and the department's software.",
-      es: "Responsable único de la función de TI de una planta de reciclado de plásticos: su centro de costo, su infraestructura, su mesa de servicio y el software del departamento.",
+      en: "Solely responsible for IT at a plastics recycling plant: infrastructure, support, budget and internal software.",
+      es: "Único responsable de TI de una planta de reciclado de plásticos: infraestructura, soporte, presupuesto y desarrollo de sistemas internos.",
     },
     responsibilities: {
       en: [
-        "Running the IT department: service catalogue, processes, budget, vendors and contracts.",
-        "Managing internal technology projects alongside production, maintenance, sales and administration.",
-        "Building the company's internal software: service desk, time clock, maintenance portal, B2B marketplace and public website.",
-        "Administering infrastructure, network, backups and Microsoft 365 across the plant.",
-        "User support against per-priority SLAs, with monthly KPI reporting to management.",
-        "Training new hires on SAP Business One, Microsoft 365 and the company's internal software.",
+        "Ran the network, backups and Microsoft 365, and handled support against per-priority response times.",
+        "Managed budget, vendors and contracts, with a monthly report to management.",
+        "Coordinated projects with production, maintenance, sales and administration, and trained users.",
       ],
       es: [
-        "Dirección del departamento de sistemas: catálogo de servicios, procesos, presupuesto, proveedores y contratos.",
-        "Gestión de proyectos internos de tecnología junto con producción, mantenimiento, comercial y administración.",
-        "Desarrollo del software interno de la empresa: mesa de servicio, control de asistencia, portal de mantenimiento, marketplace B2B y sitio web público.",
-        "Administración de la infraestructura, la red, los respaldos y Microsoft 365 de toda la planta.",
-        "Soporte a usuarios con SLA por prioridad y reporte mensual de KPIs a dirección.",
-        "Capacitación de nuevos ingresos en SAP Business One, Microsoft 365 y el software interno de la compañía.",
+        "Administré la red, los respaldos y Microsoft 365, y di soporte con tiempos de atención por prioridad.",
+        "Llevé presupuesto, proveedores y contratos, con un reporte mensual a dirección.",
+        "Coordiné proyectos con producción, mantenimiento, ventas y administración, y capacité a los usuarios.",
       ],
     },
     achievements: {
       en: [
-        "Led the department restructuring project, from defining services and processes to putting them into operation.",
-        "Applied ISO 9001 to the department's quality processes: diagnostic, documented procedures, findings and corrective actions.",
-        "Cut the cost of the area at every renewal: internal development when the tool was the problem, a different vendor or solution when the alternative was better.",
-        "Replaced paper processes and external licences with internal systems that went into production.",
+        "Built and launched the help desk, time clock, maintenance portal and B2B store.",
+        "Restructured the department, from defining its services to putting them into operation.",
+        "Ran the department's ISO 9001 diagnostic, documented its procedures and followed up on corrective actions.",
       ],
       es: [
-        "Lideré el proyecto de reestructuración del departamento, de la definición de servicios y procesos hasta su puesta en operación.",
-        "Apliqué la normativa ISO 9001 a los procesos de calidad del departamento: diagnóstico, procedimientos documentados, hallazgos y acciones correctivas.",
-        "Reduje el costo del área en cada renovación: desarrollo interno cuando la herramienta era el problema, cambio de proveedor o de solución cuando la alternativa era más conveniente.",
-        "Sustituí procesos en papel y licencias externas por sistemas internos que llegaron a producción.",
+        "Desarrollé y puse en producción la mesa de ayuda, el control de asistencia, el portal de mantenimiento y la tienda B2B.",
+        "Reestructuré el área, desde definir sus servicios hasta ponerlos en operación.",
+        "Hice el diagnóstico ISO 9001 del área, documenté sus procedimientos y di seguimiento a las acciones correctivas.",
       ],
     },
   },
@@ -192,31 +173,27 @@ export const experience: Role[] = [
     from: "2025-12",
     to: "2026-05",
     summary: {
-      en: "Systems administration for the construction firm: servers, network, perimeter security and support for office and site users.",
-      es: "Administración de los sistemas de la constructora: servidores, red, seguridad perimetral y soporte a los usuarios de oficina y obra.",
+      en: "Servers, network, security and support for a construction company's office and sites.",
+      es: "Servidores, red, seguridad y soporte para la oficina y las obras de una constructora.",
     },
     responsibilities: {
       en: [
-        "Administering Windows and Linux servers in production: configuration, updates and performance monitoring.",
-        "Managing accounts, permissions and workstation provisioning with Active Directory across departments.",
-        "Configuring Fortinet security appliances: firewall policies, VPN access and network segmentation.",
-        "First and second line support for over 200 users, from hardware and software diagnosis to network incidents.",
+        "Provided first- and second-line support to more than 200 users.",
+        "Managed Windows and Linux servers, plus accounts and permissions in Active Directory.",
+        "Configured firewall, VPN and network segmentation with Fortinet.",
       ],
       es: [
-        "Administración de servidores Windows y Linux en producción: configuración, actualizaciones y monitoreo del rendimiento.",
-        "Gestión de cuentas, permisos y aprovisionamiento de estaciones de trabajo con Active Directory en varios departamentos.",
-        "Configuración de dispositivos de seguridad Fortinet: políticas de firewall, acceso VPN y segmentación de red.",
-        "Soporte de primer y segundo nivel a más de 200 usuarios, del diagnóstico de hardware y software a las incidencias de red.",
+        "Di soporte de primer y segundo nivel a más de 200 usuarios.",
+        "Administré servidores Windows y Linux, y cuentas y permisos con Active Directory.",
+        "Configuré firewall, VPN y segmentación de red con Fortinet.",
       ],
     },
     achievements: {
       en: [
-        "Automated Windows and Android device setup with Python and Bash scripts, cutting 50% of the time spent on routine tasks.",
-        "Tightened access control and network segmentation following cybersecurity good practices.",
+        "Automated Windows and Android device setup with Python and Bash, cutting time spent on routine tasks by 50%.",
       ],
       es: [
-        "Automaticé el alta de equipos Windows y Android con scripts en Python y Bash, y reduje 50% el tiempo de las tareas rutinarias.",
-        "Reforcé el control de accesos y la segmentación de red con buenas prácticas de ciberseguridad.",
+        "Automaticé la preparación de equipos Windows y Android con Python y Bash, y reduje 50% el tiempo de tareas rutinarias.",
       ],
     },
   },
@@ -227,31 +204,29 @@ export const experience: Role[] = [
     from: "2025-07",
     to: "2025-12",
     summary: {
-      en: "IT support and internal tooling for the dealership: ERP, data and the equipment every area works on.",
-      es: "Soporte de TI y herramientas internas para la distribuidora: ERP, datos y los equipos con los que trabaja cada área.",
+      en: "IT support and internal tools for a dealership.",
+      es: "Soporte de TI y herramientas internas para una distribuidora.",
     },
     responsibilities: {
       en: [
-        "Administering the production, logistics and service modules of the Infor Visual ERP.",
-        "Managing user access, network configuration and workstations across departments.",
-        "Supporting sales, marketing and after-sales with internal digital tools.",
+        "Managed the production, logistics and service modules of the Infor Visual ERP.",
+        "Managed access, network and workstations for several departments.",
       ],
       es: [
-        "Administración de los módulos de producción, logística y servicio del ERP Infor Visual.",
-        "Gestión de accesos de usuario, configuración de red y estaciones de trabajo en varios departamentos.",
-        "Apoyo a ventas, marketing y posventa con herramientas digitales internas.",
+        "Administré los módulos de producción, logística y servicio del ERP Infor Visual.",
+        "Gestioné accesos, red y equipos de varias áreas.",
       ],
     },
     achievements: {
       en: [
-        "Automated data synchronisation and report generation with Python scripts and Google API integrations.",
-        "Built Excel dashboards and macros for OEE and operational performance analysis.",
-        "Improved the accuracy of ERP reporting by putting its module configuration in order.",
+        "Automated reports and data syncing with Python and Google APIs.",
+        "Built Excel dashboards and macros to analyze equipment effectiveness (OEE).",
+        "Cleaned up the ERP configuration to make its reports more accurate.",
       ],
       es: [
-        "Automaticé la sincronización de datos y la generación de reportes con scripts en Python e integraciones con APIs de Google.",
-        "Construí dashboards y macros de Excel para el análisis de OEE y desempeño operativo.",
-        "Mejoré la precisión de los reportes del ERP al ordenar la configuración de sus módulos.",
+        "Automaticé reportes y sincronización de datos con Python y las API de Google.",
+        "Hice tableros y macros de Excel para analizar la eficiencia de los equipos (OEE).",
+        "Ordené la configuración del ERP para mejorar la precisión de sus reportes.",
       ],
     },
   },
@@ -262,30 +237,22 @@ export const experience: Role[] = [
     from: "2024-01",
     to: "2025-07",
     summary: {
-      en: "The information systems behind the daily operation of the wholesale market: network, main server, surveillance and support for every area.",
-      es: "Los sistemas de información detrás de la operación diaria del centro de abastos: red, servidor principal, videovigilancia y soporte a todas las áreas.",
+      en: "Network, server, video surveillance and support for a wholesale market.",
+      es: "Red, servidor, videovigilancia y soporte de un centro de abastos.",
     },
     responsibilities: {
       en: [
-        "Administering the internal network and the main server, resolving connectivity and performance problems.",
-        "Preventive and corrective maintenance of the whole computer fleet.",
-        "Running and maintaining the video surveillance system behind operational security.",
-        "Technical support for all staff.",
+        "Managed the internal network, main server and video surveillance.",
+        "Maintained the computers and supported all staff.",
       ],
       es: [
-        "Administración de la red interna y del servidor principal, resolviendo problemas de conectividad y rendimiento.",
-        "Mantenimiento preventivo y correctivo de todo el parque de equipos de cómputo.",
-        "Operación y mantenimiento del sistema de videovigilancia que respalda la seguridad operativa.",
-        "Soporte técnico a todo el personal.",
+        "Administré la red interna, el servidor principal y la videovigilancia.",
+        "Di mantenimiento a los equipos y soporte a todo el personal.",
       ],
     },
     achievements: {
-      en: [
-        "Brought in new technology for the operation, including GPS tracking for the vehicle fleet.",
-      ],
-      es: [
-        "Implementé soluciones nuevas para la operación, entre ellas el rastreo GPS de la flotilla de vehículos.",
-      ],
+      en: ["Set up GPS tracking for the vehicle fleet."],
+      es: ["Implementé el rastreo GPS de la flotilla."],
     },
   },
   {
@@ -295,30 +262,22 @@ export const experience: Role[] = [
     from: "2019-12",
     to: "2023-05",
     summary: {
-      en: "Online order logistics, remote: carrier coordination, customer service and inventory accuracy.",
-      es: "Logística de pedidos en línea, en remoto: coordinación con paqueterías, atención al cliente e inventario.",
+      en: "Online order logistics, working remotely.",
+      es: "Logística de pedidos en línea, en remoto.",
     },
     responsibilities: {
       en: [
-        "Coordinating online order logistics and the day-to-day operation with the carriers.",
-        "Customer service on orders, returns and refunds.",
-        "Keeping product listings and inventory accurate so orders processed cleanly.",
+        "Coordinated orders with carriers and handled returns and refunds.",
+        "Kept product listings and inventory up to date.",
       ],
       es: [
-        "Coordinación de la logística de pedidos en línea y de la operación diaria con las paqueterías.",
-        "Atención al cliente en pedidos, devoluciones y reembolsos.",
-        "Listados de producto e inventario al día para que los pedidos se procesaran sin errores.",
+        "Coordiné pedidos con las paqueterías y atendí devoluciones y reembolsos.",
+        "Mantuve al día los productos publicados y el inventario.",
       ],
     },
     achievements: {
-      en: [
-        "Analysed logistics data to improve delivery times and the efficiency of the operation.",
-        "Held customer satisfaction high across three years of continuous operation.",
-      ],
-      es: [
-        "Analicé datos logísticos para mejorar los tiempos de entrega y la eficiencia de la operación.",
-        "Sostuve niveles altos de satisfacción del cliente durante tres años de operación continua.",
-      ],
+      en: ["Analyzed delivery data to improve delivery times."],
+      es: ["Analicé datos de entrega para mejorar los tiempos."],
     },
   },
 ];
@@ -330,11 +289,30 @@ interface Education {
 }
 
 /** Spoken languages, shown beside the education list. */
-export const languages: Localized = { en: "Spanish (native) · English (advanced)", es: "Español (nativo) · Inglés (avanzado)" };
+export const languages: Localized = {
+  en: "Spanish (native) · English (advanced)",
+  es: "Español (nativo) · Inglés (avanzado)",
+};
 
 export const education: Education[] = [
-  { title: { en: "Computer Engineering", es: "Ingeniería en Computación" }, institution: "Universidad Autónoma del Estado de México", status: { en: "Degree completion in progress", es: "Titulación en proceso" } },
-  { title: { en: "Google Cybersecurity Certificate", es: "Google Cybersecurity Certificate" }, institution: "Google", status: { en: "In progress", es: "En curso" } },
-  { title: { en: "Google IT Support", es: "Google IT Support" }, institution: "Google", status: { en: "In progress", es: "En curso" } },
-  { title: { en: "Git & GitHub · Object-Oriented Programming", es: "Git y GitHub · Programación Orientada a Objetos" }, institution: "Platzi", status: { en: "Courses", es: "Cursos" } },
+  {
+    title: { en: "Computer Engineering", es: "Ingeniería en Computación" },
+    institution: "Universidad Autónoma del Estado de México",
+    status: { en: "Degree completion in progress", es: "Titulación en proceso" },
+  },
+  {
+    title: { en: "Google Cybersecurity Certificate", es: "Google Cybersecurity Certificate" },
+    institution: "Google",
+    status: { en: "In progress", es: "En curso" },
+  },
+  {
+    title: { en: "Google IT Support", es: "Google IT Support" },
+    institution: "Google",
+    status: { en: "In progress", es: "En curso" },
+  },
+  {
+    title: { en: "Git & GitHub · Object-Oriented Programming", es: "Git y GitHub · Programación Orientada a Objetos" },
+    institution: "Platzi",
+    status: { en: "Courses", es: "Cursos" },
+  },
 ];

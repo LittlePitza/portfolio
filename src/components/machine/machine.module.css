@@ -13,9 +13,6 @@
 .apart [data-mark] { display: block; }
 .apart [data-mark] > g { scale: clamp(0, var(--apart) * 4 - 3, 1); transition: scale var(--dur-base) var(--spring); }
 
-/* The pointer of each knob is the hair of one version or the L of the other. */
-:global(html[data-brand="initials"]) .machine [data-needle="perilla"], :global(html:not([data-brand="initials"])) .machine [data-needle="initials"] { display: none; }
-
 /* ---------- one gesture each, when it comes on ---------- */
 
 .machine [data-move] { transform-box: fill-box; transform-origin: center; }

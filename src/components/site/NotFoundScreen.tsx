@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { CurtainLink } from "@/components/chrome/Curtain";
-import { Perilla } from "@/components/character/Perilla";
+import { StuckNumber } from "@/components/character/StuckNumber";
 import { SiteShell } from "./SiteShell";
 import styles from "./site.module.css";
 
@@ -13,7 +13,7 @@ export function NotFoundScreen({ locale }: { locale: Locale }) {
       <section className={styles.missing}>
         <div>
           <p role="img" aria-label="404" className={`type-display ${styles.code}`}>
-            4<Perilla className={styles.zero} />4
+            <StuckNumber number="404" className={styles.pushing} />
           </p>
           <h1 className={`type-display ${styles.missingTitle}`}>{t.notFound.title}</h1>
           <p className={styles.missingText}>{t.notFound.text}</p>

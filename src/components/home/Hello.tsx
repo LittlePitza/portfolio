@@ -1,10 +1,10 @@
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { CurtainLink } from "@/components/chrome/Curtain";
-import { Perilla } from "@/components/character/Perilla";
+import { Bust } from "@/components/character/Bust";
 import styles from "./hello.module.css";
 
-/** After the work, who made it: two lines and Perilla, who follows the pointer. */
+/** After the work, who made it: two lines and Luis, who waves and follows the pointer. */
 export function Hello({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
@@ -16,7 +16,7 @@ export function Hello({ locale }: { locale: Locale }) {
           {t.home.about} <span aria-hidden>→</span>
         </CurtainLink>
       </div>
-      <Perilla bust alt={t.about.headAlt} className={styles.portrait} />
+      <Bust alt={t.about.headAlt} className={styles.portrait} />
     </section>
   );
 }
