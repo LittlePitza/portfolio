@@ -1,0 +1,30 @@
+/* The projects at work. Each screen runs off its card, so what is in sight is big enough to read. */
+.screens { padding: 56px var(--side) 0; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding: 0 8px 24px; }
+.title { font-size: clamp(2.25rem, 5vw, 5rem); text-wrap: balance; }
+.head p { font-size: 1.0625rem; line-height: 1.4; color: var(--color-muted); }
+
+.grid { display: grid; gap: 12px; }
+.card { position: relative; overflow: hidden; padding: 24px 0 0 24px; border-radius: var(--round); background: var(--mat); color: var(--mat-ink); container-type: inline-size; }
+.name { font-size: clamp(2rem, 9cqi, 3.5rem); }
+.name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.name span:last-child { display: inline-block; transition: translate var(--dur-base) var(--ease); }
+.tagline { max-width: 30ch; margin-top: 6px; padding-right: 24px; font-size: 1.0625rem; line-height: 1.35; }
+.tagline::first-letter { text-transform: uppercase; }
+.shot { width: 158cqi; margin: 24px 0 -9cqi; transition: translate var(--dur-slow) var(--ease); }
+
+@media (hover: hover) {
+  .card:hover .name span:last-child { translate: 10px 0; }
+  .card:hover .shot { translate: 0 -10px; }
+}
+@media (min-width: 64rem) {
+  .screens { padding-top: 96px; }
+  .head { padding: 0 28px 32px; }
+  .grid { gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last one takes the whole row. */
+  .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card { padding: 36px 0 0 40px; }
+  .tagline { font-size: 1.1875rem; }
+  .shot { width: 122cqi; margin: 32px 0 -8cqi; }
+  .card:last-child:nth-child(odd) .shot { width: 94cqi; margin-bottom: -14cqi; }
+}

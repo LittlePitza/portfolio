@@ -17,6 +17,7 @@ export function ContactBlock({ locale, page = false }: Props) {
   const { contact } = getDictionary(locale);
   const other = locales.find((candidate) => candidate !== locale)!;
   const Heading = page ? "h1" : "h2";
+  const Subheading = page ? "h2" : "h3";
   return (
     <section id="contacto" aria-labelledby="contact-title" className={styles.contact} data-page={page || undefined}>
       <Heading id="contact-title" className={`type-display ${styles.contactTitle}`}>
@@ -24,6 +25,21 @@ export function ContactBlock({ locale, page = false }: Props) {
       </Heading>
       <p className={styles.contactLead}>{contact.lead}</p>
       <ContactEmail email={site.email} labels={contact} />
+      <div className={styles.after}>
+        <Subheading className={styles.afterTitle}>{contact.next}</Subheading>
+        <ol>
+          {contact.steps.map(({ title, text }, index) => (
+            <li key={title}>
+              <span aria-hidden className={styles.step}>
+                {index + 1}
+              </span>
+              <p>
+                <strong>{title}.</strong> {text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
       <ul aria-label={contact.links} className={styles.contactLinks}>
         <li>
           <a href={site.links.linkedin}>LinkedIn</a>

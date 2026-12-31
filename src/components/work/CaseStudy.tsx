@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { projects, type Project } from "@/content/projects";
+import { shots } from "@/content/shots";
 import { CurtainLink } from "@/components/chrome/Curtain";
 import { EnterOnView } from "@/components/ui/EnterOnView";
 import { enterStep } from "@/components/ui/enterStep";
@@ -9,6 +10,7 @@ import { machines } from "@/components/machine/machines";
 import { Machine } from "@/components/machine/Machine";
 import { MachineApart } from "@/components/machine/MachineApart";
 import { MachineLook } from "@/components/machine/MachineLook";
+import { Screen } from "@/components/shots/Screen";
 import { matStyle, projectItems } from "./items";
 import { Name } from "./Name";
 import { ProjectDock } from "./ProjectDock";
@@ -20,8 +22,8 @@ interface Props {
 }
 
 /**
- * A project's page: its machine at full size on its colour, the figures, the text beside the
- * technical data, the machine taken apart with a numbered legend, and the next project.
+ * A project's page: its machine at full size on its colour, its real screens, the story beside the
+ * technical data, the figures, the machine taken apart with a numbered legend, and the next project.
  */
 export function CaseStudy({ locale, project }: Props) {
   const t = getDictionary(locale);
@@ -30,6 +32,8 @@ export function CaseStudy({ locale, project }: Props) {
   const item = items[index]!;
   const next = items[(index + 1) % items.length]!;
   const { parts } = machines[project.slug]!;
+  const [main, ...others] = shots[project.slug] ?? [];
+  const story = project.story?.[locale];
 
   const meta: MetaGroup[] = [
     { label: t.work.role, values: project.role[locale] },
@@ -56,6 +60,56 @@ export function CaseStudy({ locale, project }: Props) {
         </div>
       </header>
 
+      {main && (
+        <section aria-labelledby="screens-title" className={styles.screens}>
+          <div className={styles.screensHead}>
+            <h2 id="screens-title" className={`type-display ${styles.legendTitle}`}>
+              {t.work.screens}
+            </h2>
+            <p>{t.work.sample}</p>
+          </div>
+          <figure className={styles.main}>
+            <Screen shot={main} locale={locale} sizes="(min-width: 80rem) 76rem, 100vw" />
+            <figcaption>{main.caption[locale]}</figcaption>
+          </figure>
+          <div className={styles.others} data-count={others.length}>
+            {others.map((shot) => (
+              <figure key={shot.alt.en}>
+                <Screen shot={shot} locale={locale} sizes="(min-width: 64rem) 46vw, 100vw" />
+                <figcaption>{shot.caption[locale]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className={styles.about}>
+        <div data-enter-view className={styles.meta}>
+          <MetaList groups={meta} />
+        </div>
+        <div data-enter-view style={enterStep(1)} className={styles.body}>
+          {story ? (
+            <>
+              {(["problem", "did", "changes"] as const).map((part) => (
+                <div key={part} className={styles.part}>
+                  <h2 className={`type-display ${styles.partTitle}`}>{t.work[part]}</h2>
+                  {story[part].map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              ))}
+            </>
+          ) : (
+            <>
+              <h2 className="sr-only">{t.work.about}</h2>
+              {project.body?.[locale].map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </>
+          )}
+        </div>
+      </section>
+
       <ul aria-label={t.work.numbers} className={styles.numbers}>
         {item.numbers.map((number, step) => (
           <li key={number.label} data-enter-view style={enterStep(step)}>
@@ -64,18 +118,6 @@ export function CaseStudy({ locale, project }: Props) {
           </li>
         ))}
       </ul>
-
-      <section className={styles.about}>
-        <div data-enter-view className={styles.meta}>
-          <MetaList groups={meta} />
-        </div>
-        <div data-enter-view style={enterStep(1)} className={styles.body}>
-          <h2 className="sr-only">{t.work.about}</h2>
-          {project.body[locale].map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </section>
 
       <section aria-labelledby="apart-title" className={styles.apart}>
         <MachineApart slug={item.slug} alt={item.alt} />

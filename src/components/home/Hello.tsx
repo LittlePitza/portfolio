@@ -10,7 +10,7 @@ export function Hello({ locale }: { locale: Locale }) {
   return (
     <section className={styles.hello}>
       <div className={styles.text}>
-        <h2 className={`type-display ${styles.title}`}>{t.home.title}</h2>
+        <h2 className={`type-display ${styles.title}`}>{t.home.hello}</h2>
         <p>{t.home.text}</p>
         <CurtainLink href={`/${locale}/about`} label={t.nav.about} className={`button ${styles.link}`}>
           {t.home.about} <span aria-hidden>→</span>

@@ -18,6 +18,20 @@
 .body { display: grid; gap: 20px; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; }
 .body > :nth-child(2) { font-size: 1.375rem; line-height: 1.4; letter-spacing: -0.01em; }
 
+/* A story in three parts, for someone who has a problem like this one. */
+.part { display: grid; gap: 14px; }
+.partTitle { margin-bottom: 2px; font-size: clamp(1.625rem, 2.6vw, 2.625rem); }
+.part + .part { margin-top: 20px; }
+.body:has(.part) > :nth-child(2) { font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+
+/* The real screens, in the machines' black body on the project's colour. */
+.screens { container-type: inline-size; padding: 28px 16px 20px; border-radius: var(--round); background: var(--mat); color: var(--mat-ink); }
+.screensHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding: 0 8px 22px; }
+.screensHead p { font-size: 1.0625rem; line-height: 1.4; }
+.screens figcaption { max-width: 52ch; padding: 12px 8px 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+.others { display: grid; gap: 28px; margin-top: 28px; }
+.others:empty { display: none; }
+
 .apart { display: grid; align-items: center; gap: 8px; overflow: hidden; padding: 16px 0 32px; border-radius: var(--round); background: var(--mat); color: var(--mat-ink); }
 .number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-size: 0.875rem; font-weight: 700; line-height: 1; }
 
@@ -59,6 +73,14 @@
   .meta { position: sticky; top: calc(var(--bar) + 24px); align-self: start; }
   .body { font-size: 1.1875rem; }
   .body > :nth-child(2) { font-size: clamp(1.5rem, 1.7vw, 2rem); }
+
+  .screens { padding: 56px 44px 44px; }
+  .screensHead { padding: 0 0 32px; }
+  .screens figcaption { padding: 16px 4px 0; font-size: 1.125rem; }
+  /* As much of the window as lets the whole picture be seen at once. */
+  .main { width: min(100%, (100svh - 9rem) * 1.78); margin-inline: auto; }
+  .others { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
+  .others[data-count="1"] { grid-template-columns: minmax(0, 1fr); width: min(100%, (100svh - 9rem) * 1.33); margin-inline: auto; }
 
   .apart { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); padding: 24px 0; }
   .legend { padding: 0 44px 0 0; }

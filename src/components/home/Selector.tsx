@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { CurtainLink } from "@/components/chrome/Curtain";
 import { Machine } from "@/components/machine/Machine";
 import { matStyle, type ProjectItem } from "@/components/work/items";
@@ -11,8 +11,11 @@ import styles from "./selector.module.css";
 
 interface Props {
   items: readonly ProjectItem[];
-  /** The page's heading: who this is. */
+  /** Who this is, what he does, for whom, and the way to write to him. */
+  who: string;
   title: string;
+  offer: string;
+  write: { href: string; label: string; text: string };
   label: string;
   open: string;
   /** Read out after a touch that only chooses; `{name}` and `{tagline}` are the project's. */
@@ -22,18 +25,15 @@ interface Props {
 /** How long a swipe that a name started is left alone before the scroll decides again. */
 const SETTLE_MS = 700;
 
-/** The names step aside for his head: each one starts further in than the one above. */
-const stepIn = (index: number, count: number) =>
-  ({ "--in": (1 - Math.sqrt(1 - (index / count) ** 2)).toFixed(3) }) as CSSProperties;
-
 /**
- * Home: a list of names, one stage and, at the foot, Luis pushing the name of the current one.
+ * The first screen: what he does and how to write to him, then the projects as a list of names, one
+ * stage and, at the foot, Luis pushing the name of the current one.
  * Pointing at a name, or reaching it with the keyboard, brings its machine, floods the screen with
  * its colour and makes him push the old name out; pressing it opens the project. On a phone the
  * machines are a row to swipe, and the first touch on a name selects it. Without scripts it is a
  * list of links, each with its description.
  */
-export function Selector({ items, title, label, open, chosen }: Props) {
+export function Selector({ items, who, title, offer, write, label, open, chosen }: Props) {
   const [active, setActive] = useState(0);
   const [announcement, setAnnouncement] = useState("");
   const stage = useRef<HTMLDivElement>(null);
@@ -83,6 +83,15 @@ export function Selector({ items, title, label, open, chosen }: Props) {
 
   return (
     <section className={styles.screen} style={matStyle(items[active]!)}>
+      <header className={styles.pitch}>
+        <p className={styles.who}>{who}</p>
+        <h1 className={`type-display ${styles.title}`}>{title}</h1>
+        <p className={styles.offer}>{offer}</p>
+        <CurtainLink href={write.href} label={write.label} className="button">
+          {write.text} <span aria-hidden>→</span>
+        </CurtainLink>
+      </header>
+
       <div ref={stage} className={styles.stage} onScroll={onSwipe}>
         {items.map((item, index) => (
           <div
@@ -98,11 +107,10 @@ export function Selector({ items, title, label, open, chosen }: Props) {
       </div>
 
       <div className={styles.side}>
-        <h1 className={styles.title}>{title}</h1>
         <nav aria-label={label}>
           <ul className={styles.names} onKeyDown={onKeyDown}>
             {items.map((item, index) => (
-              <li key={item.slug} data-active={index === active || undefined} style={stepIn(index, items.length)}>
+              <li key={item.slug} data-active={index === active || undefined}>
                 <CurtainLink
                   href={item.href}
                   label={item.name}

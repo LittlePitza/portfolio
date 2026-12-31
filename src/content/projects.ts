@@ -5,6 +5,13 @@ export interface Metric {
   label: Localized;
 }
 
+export interface Story {
+  problem: string[];
+  did: string[];
+  /** What the system makes possible. Measured results go here when there are any. */
+  changes: string[];
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -15,7 +22,9 @@ export interface Project {
   status: Localized;
   numbers: Metric[];
   summary: Localized;
-  body: Localized<string[]>;
+  /** Either the story in three parts, for someone who has the same problem, or plain paragraphs. */
+  story?: Localized<Story>;
+  body?: Localized<string[]>;
   links?: { label: string; href: string }[];
   /** The project's plane and swatch. */
   color: string;
@@ -57,19 +66,35 @@ export const projects: Project[] = [
       en: "A projects and tasks app for a small team. It runs on the web and on the desktop, even offline. Claude can create and update tasks too, with the permissions of whoever connects it.",
       es: "App de proyectos y tareas para un equipo pequeño. Funciona en la web y en el escritorio, incluso sin conexión. Claude también puede crear y actualizar tareas, con los permisos de quien lo conecta.",
     },
-    body: {
-      en: [
-        "Every project has a short key, so you can name a task out loud. As the work grows there are subprojects, objectives, a board, diagrams and a whiteboard, and Ctrl K takes you anywhere.",
-        "The desktop app keeps its data on the computer. Offline, changes wait in a queue and are sent when the connection returns.",
-        "Claude connects through MCP, a protocol that lets an assistant use other applications. Each person connects it with their own access, and Claude can't do anything that person can't.",
-        "Permissions are decided in the database, not in the screens. 128 tests cover the rules that are easiest to break.",
-      ],
-      es: [
-        "Cada proyecto tiene una clave corta, así que una tarea se puede nombrar en voz alta. Si el trabajo crece, hay subproyectos, objetivos, tablero, diagramas y pizarra, y Ctrl K lleva a cualquier parte.",
-        "La app de escritorio guarda los datos en el equipo. Sin conexión, los cambios esperan en una cola y se envían cuando vuelve.",
-        "Claude se conecta por MCP, un protocolo que permite a un asistente usar otras aplicaciones. Cada persona lo conecta con su propio acceso, y Claude no puede hacer nada que esa persona no pueda.",
-        "Los permisos se deciden en la base de datos, no en las pantallas. 128 pruebas cubren las reglas más fáciles de romper.",
-      ],
+    story: {
+      en: {
+        problem: [
+          "A small team needs to see in one place what is left to do, who has it and by when, also from a phone or without a connection.",
+        ],
+        did: [
+          "I designed and built the whole application: the web version, the Windows app and the browser extension.",
+          "Every project has a short key, so you can name a task out loud. As the work grows there are subprojects, objectives, a board and diagrams.",
+          "I put the permissions in the database, not in the screens, and wrote 128 tests for the rules that are easiest to break.",
+        ],
+        changes: [
+          "On the desktop app you can keep working offline: changes wait on the computer and are sent when the connection returns.",
+          "Claude can create and update tasks for whoever connects it, and can't do anything that person can't.",
+        ],
+      },
+      es: {
+        problem: [
+          "Un equipo pequeño necesita ver en un solo lugar qué falta, quién lo tiene y para cuándo, también desde el celular o sin conexión.",
+        ],
+        did: [
+          "Diseñé y desarrollé la aplicación completa: la versión web, la app para Windows y la extensión del navegador.",
+          "Cada proyecto tiene una clave corta, así que una tarea se puede nombrar en voz alta. Si el trabajo crece, hay subproyectos, objetivos, tablero y diagramas.",
+          "Puse los permisos en la base de datos, no en las pantallas, y escribí 128 pruebas para las reglas más fáciles de romper.",
+        ],
+        changes: [
+          "En la app de escritorio se puede seguir trabajando sin conexión: los cambios esperan en el equipo y se envían cuando vuelve.",
+          "Claude puede crear y actualizar tareas para quien lo conecta, y no puede hacer nada que esa persona no pueda.",
+        ],
+      },
     },
     color: "#F5B82E",
     accent: "#f04010",
@@ -95,21 +120,31 @@ export const projects: Project[] = [
       en: "Pages, databases and meeting notes for the same projects as to-work. A task inside a document is the same task, not a copy: change it in one place and it changes in the other.",
       es: "Páginas, bases de datos y notas de reunión para los mismos proyectos de to-work. Una tarea dentro de un documento es la misma tarea, no una copia: si cambia en un lado, cambia en el otro.",
     },
-    body: {
-      en: [
-        "When notes live in one app and tasks in another, someone has to keep them matching.",
-        "Here both apps read the same database, and a page only stores the task's identifier. There is no second version to fall behind. The cost is that both depend on the same schema.",
-        "It is a block editor with nested pages, databases with their own views, diagrams and meeting notes. Changes reach everyone who has the page open.",
-        "Private and shared pages are kept apart by rules in the database, tested on a local copy that is created and deleted each time.",
-        "Nine short documents explain the main decisions and what each one ruled out.",
-      ],
-      es: [
-        "Cuando las notas viven en una app y las tareas en otra, alguien tiene que mantenerlas iguales.",
-        "Aquí las dos leen la misma base de datos, y la página solo guarda el identificador de la tarea. No hay una segunda versión que se quede atrás. El costo es que ambas dependen del mismo esquema.",
-        "Es un editor por bloques con páginas anidadas, bases de datos con sus propias vistas, diagramas y notas de reunión. Los cambios le llegan a quien tenga la página abierta.",
-        "Lo privado y lo compartido se separa con reglas en la base de datos, probadas sobre una copia local que se crea y se borra cada vez.",
-        "Nueve documentos cortos explican las decisiones principales y qué opción descartó cada una.",
-      ],
+    story: {
+      en: {
+        problem: ["When notes live in one app and tasks in another, someone has to keep them matching."],
+        did: [
+          "I built an editor of pages, databases, diagrams and meeting notes that reads the same database as to-work.",
+          "A page only stores the task's identifier, so there is no second version to fall behind. The cost is that both apps depend on the same schema.",
+          "I kept private and shared pages apart with rules in the database, and tested them on a local copy that is created and deleted each time.",
+        ],
+        changes: [
+          "A task inside a document is the same task: change it in one place and it changes in the other.",
+          "Everyone who has the page open sees the changes arrive.",
+        ],
+      },
+      es: {
+        problem: ["Cuando las notas viven en una app y las tareas en otra, alguien tiene que mantenerlas iguales."],
+        did: [
+          "Desarrollé un editor de páginas, bases de datos, diagramas y notas de reunión que lee la misma base de datos que to-work.",
+          "La página solo guarda el identificador de la tarea, así que no hay una segunda versión que se quede atrás. El costo es que las dos apps dependen del mismo esquema.",
+          "Separé lo privado de lo compartido con reglas en la base de datos, probadas sobre una copia local que se crea y se borra cada vez.",
+        ],
+        changes: [
+          "Una tarea dentro de un documento es la misma tarea: si cambia en un lado, cambia en el otro.",
+          "Los cambios le llegan a quien tenga la página abierta.",
+        ],
+      },
     },
     color: "#8EC5FF",
     accent: "#f04010",
@@ -162,19 +197,35 @@ export const projects: Project[] = [
       en: "Transcribes meetings and writes the minutes on your Windows computer. The audio never leaves it. The text only does if you choose a cloud service for the summary.",
       es: "Transcribe reuniones y redacta el acta en tu computadora con Windows. El audio nunca sale del equipo. El texto solo sale si eliges un servicio en la nube para el resumen.",
     },
-    body: {
-      en: [
-        "Many meeting assistants send the conversation to someone else's servers. In meetings about budgets or contracts, that matters.",
-        "MeetScribe records your microphone and the computer's audio separately, so what you say is identified from the start. A local model tells the other voices apart, and you name them.",
-        "Transcription runs on the processor, with no graphics card, no account and no bot in the call.",
-        "A local model or Claude can write the minutes. With Claude, only the text is sent, never the audio, and offline mode blocks sending anything.",
-      ],
-      es: [
-        "Muchos asistentes de reuniones envían la conversación a servidores de terceros. En juntas sobre presupuestos o contratos, eso importa.",
-        "MeetScribe graba por separado tu micrófono y el audio de la computadora. Así, lo que dices tú queda identificado desde el inicio. Un modelo local distingue las demás voces y tú les pones nombre.",
-        "La transcripción corre en el procesador, sin tarjeta gráfica, sin cuenta y sin un bot dentro de la llamada.",
-        "El acta puede escribirla un modelo local o Claude. Con Claude se envía solo el texto, nunca el audio, y el modo sin conexión impide cualquier envío.",
-      ],
+    story: {
+      en: {
+        problem: [
+          "Many meeting assistants send the conversation to someone else's servers. In meetings about budgets or contracts, that matters.",
+        ],
+        did: [
+          "I wrote a Windows program that records your microphone and the computer's audio separately, so what you say is identified from the start. A local model tells the other voices apart, and you name them.",
+          "Transcription runs on the processor, with no graphics card, no account and no bot in the call.",
+          "I tested it with a meeting of synthetic voices and 329 automated tests. It has not yet been tested on a real call.",
+        ],
+        changes: [
+          "You end the meeting with the transcript and the minutes: decisions, commitments and open questions.",
+          "The audio never leaves the computer. If you choose Claude for the minutes, only the text is sent, and offline mode blocks sending anything.",
+        ],
+      },
+      es: {
+        problem: [
+          "Muchos asistentes de reuniones envían la conversación a servidores de terceros. En juntas sobre presupuestos o contratos, eso importa.",
+        ],
+        did: [
+          "Programé una aplicación para Windows que graba por separado tu micrófono y el audio de la computadora. Así, lo que dices tú queda identificado desde el inicio. Un modelo local distingue las demás voces y tú les pones nombre.",
+          "La transcripción corre en el procesador, sin tarjeta gráfica, sin cuenta y sin un bot dentro de la llamada.",
+          "La probé con una junta de voces sintéticas y 329 pruebas automatizadas. Todavía no se ha probado en una llamada real.",
+        ],
+        changes: [
+          "Terminas la junta con la transcripción y el acta: decisiones, compromisos y preguntas abiertas.",
+          "El audio nunca sale del equipo. Si eliges Claude para el acta, solo se envía el texto, y el modo sin conexión impide cualquier envío.",
+        ],
+      },
     },
     links: [{ label: "github.com/LittlePitza/meetscribe", href: "https://github.com/LittlePitza/meetscribe" }],
     color: "#0FA3B1",
