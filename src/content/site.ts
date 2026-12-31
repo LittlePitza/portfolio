@@ -1,9 +1,8 @@
 export const site = {
   name: "Luis Hernández",
   fullName: "Luis Eduardo Hernández Cruz",
-  /** Two lines of the giant hero name. */
-  heroName: ["LUIS", "HERNÁNDEZ"],
-  initials: "LH",
+  /** His line. Every page, card and tag that says it reads it from here. */
+  claim: { en: "I build systems for everyday work.", es: "Construyo sistemas para el trabajo de todos los días." },
   email: "lhernandez025cz@gmail.com",
   location: { city: "Querétaro", country: "MX", timeZone: "America/Mexico_City" },
   url: "https://lhernandez.dev",

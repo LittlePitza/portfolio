@@ -1,5 +1,7 @@
 # Diseño v2: lhernandez.dev
 
+> Histórico. El sitio actual está en `04-propuestas.md` (portada y aparatos) y `05-personaje.md`.
+
 Fecha: 2026-11-17. Rama `feat/v2-redesign`. Continúa a `01-auditoria-v2.md` (qué está mal y por qué) y concreta el alcance C, el híbrido: Home, About y Contact como pantallas compuestas de un viewport; fichas de proyecto e índice como páginas con scroll sobre el mismo sistema.
 
 Este documento es la especificación de construcción. Quien construya no debería tener que preguntar nada: cada valor, texto y comportamiento está aquí. La maqueta navegable está en `docs/v2-mock/` (abrir `index.html`, o `node docs/v2-mock/serve.mjs` y `http://127.0.0.1:4173`); enseña la composición y el movimiento de Home y About, no es código de producción, y sus portadas son esquemas en lugar de las reales. Donde la maqueta y este documento difieran, manda el documento.

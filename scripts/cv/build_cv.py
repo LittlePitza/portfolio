@@ -109,6 +109,24 @@ def story(meta, cv, style):
     return content
 
 
+def mark(canvas):
+    """Perilla at the top right of the first page, in ink (docs/06-marca.md)."""
+    outline = (Path(__file__).resolve().parents[2] / 'src/components/character/perilla.paths.ts').read_text(encoding='utf-8')
+    commands = re.findall(r'([MLCZ])([^MLCZ]*)', re.search(r'small: "([^"]+)"', outline).group(1))
+    canvas.saveState()
+    canvas.setFillColor(INK)
+    canvas.translate(letter[0] - MARGIN - 19, letter[1] - 65)
+    canvas.scale(1.05, -1.05)
+    path = canvas.beginPath()
+    for command, numbers in commands:
+        values = [float(number) for number in re.findall(r'-?[\d.]+', numbers)]
+        {'M': path.moveTo, 'L': path.lineTo, 'C': path.curveTo, 'Z': path.close}[command](*values)
+    canvas.drawPath(path, stroke=0, fill=1, fillMode=0)
+    for x in (-4.4, 4.4):
+        canvas.circle(x, -2, 2.15, stroke=0, fill=1)
+    canvas.restoreState()
+
+
 def footer(canvas, document, meta):
     canvas.saveState()
     canvas.setFont('CV', 8)
@@ -133,7 +151,11 @@ def main():
         document = SimpleDocTemplate(str(target), pagesize=letter, rightMargin=MARGIN, leftMargin=MARGIN, topMargin=36, bottomMargin=42, title=f'{data["meta"]["name"]} - CV', author=data['meta']['name'], subject=cv['headline'], pageCompression=1)
         def page_footer(canvas, doc):
             footer(canvas, doc, data['meta'])
-        document.build(story(data['meta'], cv, styles()), onFirstPage=page_footer, onLaterPages=page_footer)
+
+        def first_page(canvas, doc):
+            mark(canvas)
+            page_footer(canvas, doc)
+        document.build(story(data['meta'], cv, styles()), onFirstPage=first_page, onLaterPages=page_footer)
         if document.page != 2:
             raise ValueError(f'Expected two pages for {locale}, got {document.page}; review the content and layout.')
         print(f'{target.name}: {document.page} pages')

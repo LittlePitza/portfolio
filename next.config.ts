@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
     return [
       // The index moved from /playground to /work (docs/02-diseno-v2.md, section 6.5).
       { source: `/:locale(${locales.join("|")})/playground`, destination: "/:locale/work", permanent: true },
+      // Projects that left the selection (src/content/projects.ts).
+      {
+        source: `/:locale(${locales.join("|")})/work/:slug(maintenance|pimsa-web|password-vault|woodland-setup|dnd-companion)`,
+        destination: "/:locale/work",
+        permanent: false,
+      },
     ];
   },
 };

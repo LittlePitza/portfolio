@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, Geist } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { hasLocale, locales } from "@/i18n/config";
@@ -8,17 +8,13 @@ import { site } from "@/content/site";
 import { TabTitle } from "@/components/chrome/TabTitle";
 import { Curtain } from "@/components/chrome/Curtain";
 import { UpdateWatcher } from "@/components/chrome/UpdateWatcher";
-import { introScript } from "@/components/preloader/intro";
+import { socialImage } from "@/lib/metadata";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Only the covers and the v1 labels use it, so it is not worth a preload (section 3.2).
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: "normal",
-});
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+
+/** Runs in <head>, before the first paint: from here on CSS may hide what only a script can show. */
+const MARK_SCRIPTS = 'document.documentElement.setAttribute("data-js","")';
 
 export const viewport: Viewport = {
   themeColor: "#ecece9",
@@ -44,8 +40,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       canonical: `/${locale}`,
       languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/en" },
     },
-    openGraph: { type: "website", locale: locale === "es" ? "es_MX" : "en_US", alternateLocale: [locale === "es" ? "en_US" : "es_MX"], siteName: site.name, title: t.meta.title, description: t.meta.description, url: `/${locale}` },
-    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    openGraph: { type: "website", locale: locale === "es" ? "es_MX" : "en_US", alternateLocale: [locale === "es" ? "en_US" : "es_MX"], siteName: site.name, title: t.meta.title, description: t.meta.description, url: `/${locale}`, images: [socialImage(locale)] },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: [socialImage(locale)] },
     robots: { index: true, follow: true },
   };
 }
@@ -56,22 +52,20 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   const t = getDictionary(locale);
 
   return (
-    // The intro mark lands on <html> before React arrives, which hydration is right to notice and wrong to undo.
-    <html lang={locale} suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}>
+    // The mark lands on <html> before React arrives, which hydration is right to notice and wrong to undo.
+    <html lang={locale} suppressHydrationWarning className={`${geistSans.variable} ${archivo.variable} h-full antialiased`}>
       <head>
-        {/* Before the first paint, so the opening curtain is never a second act. */}
-        <script dangerouslySetInnerHTML={{ __html: introScript(locales.map((l) => `/${l}`)) }} />
+        <script dangerouslySetInnerHTML={{ __html: MARK_SCRIPTS }} />
       </head>
       <body className="min-h-full">
         {/* The skip link has to sit above the bar it skips; no curtain is up while it has focus. */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-(--margin) focus:left-(--margin)
-            focus:z-(--z-curtain) focus:bg-ink focus:px-4 focus:py-3 focus:text-ui focus:text-bg"
+          className="button sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-(--z-curtain)"
         >
-          {t.frame.skipToContent}
+          {t.nav.skip}
         </a>
-        <Curtain domain={site.domain} loadingLabel={t.curtain.label}>
+        <Curtain loadingLabel={t.curtain.label}>
           {children}
         </Curtain>
         <TabTitle messages={t.tab} />

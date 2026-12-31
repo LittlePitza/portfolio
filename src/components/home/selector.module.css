@@ -1,0 +1,86 @@
+/* Home: what he does, the names, one stage and Luis at the foot, in the current project's colour. */
+
+.screen {
+  /* `--luis` is how tall he is drawn and `--letter` the name he pushes. */
+  --luis: clamp(92px, min(33vw, 18svh), 190px); --letter: calc(var(--luis) * 1.046); --at: 2px; --edge: 12px; --below: 20px; --line: 5px;
+  position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--bar) + 4px) 0 0; overflow: hidden;
+  background: var(--mat); color: var(--mat-ink); transition: background-color var(--dur-slow) var(--ease), color var(--dur-base) var(--ease);
+}
+
+/* What he does comes first, in the largest letters after the name he pushes. */
+.pitch { padding: 8px var(--side) 10px; }
+.who { font-size: clamp(0.8125rem, 3.6vw, 1rem); font-weight: 500; line-height: 1.35; }
+.title { max-width: 12em; margin-top: 10px; font-size: clamp(2rem, min(10vw, 5.6svh), 3.5rem); text-wrap: balance; }
+.offer { max-width: 40ch; margin: 12px 0 16px; font-size: 1.0625rem; line-height: 1.35; }
+
+/* On a phone the machines are a row that snaps. */
+.stage { flex: none; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; overflow: hidden; }
+.slide > * { width: min(58%, 27svh); margin: 0 auto 2%; }
+
+/* He stands right under the machine, so that a touch on the list changes something in sight. */
+.side { position: relative; order: 1; flex: 1; padding: 6px var(--side) 24px; }
+.names { display: grid; justify-items: start; }
+.names li { max-width: 100%; }
+
+/* Every name stays readable: the current one is told by its width and weight, not by fading the rest. */
+.name {
+  display: block; font-size: clamp(1.5rem, min(8.6vw, 4.4svh), 2.75rem); line-height: 44px; white-space: nowrap;
+  transition: font-stretch var(--dur-base) var(--ease), font-weight var(--dur-base) var(--ease), letter-spacing var(--dur-base) var(--ease);
+}
+.about p { max-width: 44ch; margin-bottom: 14px; font-size: 1.125rem; line-height: 1.4; }
+.about .summary { display: none; }
+.tagline::first-letter { text-transform: uppercase; }
+
+/* With scripts one description shows at a time, at the foot of the list. Without them each one
+   stays under its name, and the whole thing is a page that scrolls. */
+html:not([data-js]) .name { font-weight: 700; }
+html:not([data-js]) .about { margin-bottom: 24px; }
+html[data-js] .side { padding-bottom: 76px; }
+html[data-js] .name { font-weight: 500; font-stretch: 78%; letter-spacing: -0.03em; }
+html[data-js] [data-active] > .name { font-weight: 800; font-stretch: 112%; letter-spacing: -0.05em; }
+html[data-js] .about { position: absolute; inset: auto var(--side) 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; visibility: hidden; }
+html[data-js] .about p { margin: 0; font-size: 1.0625rem; line-height: 1.25; }
+html[data-js] .about :global(.button) { flex: none; white-space: nowrap; }
+/* Writing to him is the filled one. */
+.about :global(.button) { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+html[data-js] [data-active] > .about { visibility: visible; animation: about var(--dur-base) var(--ease) both; }
+@keyframes about { from { opacity: 0; translate: 0 10px; } }
+
+@media (min-width: 64rem) {
+  .screen {
+    --screen: max(100svh, 40rem); --luis: clamp(10.5rem, min(29.5svh, 18.6vw), 26rem); --at: 28px; --edge: 40px; --line: 7px;
+    --below: calc(var(--letter) * 0.18); --ground: calc(var(--below) + var(--letter) * 0.74);
+    /* What is left over his head, and the size of a name of the list. */
+    --room: calc(var(--screen) - var(--bar) - var(--below) - var(--luis)); --name: clamp(1.5rem, min(var(--room) / 13, 2.7vw), 3.5rem);
+    min-height: var(--screen); padding: calc(var(--bar) + 20px) 0 0;
+  }
+  .pitch { position: relative; z-index: 2; width: 50%; padding: 0 0 0 40px; }
+  .who { font-size: 1.125rem; }
+  .title { margin-top: 18px; font-size: clamp(2.25rem, min((var(--room) - 11.5rem) / 3.1, 5.1vw), 7.5rem); }
+  .offer { margin: 20px 0 24px; font-size: clamp(1.0625rem, 1.3vw, 1.4375rem); line-height: 1.4; }
+
+  .side { position: absolute; z-index: 2; inset: calc(var(--bar) + 20px) 40px auto 53%; padding: 0; pointer-events: none; }
+  .side a { pointer-events: auto; }
+  html[data-js] .side { padding: 0; }
+  .name { font-size: var(--name); line-height: 1.3; }
+  /* Less stretched than on a phone, so that the longest name ends before the machine starts. */
+  html[data-js] [data-active] > .name { font-stretch: 100%; }
+  .about p { margin-bottom: 20px; font-size: clamp(1.0625rem, 1.15vw, 1.3125rem); line-height: 1.45; }
+  .about .tagline { display: none; }
+  .about .summary { display: block; }
+  html[data-js] .about { inset: calc(100% + 18px) 0 auto; align-items: flex-end; gap: 32px; }
+  html[data-js] .about .tagline { display: none; }
+  html[data-js] .about p { max-width: 46ch; font-size: clamp(1rem, 1.15vw, 1.3125rem); line-height: 1.45; }
+
+  /* He and the name stay at the foot, whatever the rest measures. */
+  .screen > [aria-hidden] { position: absolute; inset: auto 0 0; }
+
+  /* On a wide screen they share one place, and slide in from the side they are listed on. */
+  .stage { position: absolute; inset: calc(var(--bar) + 12px) 24px auto auto; display: grid; place-items: center; width: calc(47% - 8.8 * var(--name)); height: calc(7.8 * var(--name)); overflow: visible; }
+  .slide { grid-area: 1 / 1; width: min(100%, 7.8 * var(--name) * 1.33); overflow: visible; transition: opacity var(--dur-base) var(--ease), translate var(--dur-slow) var(--ease), scale var(--dur-slow) var(--ease); }
+  .slide > * { width: 100%; margin: 0; }
+  .slide[data-off] { opacity: 0; pointer-events: none; scale: 0.94; }
+  .slide[data-side="before"] { translate: 0 -14%; }
+  .slide[data-side="after"] { translate: 0 14%; }
+}

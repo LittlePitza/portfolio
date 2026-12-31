@@ -21,24 +21,33 @@
   },
   "es": {
     "file": "Luis-Hernandez-CV-ES.pdf",
-    "headline": "Responsable de TI · Desarrollador full-stack",
+    "headline": "Desarrollador full stack",
     "profile": {
       "heading": "PERFIL",
-      "text": "Responsable de TI y desarrollador full-stack con experiencia en software, infraestructura y soporte a usuarios. Lidero el desarrollo del departamento de sistemas y proyectos de innovación tecnológica, desde el levantamiento de necesidades hasta su puesta en operación. Combino desarrollo web, automatización con Python y administración de servidores, redes y servicios empresariales."
+      "text": "Desarrollador full stack en Ciudad Maderas, con experiencia previa en operación de TI. He llevado sistemas internos desde el levantamiento de necesidades hasta su puesta en operación. Antes administré servidores y redes, y di soporte a más de 200 usuarios. Trabajo con TypeScript, React, Next.js y PostgreSQL."
     },
     "experience": {
       "heading": "EXPERIENCIA PROFESIONAL",
       "roles": [
         {
+          "company": "Ciudad Maderas",
+          "place": "",
+          "title": "Desarrollador Full Stack",
+          "dates": "Octubre 2026 - Presente",
+          "bullets": [
+            "Desarrollo sistemas de todo tipo, de la base de datos a la pantalla."
+          ]
+        },
+        {
           "company": "Plásticos de Ingeniería Mexicanos (PIMSA)",
           "place": "Huimilpan, Querétaro",
           "title": "Responsable de TI · Desarrollo de sistemas internos",
-          "dates": "Junio 2026 - Presente",
+          "dates": "Junio 2026 - Octubre 2026",
           "bullets": [
-            "Lidero la **reestructuración del departamento de sistemas**: servicios, procesos, presupuesto, proveedores y contratos, con reporte a Dirección General.",
-            "Gestiono proyectos tecnológicos con producción, mantenimiento, comercial y administración, desde el levantamiento hasta la capacitación y el arranque.",
-            "Desarrollo **sistemas internos en producción**: mesa de servicio, control de asistencia, portal de mantenimiento y marketplace B2B, sustituyendo procesos en papel y herramientas externas.",
-            "Administro servidores, redes, respaldos, Microsoft 365 y dispositivos; doy soporte y capacito usuarios en SAP Business One y las aplicaciones internas.",
+            "Lideré la **reestructuración del departamento de sistemas**: servicios, procesos, presupuesto, proveedores y contratos, con reporte a Dirección General.",
+            "Gestioné proyectos tecnológicos con producción, mantenimiento, comercial y administración, desde el levantamiento hasta la capacitación y el arranque.",
+            "Desarrollé **sistemas internos y los puse en producción**: mesa de servicio, control de asistencia, portal de mantenimiento y marketplace B2B, sustituyendo procesos en papel y herramientas externas.",
+            "Administré servidores, redes, respaldos, Microsoft 365 y dispositivos; di soporte y capacité usuarios en SAP Business One y las aplicaciones internas.",
             "Documenté procesos y acciones correctivas alineados con **ISO 9001**; optimicé costos mediante desarrollo interno y revisión de proveedores."
           ]
         },
@@ -89,6 +98,12 @@
       "heading": "PROYECTOS SELECCIONADOS",
       "items": [
         {
+          "name": "to-work",
+          "href": "https://lhernandez.dev/es/work/to-work",
+          "stack": "Next.js · React · TypeScript · PostgreSQL · Supabase · MCP",
+          "text": "App de proyectos y tareas para un equipo pequeño, en web y escritorio, con trabajo sin conexión. Claude puede crear y actualizar tareas con los permisos de cada persona. En uso."
+        },
+        {
           "name": "TI Hub",
           "href": "https://lhernandez.dev/es/work/ti-hub",
           "stack": "Next.js · React · TypeScript · PostgreSQL · Supabase",
@@ -110,7 +125,7 @@
           "name": "MeetScribe",
           "href": "https://lhernandez.dev/es/work/meetscribe",
           "stack": "Python · Whisper · WASAPI · Windows",
-          "text": "Transcripción de reuniones y minutas con procesamiento local de audio. Separa micrófono y audio del sistema para mantener las conversaciones en el dispositivo. Código abierto, licencia MIT."
+          "text": "Transcribe reuniones en Windows sin subir el audio. Código abierto, licencia MIT, 329 pruebas."
         }
       ]
     },
@@ -141,25 +156,34 @@
   },
   "en": {
     "file": "Luis-Hernandez-CV-EN.pdf",
-    "headline": "IT Manager · Full-stack developer",
+    "headline": "Full-stack developer",
     "profile": {
       "heading": "PROFILE",
-      "text": "IT manager and full-stack developer with experience in software, infrastructure and user support. I lead IT department development and technology innovation projects, from requirements gathering through delivery and operation. My work combines web development, Python automation and administration of servers, networks and business services."
+      "text": "Full-stack developer at Ciudad Maderas with a background in IT operations. I have taken internal systems from requirements gathering to daily use. Before that I managed servers and networks and supported more than 200 users. I work with TypeScript, React, Next.js and PostgreSQL."
     },
     "experience": {
       "heading": "PROFESSIONAL EXPERIENCE",
       "roles": [
         {
+          "company": "Ciudad Maderas",
+          "place": "",
+          "title": "Full Stack Developer",
+          "dates": "October 2026 - Present",
+          "bullets": [
+            "I develop all kinds of systems, from the database to the screen."
+          ]
+        },
+        {
           "company": "Plásticos de Ingeniería Mexicanos (PIMSA)",
           "place": "Huimilpan, Querétaro",
           "title": "IT Manager · Internal systems engineering",
-          "dates": "June 2026 - Present",
+          "dates": "June 2026 - October 2026",
           "bullets": [
-            "Lead **IT department restructuring**: services, processes, budget, vendors and contracts, reporting to the General Director.",
-            "Manage technology projects with production, maintenance, sales and administration, from requirements through training and launch.",
-            "Build **internal systems in production**: service desk, time clock, maintenance portal and B2B marketplace, replacing paper processes and external tools.",
-            "Administer servers, networks, backups, Microsoft 365 and devices; support and train users on SAP Business One and internal applications.",
-            "Documented processes and corrective actions aligned with **ISO 9001**; optimised costs through internal development and vendor reviews."
+            "Led **IT department restructuring**: services, processes, budget, vendors and contracts, reporting to the General Director.",
+            "Managed technology projects with production, maintenance, sales and administration, from requirements through training and launch.",
+            "Built **internal systems and took them to production**: service desk, time clock, maintenance portal and B2B marketplace, replacing paper processes and external tools.",
+            "Administered servers, networks, backups, Microsoft 365 and devices; supported and trained users on SAP Business One and internal applications.",
+            "Documented processes and corrective actions aligned with **ISO 9001**; optimized costs through internal development and vendor reviews."
           ]
         },
         {
@@ -179,7 +203,7 @@
           "title": "IT Specialist",
           "dates": "July 2025 - December 2025",
           "bullets": [
-            "Built tools for sales, marketing and after-sales; automated data synchronisation and reporting with **Python and Google APIs**.",
+            "Built tools for sales, marketing and after-sales; automated data synchronization and reporting with **Python and Google APIs**.",
             "Supported the **Infor Visual ERP** and built Excel dashboards and macros for OEE and operational performance analysis.",
             "Managed user access, network configuration and workstations across departments."
           ]
@@ -191,7 +215,7 @@
           "dates": "January 2024 - July 2025",
           "bullets": [
             "Administered the network, main server and video surveillance; maintained computers and provided user support.",
-            "Implemented operational tools, including **GPS tracking for the vehicle fleet** and specialised hardware and software setup."
+            "Implemented operational tools, including **GPS tracking for the vehicle fleet** and specialized hardware and software setup."
           ]
         },
         {
@@ -200,7 +224,7 @@
           "title": "Logistics Specialist",
           "dates": "December 2019 - May 2023",
           "bullets": [
-            "Coordinated orders and carriers, handled returns and refunds, and analysed logistics data to improve operations."
+            "Coordinated orders and carriers, handled returns and refunds, and analyzed logistics data to improve operations."
           ]
         }
       ]
@@ -208,6 +232,12 @@
     "projects": {
       "heading": "SELECTED PROJECTS",
       "items": [
+        {
+          "name": "to-work",
+          "href": "https://lhernandez.dev/en/work/to-work",
+          "stack": "Next.js · React · TypeScript · PostgreSQL · Supabase · MCP",
+          "text": "Projects and tasks app for a small team, on web and desktop, with offline work. Claude can create and update tasks with each person's permissions. In use."
+        },
         {
           "name": "TI Hub",
           "href": "https://lhernandez.dev/en/work/ti-hub",
@@ -230,7 +260,7 @@
           "name": "MeetScribe",
           "href": "https://lhernandez.dev/en/work/meetscribe",
           "stack": "Python · Whisper · WASAPI · Windows",
-          "text": "Meeting transcription and minutes with local audio processing. Separates microphone and system audio to keep conversations on the device. Open source under the MIT licence."
+          "text": "Transcribes meetings on Windows without uploading the audio. Open source, MIT license, 329 tests."
         }
       ]
     },

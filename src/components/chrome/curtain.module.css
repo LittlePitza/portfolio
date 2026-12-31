@@ -1,48 +1,14 @@
 /* Hidden until a navigation raises it. GSAP sets and moves its transform, so no
    transform is ever declared here. */
 .panel {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-curtain);
-  display: grid;
-  place-items: center;
-  padding-inline: var(--margin);
-  background: var(--color-paper);
-  border-top: 1px solid var(--color-line);
-  visibility: hidden;
-  pointer-events: none;
+  --luis: clamp(7rem, min(33vw, 34svh), 24rem); --palms: calc(var(--luis) * 0.8237); --room: calc(100vw - var(--side) * 2 - var(--palms)); --cut: var(--color-sky);
+  position: fixed; inset: 0; z-index: var(--z-curtain); display: grid; align-content: center; overflow: hidden; background: var(--color-sky); visibility: hidden; pointer-events: none;
 }
-
-/* Section 7.3: a 1 px line, margin to margin, 56 px above the bottom edge. */
-.track {
-  position: absolute;
-  left: var(--margin);
-  right: var(--margin);
-  bottom: 56px;
-  height: 1px;
-}
-
-.fill {
-  position: absolute;
-  inset: 0;
-  background: var(--color-ink);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-/* A zero-width anchor at the end of the line; the character stands behind it, so
-   moving the anchor in pixels is all the walking needs. */
-.walker {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-}
-
-.runner {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: auto;
-  height: 64px;
-}
+/* He and what he pushes stay in the middle, and the floor goes by: `--stride` is what a foot covers in half a turn of the walk. */
+.load { --stride: calc(var(--luis) * 0.312); position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.load::before, .load::after { content: ""; position: absolute; left: 0; width: calc(100% + var(--stride)); }
+.load::before { top: 100%; height: 6px; background: var(--color-ink); }
+.load::after { top: calc(100% + 16px); height: 5px; background: repeating-linear-gradient(90deg, var(--color-ink) 0 calc(var(--stride) * 0.42), transparent 0 var(--stride)); animation: floor 360ms linear infinite; animation-play-state: paused; }
+:global(html[data-curtain]) .load::after { animation-play-state: running; }
+.him { height: var(--luis); margin: 0 calc(var(--luis) * -0.155) calc(var(--luis) * -0.024) 0; }
+@keyframes floor { to { translate: calc(var(--stride) * -1) 0; } }

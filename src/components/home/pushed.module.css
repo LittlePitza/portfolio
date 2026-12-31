@@ -1,0 +1,29 @@
+/* The foot of Home: a line for a floor, the name standing on it and Luis behind the name.
+   Everything hangs from two sizes that Home sets: `--luis`, how tall his drawing is, and
+   `--letter`, the most the letters may measure. */
+.scene { --palms: calc(var(--luis) * 0.8237); --cut: var(--mat); position: relative; z-index: 1; height: calc(var(--luis) + var(--below)); pointer-events: none; }
+.scene::after { content: ""; position: absolute; inset: auto 0 var(--below); height: var(--line); translate: 0 100%; background: currentColor; }
+.him { position: absolute; left: var(--at); bottom: calc(var(--below) - var(--luis) * 0.024); height: var(--luis); }
+
+/* The letters stand on the line; what hangs under it, like the tail of a p, stays in sight.
+   `--base` is how far over the foot of a letter's box its line is, in ems. */
+.words { position: absolute; left: calc(var(--at) + var(--palms)); bottom: var(--below); }
+.word {
+  --base: 0.166; --measure: var(--len-s); --size: min(var(--letter), (100vw - var(--at) - var(--palms) - var(--edge)) / var(--measure));
+  position: absolute; left: 0; bottom: calc(var(--size) * var(--base) * -1); display: flex; flex-wrap: wrap; width: max-content; visibility: hidden;
+  font-size: var(--size); font-weight: 800; font-stretch: var(--wdth-s); line-height: 1; letter-spacing: -0.03em; white-space: nowrap;
+  scale: 1 var(--tall-s); transform-origin: 0 calc(100% - var(--size) * var(--base));
+}
+.word[data-on] { visibility: visible; }
+.word > span { display: inline-block; will-change: transform; }
+.turn { display: none; }
+
+@media (max-width: 39.99rem) {
+  .word[data-split] { --base: 0.071; line-height: 0.81; }
+  .word[data-split] .turn { display: block; flex-basis: 100%; width: 0; height: 0; }
+  .word[data-split] .turn + span { display: none; }
+  .word[data-split] .turn + span + span { margin-left: -0.05em; }
+}
+@media (min-width: 40rem) {
+  .word { --measure: var(--len); font-stretch: var(--wdth); scale: 1 var(--tall); }
+}

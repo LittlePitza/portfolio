@@ -1,0 +1,22 @@
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { CurtainLink } from "@/components/chrome/Curtain";
+import { Bust } from "@/components/character/Bust";
+import styles from "./hello.module.css";
+
+/** After the work, who made it: two lines and Luis, who waves and follows the pointer. */
+export function Hello({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  return (
+    <section className={styles.hello}>
+      <div className={styles.text}>
+        <h2 className={`type-display ${styles.title}`}>{t.home.hello}</h2>
+        <p>{t.home.text}</p>
+        <CurtainLink href={`/${locale}/about`} label={t.nav.about} className={`button ${styles.link}`}>
+          {t.home.about} <span aria-hidden>→</span>
+        </CurtainLink>
+      </div>
+      <Bust alt={t.about.headAlt} className={styles.portrait} />
+    </section>
+  );
+}

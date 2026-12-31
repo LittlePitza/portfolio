@@ -1,0 +1,14 @@
+.hello { position: relative; display: grid; gap: 8px; overflow: hidden; margin: 16px var(--side) 0; padding: 36px 24px 0; border-radius: var(--round); background: var(--color-sky); }
+.title { font-size: clamp(2.75rem, 11vw, 4.5rem); text-wrap: balance; }
+.text p { max-width: 38ch; margin: 20px 0 24px; font-size: 1.125rem; line-height: 1.45; }
+.portrait { width: min(100%, 24rem); margin: 0 auto; }
+/* The whole block leads to About. */
+.link::after { content: ""; position: absolute; inset: 0; }
+
+@media (min-width: 64rem) {
+  .hello { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; padding: 0 48px; }
+  .text { align-self: center; padding: 56px 0; }
+  .title { font-size: clamp(3.5rem, 6.2vw, 8rem); }
+  .text p { margin: 28px 0 32px; font-size: clamp(1.125rem, 1.3vw, 1.4375rem); }
+  .portrait { width: min(100%, 64svh); margin: 24px 0 0 auto; }
+}

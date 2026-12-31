@@ -24,7 +24,7 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Lint, typecheck and layout check
+      - name: Lint and typecheck
         run: npm run check
 
       - name: Build

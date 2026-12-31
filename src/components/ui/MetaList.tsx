@@ -22,7 +22,7 @@ interface Props {
  */
 export function MetaList({ groups, className = "" }: Props) {
   return (
-    <dl className={`grid content-start gap-4 text-ui ${className}`}>
+    <dl className={`grid content-start gap-4 ${className}`}>
       {groups.map((group) => (
         <div key={group.label} className="grid grid-cols-[5.5rem_1fr]">
           <dt className="text-muted">{group.label}</dt>
@@ -39,8 +39,7 @@ export function MetaList({ groups, className = "" }: Props) {
                   target="_blank"
                   rel="noreferrer"
                   className="flex min-h-11 items-center underline decoration-line underline-offset-4
-                    transition-colors duration-(--dur-fast) ease-(--ease) hover:decoration-ink
-                    stage:min-h-6"
+                    transition-colors duration-(--dur-fast) ease-(--ease) hover:decoration-ink"
                 >
                   {value.label} ↗
                 </a>
