@@ -80,7 +80,7 @@
   /* As much of the window as lets the whole picture be seen at once. */
   .main { width: min(100%, (100svh - 9rem) * 1.78); margin-inline: auto; }
   .others { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
-  .others[data-count="1"] { grid-template-columns: minmax(0, 1fr); width: min(100%, (100svh - 9rem) * 1.33); margin-inline: auto; }
+  .others[data-count="1"] { grid-template-columns: minmax(0, 1fr); width: min(100%, (100svh - 9rem) * 1.51); margin-inline: auto; }
 
   .apart { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); padding: 24px 0; }
   .legend { padding: 0 44px 0 0; }

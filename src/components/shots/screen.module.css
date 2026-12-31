@@ -1,3 +1,7 @@
 /* The body is the machines' own: flat ink, thick, round on the outside and less so inside. */
 .body { display: block; padding: clamp(7px, 1.1cqi, 14px); border-radius: clamp(14px, 2.2cqi, 28px); background: var(--color-ink); }
 .glass { display: block; width: 100%; height: auto; border-radius: clamp(7px, 1.1cqi, 14px); }
+
+@media (max-width: 47.99rem) {
+  .glass[data-square] { aspect-ratio: 1; object-fit: cover; object-position: var(--focus) 0; }
+}

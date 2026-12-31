@@ -69,13 +69,23 @@ export function CaseStudy({ locale, project }: Props) {
             <p>{t.work.sample}</p>
           </div>
           <figure className={styles.main}>
-            <Screen shot={main} locale={locale} sizes="(min-width: 80rem) 76rem, 100vw" />
+            <Screen
+              shot={main}
+              locale={locale}
+              sizes="(min-width: 80rem) 76rem, (min-width: 48rem) 100vw, 170vw"
+              square
+            />
             <figcaption>{main.caption[locale]}</figcaption>
           </figure>
           <div className={styles.others} data-count={others.length}>
             {others.map((shot) => (
               <figure key={shot.alt.en}>
-                <Screen shot={shot} locale={locale} sizes="(min-width: 64rem) 46vw, 100vw" />
+                <Screen
+                  shot={shot}
+                  locale={locale}
+                  sizes="(min-width: 64rem) 31vw, (min-width: 48rem) 100vw, 170vw"
+                  square
+                />
                 <figcaption>{shot.caption[locale]}</figcaption>
               </figure>
             ))}

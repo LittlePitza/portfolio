@@ -12,6 +12,8 @@ export interface Shot {
   /** What to look at, in one line under the picture. */
   caption: Localized;
   alt: Localized;
+  /** On a phone only a square of it is shown, large enough to read: how far to the right it starts. */
+  focus?: string;
 }
 
 /**
@@ -34,6 +36,7 @@ export const shots: Readonly<Record<string, readonly Shot[]>> = {
     },
     {
       image: toWorkToday,
+      focus: "48%",
       caption: {
         en: "What is due today, from every project. Offline, changes wait and go up later.",
         es: "Lo que toca hoy, de todos los proyectos. Sin conexión, los cambios esperan y suben después.",
@@ -45,6 +48,7 @@ export const shots: Readonly<Record<string, readonly Shot[]>> = {
     },
     {
       image: toWorkNotes,
+      focus: "100%",
       caption: {
         en: "Meeting notes next to the work they start.",
         es: "Las notas de una junta, junto al trabajo que sale de ella.",
@@ -56,6 +60,7 @@ export const shots: Readonly<Record<string, readonly Shot[]>> = {
     },
     {
       image: toWorkTodos,
+      focus: "48%",
       caption: { en: "Each person's own to-dos, in dark mode.", es: "Los pendientes de cada quien, en modo oscuro." },
       alt: {
         en: "to-work's personal to-do list with five items, in dark mode.",
